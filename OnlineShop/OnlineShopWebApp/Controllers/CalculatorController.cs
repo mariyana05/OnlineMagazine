@@ -12,7 +12,7 @@ namespace OnlineShopWebApp.Controllers
                 return Content("Неправильный знак арифметической операции. Используйте +, -, *");
             }
             bool isValidNumOne = double.TryParse(num1, out double numberOne);
-            bool isValidNumTwo = double.TryParse(num1, out double numberTwo);
+            bool isValidNumTwo = double.TryParse(num2, out double numberTwo);
             if (!isValidNumOne) numberOne = 0;
             if (!isValidNumTwo) numberTwo = 0;
             if (string.IsNullOrEmpty(signOperation)) 
@@ -30,7 +30,7 @@ namespace OnlineShopWebApp.Controllers
                     result = numberOne - numberTwo;
                     break;
                     case "*":
-                    result = numberTwo * numberOne;
+                    result = numberOne * numberTwo;
                     break;
             }
             string answer = $"{numberOne} {operationSymbol} {numberTwo} = {result}";
