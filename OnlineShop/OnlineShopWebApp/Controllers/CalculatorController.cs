@@ -7,7 +7,7 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index(double num1, double num2)
         {
             double result = num1 + num2;
-            return Content (result.ToString());
+            return Content ($"{num1} + {num2} = {result}");
         }
     }
 }
