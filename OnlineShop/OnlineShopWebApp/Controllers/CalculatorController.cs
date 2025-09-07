@@ -4,9 +4,10 @@ namespace OnlineShopWebApp.Controllers
 {
     public class CalculatorController : Controller
     {
-        public IActionResult Index()
+        public IActionResult Index(double num1, double num2)
         {
-            return View();
+            double result = num1 + num2;
+            return Content (result.ToString());
         }
     }
 }
