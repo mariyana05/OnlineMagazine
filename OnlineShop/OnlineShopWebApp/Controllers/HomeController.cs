@@ -12,10 +12,22 @@ namespace OnlineShopWebApp.Controllers
         {
             _logger = logger;
         }
+       private static List<Product> products = new List<Product>
+            {
+                new Product ("Id1", "Name1", "Cost1"),
+                new Product ("Id2", "Name2", "Cost2" ),
+                new Product ("Id3", "Name3", "Cost3" )
 
-        public IActionResult Index()
+            };
+
+        public string Index()
         {
-            return View();
+            var result = "";
+            foreach (var product in products)
+            { 
+                result += $"{product.Id}\n{product.Name}\n{product.Cost}" + "\n\n";
+            }
+            return result;
         }
 
         public IActionResult Privacy()
