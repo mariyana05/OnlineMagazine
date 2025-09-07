@@ -2,7 +2,7 @@
 {
     public class Product
     {
-        private static int idCount = 0;
+        private static int idCount = 1;
         public int Id { get; set; }
         public string Name { get; set; }
         public string Cost { get; set; }
