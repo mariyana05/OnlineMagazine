@@ -1,27 +1,10 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public class Product
-    {
-        private static int idCount = 1;
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Cost { get; set; }
-        public string Description { get; set; }
-        public Product(string name, string cost, string description)
+        public record Product(string Name, string Cost, string Description)
         {
-            Id = idCount;
-            Name = name;
-            Cost = cost;
-            Description = description;
+            private static int productIdCounter = 1;
+            public int Id { get; init; } = productIdCounter++;
+        }      
 
-            idCount += 1; 
-
-        }
-        
-        public override string ToString()
-        {
-            return $"{Id}\n{Name}\n{Cost}";
-        }
-
-    }
+    
 }
