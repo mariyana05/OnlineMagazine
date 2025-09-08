@@ -13,18 +13,16 @@ namespace OnlineShopWebApp.Controllers
             {
                 return Content ("Доброй ночи");
             }
-            else if (dateTime >= 6 && dateTime < 11)
+            if (dateTime >= 6 && dateTime < 11)
             {
                 return Content ("Доброе утро");
             }
-            else if (dateTime >= 12 && dateTime < 17)
+            if (dateTime >= 12 && dateTime < 17)
             {
                 return Content ("Добрый день");
-            }
-            else 
-            {
+            }            
                 return Content ("Добрый вечер");
-            }
+            
 
         }
     }
