@@ -14,9 +14,9 @@ namespace OnlineShopWebApp.Controllers
         }
        private static List<Product> products = new List<Product>
             {
-                new Product ("Id1", "Name1", "Cost1"),
-                new Product ("Id2", "Name2", "Cost2" ),
-                new Product ("Id3", "Name3", "Cost3" )
+                new Product (1, "Name1", "Cost1"),
+                new Product (2, "Name2", "Cost2" ),
+                new Product (3, "Name3", "Cost3" )
 
             };
 
@@ -25,7 +25,7 @@ namespace OnlineShopWebApp.Controllers
             var result = "";
             foreach (var product in products)
             { 
-                result += $"{product.Id}\n{product.Name}\n{product.Cost}" + "\n\n";
+                result += $"Id{product.Id}\n{product.Name}\n{product.Cost}" + "\n\n";
             }
             return result;
         }
