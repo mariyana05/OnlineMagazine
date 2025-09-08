@@ -11,16 +11,15 @@ namespace OnlineShopWebApp.Controllers
             {
                 return Content("Неправильный знак арифметической операции. Используйте +, -, *, /");
             }
-            bool isValidNumOne = double.TryParse(a, out double numberOne);
-            bool isValidNumTwo = double.TryParse(b, out double numberTwo);
+           var isValidNumOne = double.TryParse(a, out double numberOne);
+           var isValidNumTwo = double.TryParse(b, out double numberTwo);
             if (!isValidNumOne) numberOne = 0;
             if (!isValidNumTwo) numberTwo = 0;
             if (string.IsNullOrEmpty(c)) 
                 c = "+";
 
             double result = 0;
-            string operationSymbol = c;
-
+            
             switch (c)
             {
                     case "+":
@@ -40,7 +39,7 @@ namespace OnlineShopWebApp.Controllers
                     result = numberOne / numberTwo;
                     break;
             }
-            string answer = $"{numberOne} {operationSymbol} {numberTwo} = {result}";
+            string answer = $"{numberOne} {c} {numberTwo} = {result}";
             return Content(answer);
 
         }
