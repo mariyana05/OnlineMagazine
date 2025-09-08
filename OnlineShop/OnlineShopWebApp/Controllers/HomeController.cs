@@ -12,21 +12,11 @@ namespace OnlineShopWebApp.Controllers
         {
             _logger = logger;
         }
-        private static List<Product> products = new List<Product>
-            {
-                new Product ("Name1", "Cost1", "Ddescription1"),
-                new Product ("Name2", "Cost2", "Ddescription2"),
-                new Product ("Name3", "Cost3", "Ddescription3")
-
-            };
-
+       
         public string Index()
         {
-            var result = "";
-            foreach (var product in products)
-            {
-                result += $"{product.Id}\n{product.Name}\n{product.Cost}\n{product.Description}" + "\n\n";
-            }
+            var products = ProductStorage.Products;
+            var result = string.Join("\n\n", products.Select(p => $"Id{p.Id}\n{p.Name}\n{p.Cost}\n{p.Description}"));
             return result;
         }
 
