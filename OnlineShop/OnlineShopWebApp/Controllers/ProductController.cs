@@ -7,8 +7,11 @@ namespace OnlineShopWebApp.Controllers
     {
         public string Index(int id)
         {
-            var product = ProductStorage.Products.FirstOrDefault(p => p.Id == id);
-            if (product == null) return "Продукт не найден";
+            var product = ProductStorage.GetProduct(id);
+            if (product == null)
+            {
+                return "Продукт не найден";
+            }           
             return $"Id{product.Id}\n{product.Name}\n{product.Cost}\n{product.Description}";
         }
     }
