@@ -6,13 +6,13 @@ namespace OnlineShopWebApp.Controllers
     {
         public IActionResult Index(string num1 = "0", string num2 = "0", string signOperation = "+")
         {
-            var validOperations = new string[] { "+", "-", "*"};
+         var validOperations = new string[] { "+", "-", "*"};
             if (!validOperations.Contains(signOperation))
             {
                 return Content("Неправильный знак арифметической операции. Используйте +, -, *");
             }
-           var isValidNumOne = double.TryParse(num1, out double numberOne);
-           var isValidNumTwo = double.TryParse(num2, out double numberTwo);
+         var isValidNumOne = double.TryParse(num1, out double numberOne);
+         var isValidNumTwo = double.TryParse(num2, out double numberTwo);
             if (!isValidNumOne)
             {
                 numberOne = 0;
@@ -39,8 +39,8 @@ namespace OnlineShopWebApp.Controllers
                     result = numberOne * numberTwo;
                     break;
             }
-            var answer = $"{numberOne} {signOperation} {numberTwo} = {result}";
-            return Content(answer);
+         var answer = $"{numberOne} {signOperation} {numberTwo} = {result}";
+         return Content(answer);
 
         }
     }
