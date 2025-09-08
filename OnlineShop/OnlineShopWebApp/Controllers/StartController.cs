@@ -8,21 +8,21 @@ namespace OnlineShopWebApp.Controllers
     {
         public IActionResult Hello()
         {
-            int dateTime = DateTime.Now.Hour;
-            if (dateTime >= 0 && dateTime < 6)
+            var dateTimeNow = DateTime.Now.Hour;
+            if (dateTimeNow < 6)
             {
-                return Content ("Доброй ночи");
+                return Content("Доброй ночи");
             }
-            if (dateTime >= 6 && dateTime < 11)
+            if (dateTimeNow < 11)
             {
-                return Content ("Доброе утро");
+                return Content("Доброе утро");
             }
-            if (dateTime >= 12 && dateTime < 17)
+            if (dateTimeNow < 17)
             {
-                return Content ("Добрый день");
-            }            
-                return Content ("Добрый вечер");
-            
+                return Content("Добрый день");
+            }
+            return Content("Добрый вечер");
+
 
         }
     }
