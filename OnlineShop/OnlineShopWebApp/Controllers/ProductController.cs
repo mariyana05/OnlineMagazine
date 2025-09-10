@@ -12,7 +12,7 @@ namespace OnlineShopWebApp.Controllers
             {
                 return "Продукт не найден";
             }           
-            return $"Id{product.Id}\n{product.Name}\n{product.Cost}\n{product.Description}";
+            return $"Id{product.Id}\n{product.Name}\nCost{product.Cost}\n{product.Description}";
         }
     }
 }
