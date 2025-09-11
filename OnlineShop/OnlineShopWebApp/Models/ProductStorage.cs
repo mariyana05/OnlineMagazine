@@ -26,6 +26,7 @@ namespace OnlineShopWebApp.Models
             { 
                 WriteIndented = true 
             };
+            
             var json = JsonSerializer.Serialize(inicialProduct);
         }
         public static List<Product> GetAll()
