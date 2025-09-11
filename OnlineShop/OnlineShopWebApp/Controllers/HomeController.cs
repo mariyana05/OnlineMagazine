@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
+using System.Linq;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -15,9 +16,9 @@ namespace OnlineShopWebApp.Controllers
        
         public string Index()
         {
-            var products = ProductStorage.Products;
-            var result = string.Join("\n\n", products.Select(p => $"Id{p.Id}\n{p.Name}\n{p.Cost}\n{p.Description}"));
-            return result;
+            var products = ProductStorage.GetAll();
+            return string.Join("\n\n", products.Select(p => $"Id {p.Id}\n{p.Name}\n{p.Cost}\n{p.Description}"));
+            
         }
 
         public IActionResult Privacy()
