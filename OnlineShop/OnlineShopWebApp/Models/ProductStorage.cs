@@ -25,9 +25,15 @@ namespace OnlineShopWebApp.Models
             var options = new JsonSerializerOptions 
             { 
                 WriteIndented = true 
-            };
-            
-            var json = JsonSerializer.Serialize(inicialProduct);
+            };            
+            var json = JsonSerializer.Serialize(inicialProduct, options);
+
+            var dirictory = Path.GetDirectoryName(_jsonFilePath);
+            if (!Directory.Exists(_jsonFilePath)) 
+            {
+                Directory.CreateDirectory(_jsonFilePath);
+            }
+            File.WriteAllText(dirictory, json);            
         }
         public static List<Product> GetAll()
         {
