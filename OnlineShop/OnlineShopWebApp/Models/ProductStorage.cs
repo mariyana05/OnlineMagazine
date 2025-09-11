@@ -1,17 +1,52 @@
-﻿namespace OnlineShopWebApp.Models
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
+
+
+namespace OnlineShopWebApp.Models
+
 {
     public static class ProductStorage
     {
-        public static List<Product> Products { get; } = new List<Product>
+        private static readonly string _jsonFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "data", "products.json");
+        public static void InitializeProducts()
         {
-            new Product("Name1", 1, "Description1"),
-            new Product("Name2", 2, "Description2"),
-            new Product("Name3", 3, "Description3")
-        };
+            ResetIdCounter();
+            var inicialProduct = new List<Product>
+            {
+                new Product("Name1", 100.0m, "Description1"),
+                new Product("Name2", 200.0m, "Description2"),
+                new Product("Name3", 300.0m, "Description3")
+
+            };
+            var options = new JsonSerializerOptions 
+            { 
+                WriteIndented = true 
+            };
+            var json = JsonSerializer.Serialize(inicialProduct);
+        }
+        public static List<Product> GetAll()
+        {
+            if (!File.Exists(_jsonFilePath))
+            {
+                return new List<Product>();
+            }
+            var json = File.ReadAllText(_jsonFilePath);
+            return JsonSerializer.Deserialize<List<Product>>(json) ?? new List<Product>();
+        }
+        
         public static Product? GetProductById(int id)
         {
            return Products.FirstOrDefault (x => x.Id == id);
         }
-
+        private static void ResetIdCounter()
+        {
+            var fieldInfo = typeof(Product)
+                .GetField("_productIdCounter", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+                fieldInfo?.SetValue(null, 1);
+        }
     }
 }
