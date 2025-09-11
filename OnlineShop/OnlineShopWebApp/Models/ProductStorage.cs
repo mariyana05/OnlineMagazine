@@ -39,7 +39,7 @@ namespace OnlineShopWebApp.Models
         {
             if (!File.Exists(_jsonFilePath))
             {
-                return new List<Product>();
+                InitializeProducts();
             }
             var json = File.ReadAllText(_jsonFilePath);
             return JsonSerializer.Deserialize<List<Product>>(json) ?? new List<Product>();
