@@ -45,7 +45,7 @@ namespace OnlineShopWebApp.Models
             return JsonSerializer.Deserialize<List<Product>>(json) ?? new List<Product>();
         }
         
-        public static Product? GetProductById(int id)
+        public static Product? GetById(int id)
         {
             var products = GetAll();
             return products.FirstOrDefault (x => x.Id == id);
