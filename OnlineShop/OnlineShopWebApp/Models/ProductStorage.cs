@@ -47,7 +47,8 @@ namespace OnlineShopWebApp.Models
         
         public static Product? GetProductById(int id)
         {
-           return Products.FirstOrDefault (x => x.Id == id);
+            var products = GetAll();
+            return products.FirstOrDefault (x => x.Id == id);
         }
         private static void ResetIdCounter()
         {
