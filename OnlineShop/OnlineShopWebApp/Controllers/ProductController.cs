@@ -5,14 +5,11 @@ namespace OnlineShopWebApp.Controllers
 {
     public class ProductController : Controller
     {
-        public string Index(int id)
+        public IActionResult Index(int id)
         {
             var product = ProductStorage.GetById(id);
-            if (product == null)
-            {
-                return "Продукт не найден";
-            }           
-            return $"Id{product.Id}\n{product.Name}\nCost{product.Cost}\n{product.Description}";
+            
+            return View(product);
         }
     }
 }
