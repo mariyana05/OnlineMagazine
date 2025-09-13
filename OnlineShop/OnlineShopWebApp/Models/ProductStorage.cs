@@ -14,26 +14,29 @@ namespace OnlineShopWebApp.Models
         private static readonly string _jsonFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "data", "products.json");
         public static void InitializeProducts()
         {
-            ResetIdCounter();
-            var inicialProduct = new List<Product>
-            {
-                new Product("Name1", 100.0m, "Description1"),
-                new Product("Name2", 200.0m, "Description2"),
-                new Product("Name3", 300.0m, "Description3")
+           ResetIdCounter();
+           if (!File.Exists(_jsonFilePath))
+           {
+              var inicialProduct = new List<Product>
+              {
+                  new Product("Name1", 100.0m, "Description1"),
+                  new Product("Name2", 200.0m, "Description2"),
+                  new Product("Name3", 300.0m, "Description3")
 
-            };
-            var options = new JsonSerializerOptions 
-            { 
-                WriteIndented = true 
-            };            
-            var json = JsonSerializer.Serialize(inicialProduct, options);
+              };
+              var options = new JsonSerializerOptions
+              {
+                  WriteIndented = true
+              };
+              var json = JsonSerializer.Serialize(inicialProduct, options);
 
-            var dirictory = Path.GetDirectoryName(_jsonFilePath);
-            if (!Directory.Exists(_jsonFilePath)) 
-            {
-                Directory.CreateDirectory(_jsonFilePath);
-            }
-            File.WriteAllText(dirictory, json);            
+              var dirictory = Path.GetDirectoryName(_jsonFilePath);
+              if (!Directory.Exists(dirictory))
+              {
+                  Directory.CreateDirectory(dirictory);
+              }
+                File.WriteAllText(_jsonFilePath, json);
+           }
         }
         public static List<Product> GetAll()
         {

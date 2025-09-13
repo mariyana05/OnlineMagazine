@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Name1",
+    "Cost": 100.0,
+    "Description": "Description1",
+    "Id": 1
+  },
+  {
+    "Name": "Name2",
+    "Cost": 200.0,
+    "Description": "Description2",
+    "Id": 2
+  },
+  {
+    "Name": "Name3",
+    "Cost": 300.0,
+    "Description": "Description3",
+    "Id": 3
+  }
+]
