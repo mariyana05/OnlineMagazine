@@ -12,8 +12,8 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var products = ProductStorage.Products;
-            var result = string.Join("\n\n", products.Select(p => $"Id{p.Id}\n{p.Name}\n{p.Cost}\n{p.Description}"));
-            return View();
+            return View(products);
+            
         }
 
         public IActionResult Privacy()
