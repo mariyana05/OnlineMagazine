@@ -8,16 +8,12 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
-        {
-            _logger = logger;
-        }
-       
-        public string Index()
+               
+        public IActionResult Index()
         {
             var products = ProductStorage.Products;
             var result = string.Join("\n\n", products.Select(p => $"Id{p.Id}\n{p.Name}\n{p.Cost}\n{p.Description}"));
-            return result;
+            return View();
         }
 
         public IActionResult Privacy()
