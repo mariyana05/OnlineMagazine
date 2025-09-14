@@ -1,12 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
     public class CartController : Controller
     {
-        public IActionResult Index(int userID)
+        public static string userId = "UserId";
+        public IActionResult Index()
         {
-            return View();
+            var cart = CartsStorage.GetById(userId);
+            return View(cart);
         }
 
         public IActionResult Add(int productId)
