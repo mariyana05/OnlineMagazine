@@ -3,7 +3,10 @@ namespace OnlineShopWebApp.Models
 {
     public static class CartsStorage
     {
-        private static List<Cart> _carts = new List<Cart>();
+        private static List<Cart> _carts = new List<Cart>
+        {
+            new Cart ()
+        };
         
         public static Cart? GetById(string userID)
         { 
