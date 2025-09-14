@@ -1,4 +1,5 @@
-﻿namespace OnlineShopWebApp.Models
+﻿
+namespace OnlineShopWebApp.Models
 {
     public static class CartsStorage
     {
@@ -9,6 +10,9 @@
             return _carts.FirstOrDefault(cart => cart.UserId == userID);
         }
 
-        
+        public static void Add(Product product, string userId)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

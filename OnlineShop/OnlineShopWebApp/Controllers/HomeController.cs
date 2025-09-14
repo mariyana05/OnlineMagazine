@@ -11,7 +11,7 @@ namespace OnlineShopWebApp.Controllers
                
         public IActionResult Index()
         {
-            var products = ProductStorage.Products;
+            var products = ProductsStorage.Products;
             return View(products);
             
         }

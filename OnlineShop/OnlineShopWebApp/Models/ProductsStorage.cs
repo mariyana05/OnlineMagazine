@@ -1,6 +1,6 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public static class ProductStorage
+    public static class ProductsStorage
     {
         public static List<Product> Products { get; } = new List<Product>
         {

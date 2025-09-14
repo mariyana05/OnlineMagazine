@@ -14,8 +14,12 @@ namespace OnlineShopWebApp.Controllers
 
         public IActionResult Add(int productId)
         {
-            
-            return View();
+            var product = ProductsStorage.GetById(productId);
+            if (product != null)
+            { 
+                CartsStorage.Add(product, userId);
+            }
+            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -7,7 +7,7 @@ namespace OnlineShopWebApp.Controllers
     {
         public IActionResult Index(int id)
         {
-            var product = ProductStorage.GetById(id);
+            var product = ProductsStorage.GetById(id);
             
             return View(product);
         }
