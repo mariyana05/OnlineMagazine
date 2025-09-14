@@ -5,7 +5,7 @@ namespace OnlineShopWebApp.Controllers
 {
     public class CartController : Controller
     {
-        public static string userId = "UserId";
+        public static string userId = "user1";
         public IActionResult Index()
         {
             var cart = CartsStorage.GetById(userId);
