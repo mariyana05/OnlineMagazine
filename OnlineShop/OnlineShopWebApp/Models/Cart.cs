@@ -2,9 +2,9 @@
 {
     public class Cart
     {
-        public int Id { get; }
-        public string UserId { get; }   
-        public List<CartItem> Items { get; }
+        public Guid Id { get; set; }
+        public string UserId { get; set; }   
+        public List<CartItem> Items { get; set; }
         public decimal? BasketPrice => Items?.Sum(item => item.Cost);
     }
 }
