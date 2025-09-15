@@ -7,14 +7,18 @@
             <div class="card h-100">
                 <img class="card-img-top" src=@Model.PhotoPath style="max-height:150px; width:auto;">
                 <div class="card-body text-center">
-                    <h4>@Model.Name</h4>
+                    <a class="text-success" asp-controller="Product" asp-action="Index" asp-route-id="@Model.Id">
+                        <h5>@Model.Name</h5>
+                    </a>
                     <h2 class="text-danger">@Model.Cost.ToString("c")</h2>
-
-                    <a class="btn btn-success" href="#">Добавить в корзину</a>
+                    <div class="d-flex flex-column gap-2">
+                        <a class="btn btn-success" href="#">Добавить в корзину</a>
+                        <a class="btn btn-success" asp-controller="Home" asp-action="Index">Продолжить покупки</a>
+                    </div>
                 </div>
             </div>
         </div>
-        
+       
 
     }
     else
@@ -23,6 +27,7 @@
             <h2>Такого товара не существует!</h2>
         </div>
     }
+    
 </div>
 
 
