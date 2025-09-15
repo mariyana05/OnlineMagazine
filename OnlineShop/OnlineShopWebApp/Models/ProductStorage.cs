@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace OnlineShopWebApp.Models
@@ -11,7 +12,7 @@ namespace OnlineShopWebApp.Models
 {
     public static class ProductStorage
     {
-        private static readonly string _jsonFilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "data", "products.json");
+        private const string _jsonFilePath = "wwwroot/data/products.json";
         public static void InitializeProducts()
         {
            ResetIdCounter();
