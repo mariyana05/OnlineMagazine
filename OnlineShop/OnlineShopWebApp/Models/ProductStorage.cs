@@ -15,7 +15,7 @@ namespace OnlineShopWebApp.Models
         private const string _jsonFilePath = "wwwroot/data/products.json";
         public static void InitializeProducts()
         {
-           ResetIdCounter();
+           
            if (!File.Exists(_jsonFilePath))
            {
               var inicialProduct = new List<Product>
@@ -54,11 +54,6 @@ namespace OnlineShopWebApp.Models
             var products = GetAll();
             return products.FirstOrDefault (x => x.Id == id);
         }
-        private static void ResetIdCounter()
-        {
-            var fieldInfo = typeof(Product)
-                .GetField("_productIdCounter", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
-                fieldInfo?.SetValue(null, 1);
-        }
+        
     }
 }
