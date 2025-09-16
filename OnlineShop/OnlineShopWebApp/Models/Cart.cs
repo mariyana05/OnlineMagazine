@@ -1,10 +1,13 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public record Cart(Guid Id, string UserId, List<CartItem> Items)
+    public class Cart
     {
-        public Cart(string userId, List<CartItem> items)
-            : this(Guid.NewGuid(), userId, items) { }
-
-        public decimal? BasketPrice => Items?.Sum(item => item.Cost);
+        public int Id { get; set; }
+        public string UserId { get; set; }
+        public List<CartItem> Items { get; set; }
+        public decimal? TotalCost => Items?.Sum(item => item.Cost);
+        
     }
+        
+    
 }
