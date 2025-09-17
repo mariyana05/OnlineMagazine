@@ -14,7 +14,7 @@ namespace OnlineShopWebApp.Models
             var cartExists = GetById(userId);
             if (cartExists == null)
             {
-                cartExists = new Cart("userId", new List<CartItem>())
+                cartExists = new Cart()
                 {
                     Id = Guid.NewGuid(),
                     UserId = userId,
