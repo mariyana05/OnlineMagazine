@@ -2,7 +2,7 @@
 
 namespace OnlineShopWebApp.Models
 {
-    public static class DoctorStorage
+    public static class DoctorsStorage
     {
         public static List<Doctor> Doctors { get; } = new List<Doctor>
         {
