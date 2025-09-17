@@ -3,13 +3,13 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class ProductController : Controller
+    public class DoctorController : Controller
     {
         public IActionResult Index(int id)
         {
-            var product = ProductStorage.GetById(id);
+            var doctor = DoctorsStorage.GetById(id);
             
-            return View(product);
+            return View(doctor);
         }
     }
 }

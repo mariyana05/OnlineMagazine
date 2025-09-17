@@ -1,4 +1,4 @@
-﻿@model Product
+﻿@model Doctor
 
 <div class="row justify-content-center">
     @if (Model != null)
@@ -7,7 +7,7 @@
             <div class="card h-100">
                 <img class="card-img-top" src=@Model.PhotoPath style="max-height:150px; width:auto;">
                 <div class="card-body text-center">
-                    <a class="text-success" asp-controller="Product" asp-action="Index" asp-route-id="@Model.Id">
+                    <a class="text-success" asp-controller="Doctor" asp-action="Index" asp-route-id="@Model.Id">
                         <h5>@Model.Name</h5>
                     </a>
                     <h2 class="text-danger">@Model.Cost.ToString("c")</h2>
@@ -17,8 +17,7 @@
                     </div>
                 </div>
             </div>
-        </div>
-       
+        </div>       
 
     }
     else
