@@ -1,5 +1,4 @@
-﻿using OnlineShopWebApp.Models.YourMvcApp.Models;
-
+﻿
 namespace OnlineShopWebApp.Models
 {
     public static class DoctorsStorage

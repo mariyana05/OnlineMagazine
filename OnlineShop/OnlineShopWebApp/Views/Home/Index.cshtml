@@ -1,0 +1,33 @@
+﻿@model List<Doctor>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<div class="row">
+@if (Model != null)
+{
+    @foreach (var doctor in Model)
+    {         
+                      
+            <div class="col-3 mb-3">
+                <div class="card h-100">                   
+                    
+                    <div class="card-body text-center">
+                        <a class="text-success" asp-controller="Doctor" asp-action="Index" asp-route-id="@doctor.Id">
+                            <h5>@doctor.Name</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <a class="btn btn-success" href="#">Лист ожидания</a>
+                            <a class="btn btn-success" href="#">Записаться на прием</a>
+                         </div>
+                            <h5>@doctor.Shift</h5>
+                            <h5>@doctor.Schedule</h5>
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+
+    }
+}
+@*  <a class="btn btn-success" href="/cart/add?productId=@product.Id">Добавить в корзину</a> *@

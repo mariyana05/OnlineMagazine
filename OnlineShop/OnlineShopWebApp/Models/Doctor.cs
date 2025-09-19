@@ -1,27 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations; // Для DisplayAttribute
 namespace OnlineShopWebApp.Models
-{     
-        public enum ShiftType
+{
+    public class Doctor
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public int Shift { get; set; } // Добавляем поле для смены            
+
+        public List<string> GetShiftSchedule(int shift)
         {
-            [Display(Name = "Первая смена")]
-            FirstShift,
-            [Display(Name = "Вторая смена")]
-            SecondShift
+            var schedule = new List<string>();
+            int beginningWorkingHours = shift == 1 ? 8 : 14;            
+
+            for (int i = beginningWorkingHours; i < 8; i++)
+            {
+               string timeInterval = $"{i}:00 - {i + 1}:00";
+               schedule.Add(timeInterval);
+            }
+            return schedule;
         }
-        public class Doctor
-        {
-            public int Id { get; set; }
-            public string Name { get; set; }
-            public ShiftType Shift { get; set; } // Добавляем поле для смены
-            public List<ScheduleEntry> Schedule { get; set; }
-        }
-        public class ScheduleEntry
-        {
-            public DateTime AppointmentTime { get; set; }
-            public string Description { get; set; }
-        }  
 
 
+
+    }
+    
 }

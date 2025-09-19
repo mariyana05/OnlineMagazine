@@ -5,15 +5,16 @@
     {
         <div class="col-3 mb-3">
             <div class="card h-100">
-               @*  <img class="card-img-top" src=@Model.PhotoPath style="max-height:150px; width:auto;"> *@
+               
                 <div class="card-body text-center">
                     <a class="text-success" asp-controller="Doctor" asp-action="Index" asp-route-id="@Model.Id">
                         <h5>@Model.Name</h5>
+                        <h5>@Model.Shift</h5>
+                        <h5>@Model.Schedule</h5>
                     </a>
-                    @* <h2 class="text-danger">@Model.Cost.ToString("c")</h2> *@
                     <div class="d-flex flex-column gap-2">
-                        <a class="btn btn-success" href="#">Добавить в корзину</a>
-                        <a class="btn btn-success" asp-controller="Home" asp-action="Index">Продолжить покупки</a>
+                        <a class="btn btn-success" href="#">Записаться на прием</a>
+                        <a class="btn btn-success" href="#">Лист ожидания</a>                        
                     </div>
                 </div>
             </div>
