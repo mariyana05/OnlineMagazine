@@ -6,7 +6,10 @@ namespace OnlineShopWebApp.Models
     {
         public int Id { get; set; }
         public string Name { get; set; }
-        public int Shift { get; set; } // Добавляем поле для смены            
+        public int Shift { get; set; } // Добавляем поле для смены
+        public List<ScheduleEntery> Schedule {  get; set; } = new List<ScheduleEntery>();
+
+
 
         public List<string> GetShiftSchedule(int shift)
         {
