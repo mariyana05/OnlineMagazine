@@ -1,27 +1,43 @@
 ﻿using System;
 using System.Collections.Generic;
+
 namespace OnlineShopWebApp.Models
 {
     public class Doctor
     {
+        public enum ShiftType
+        {
+            FirstShift,
+            SecondShift
+        }
         public int Id { get; set; }
         public string Name { get; set; }
-        public int Shift { get; set; } // Добавляем поле для смены
-        public List<ScheduleEntery> Schedule {  get; set; } = new List<ScheduleEntery>();
+        public ShiftType Shift { get; set; } // Добавляем поле для смены
+        public List<ScheduleEntry> Schedule {  get; set; } = new List<ScheduleEntry>();
 
-
-
-        public List<string> GetShiftSchedule(int shift)
+        public List<string> GetShiftSchedule()
         {
-            var schedule = new List<string>();
-            int beginningWorkingHours = shift == 1 ? 8 : 14;            
+            var intervals = new List<string>();
+            TimeSpan start;
+            int count;
 
-            for (int i = beginningWorkingHours; i < 8; i++)
+            if (Shift == ShiftType.FirstShift)
             {
-               string timeInterval = $"{i}:00 - {i + 1}:00";
-               schedule.Add(timeInterval);
+                start = new TimeSpan(8, 0, 0);
+                count = 8;
             }
-            return schedule;
+            else
+            { 
+                start = new TimeSpan(14, 0, 0);
+                count = 8;
+            }
+            for (int i = 0; i < count; i++)
+            {
+                var from = start.Add(new TimeSpan(i, 0, 0));
+                var to = start.Add(new TimeSpan(i + 1, 0, 0));
+                intervals.Add($"{from:hh\\:mm} - {to:hh\\:mm}");
+            }
+            return intervals;
         }
 
 
