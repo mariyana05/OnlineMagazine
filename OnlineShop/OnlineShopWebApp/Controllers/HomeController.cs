@@ -9,7 +9,7 @@ namespace OnlineShopWebApp.Controllers
         private readonly ProductsStorage _productsStorage;
         public HomeController(ProductsStorage productsStorage) 
         { 
-            this._productsStorage = productsStorage;
+            _productsStorage = productsStorage;
         }               
         public IActionResult Index()
         {

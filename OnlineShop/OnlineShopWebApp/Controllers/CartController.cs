@@ -5,19 +5,28 @@ namespace OnlineShopWebApp.Controllers
 {
     public class CartController : Controller
     {
+        private readonly ProductsStorage _productsStorage;
+        private readonly CartsStorage _cartsStorage;
+
+        public CartController(ProductsStorage productsStorage, CartsStorage cartsStorage)
+        {
+            _productsStorage = productsStorage;
+            _cartsStorage = cartsStorage;
+        }
+
         public static string userId = "user1";
         public IActionResult Index()
         {
-            var cart = CartsStorage.GetById(userId);
+            var cart = _cartsStorage.GetById(userId);
             return View(cart);
         }
 
         public IActionResult Add(int productId)
         {
-            var product = ProductsStorage.GetById(productId);
+            var product = _productsStorage.GetById(productId);
             if (product != null)
-            { 
-                CartsStorage.Add(product, userId);
+            {
+                _cartsStorage.Add(product, userId);
             }
             return RedirectToAction(nameof(Index));
         }
