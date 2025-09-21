@@ -1,15 +1,15 @@
 ﻿
 namespace OnlineShopWebApp.Models
 {
-    public static class CartsStorage
+    public class CartsStorage
     {
-        private static List<Cart> _carts = new List<Cart> {};
+        private List<Cart> _carts = new List<Cart> {};
               
-        public static Cart? GetById(string userId)
+        public Cart? GetById(string userId)
         { 
             return _carts.FirstOrDefault(cart => cart.UserId == userId);
         }
-        public static void Add(Product product, string userId)
+        public void Add(Product product, string userId)
         {
             var cartExists = GetById(userId);
             if (cartExists == null)

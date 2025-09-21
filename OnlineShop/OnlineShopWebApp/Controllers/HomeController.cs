@@ -6,16 +6,12 @@ namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-               
+                       
         public IActionResult Index()
         {
             var products = ProductsStorage.Products;
-            return View(products);
-            
+            return View(products);            
         }
-
         public IActionResult Privacy()
         {
            return View();
