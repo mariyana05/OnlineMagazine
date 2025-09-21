@@ -1,3 +1,5 @@
+using OnlineShopWebApp.Models;
+
 namespace OnlineShopWebApp
 {
     public class Program
@@ -8,6 +10,8 @@ namespace OnlineShopWebApp
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddSingleton<ProductsStorage>();
+            builder.Services.AddSingleton<CartsStorage>();
 
             var app = builder.Build();
 
