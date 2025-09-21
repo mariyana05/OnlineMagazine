@@ -6,10 +6,14 @@ namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
     {
-                       
+        private readonly ProductsStorage _productsStorage;
+        public HomeController(ProductsStorage productsStorage) 
+        { 
+            this._productsStorage = productsStorage;
+        }               
         public IActionResult Index()
         {
-            var products = ProductsStorage.Products;
+            var products = _productsStorage.Products;
             return View(products);            
         }
         public IActionResult Privacy()
@@ -17,10 +21,6 @@ namespace OnlineShopWebApp.Controllers
            return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        
     }
 }
