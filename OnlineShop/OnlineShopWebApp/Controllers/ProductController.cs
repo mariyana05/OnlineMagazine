@@ -5,9 +5,16 @@ namespace OnlineShopWebApp.Controllers
 {
     public class ProductController : Controller
     {
+        private readonly ProductsStorage _productsStorage;
+
+        public ProductController(ProductsStorage productsStorage)
+        {
+            _productsStorage = productsStorage;
+        }
+
         public IActionResult Index(int id)
         {
-            var product = ProductsStorage.GetById(id);
+            var product = _productsStorage.GetById(id);
             
             return View(product);
         }
