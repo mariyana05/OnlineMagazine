@@ -1,6 +1,13 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public class ProductsStorage
+    public interface IProductsStorage
+    {
+        List<Product> Products { get; }
+
+        Product? GetById(int id);
+    }
+
+    public class InMemoryProductsStorage : IProductsStorage
     {
         public List<Product> Products { get; } = new List<Product>
         {
@@ -10,7 +17,7 @@
         };
         public Product? GetById(int id)
         {
-           return Products.FirstOrDefault (x => x.Id == id);
+            return Products.FirstOrDefault(x => x.Id == id);
         }
 
     }

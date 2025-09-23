@@ -6,8 +6,8 @@ namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ProductsStorage _productsStorage;
-        public HomeController(ProductsStorage productsStorage) 
+        private readonly InMemoryProductsStorage _productsStorage;
+        public HomeController(InMemoryProductsStorage productsStorage) 
         { 
             _productsStorage = productsStorage;
         }               

@@ -5,10 +5,10 @@ namespace OnlineShopWebApp.Controllers
 {
     public class CartController : Controller
     {
-        private readonly ProductsStorage _productsStorage;
+        private readonly InMemoryProductsStorage _productsStorage;
         private readonly InMemoryCartsStorage _cartsStorage;
 
-        public CartController(ProductsStorage productsStorage, InMemoryCartsStorage cartsStorage)
+        public CartController(InMemoryProductsStorage productsStorage, InMemoryCartsStorage cartsStorage)
         {
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;
