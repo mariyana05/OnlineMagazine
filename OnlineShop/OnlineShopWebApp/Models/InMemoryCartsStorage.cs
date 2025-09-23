@@ -3,9 +3,10 @@ namespace OnlineShopWebApp.Models
 {
     public interface ICartsStorage
     {
-        void Add(Product product, string userId);
-        void Edit(int productId, string userId);
+        void Add(Product product, string userId);        
         Cart? GetById(string userId);
+        void Increase(int productId, string userId);
+        void Reduce(int productId, string userId);
     }
 
     public class InMemoryCartsStorage : ICartsStorage
@@ -62,6 +63,16 @@ namespace OnlineShopWebApp.Models
             var cartExists = GetById(userId);
             var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == productId);
             cartItem.Quantity +=1;
+        }
+        public void Reduce(int productId, string userId)
+        {
+            var cartExists = GetById(userId);
+            var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == productId);
+            cartItem.Quantity -= 1;
+            if (cartItem.Quantity <= 0)
+            {
+                cartExists.Items.Remove(cartItem);
+            }
         }
     }
 }
