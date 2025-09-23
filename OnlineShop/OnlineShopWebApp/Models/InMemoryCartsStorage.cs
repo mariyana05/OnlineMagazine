@@ -3,7 +3,8 @@ namespace OnlineShopWebApp.Models
 {
     public interface ICartsStorage
     {
-        void Add(Product product, string userId);        
+        void Add(Product product, string userId);
+        void Clear(string userId);
         Cart? GetById(string userId);
         void Increase(int productId, string userId);
         void Reduce(int productId, string userId);
@@ -74,5 +75,11 @@ namespace OnlineShopWebApp.Models
                 cartExists.Items.Remove(cartItem);
             }
         }
+        public void Clear(string userId)
+        {
+            var cartExists = GetById(userId);
+            cartExists.Items.Clear();
+        }
+
     }
 }

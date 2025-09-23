@@ -41,5 +41,10 @@ namespace OnlineShopWebApp.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        public IActionResult Clear()
+        {
+            _cartsStorage.Clear(Constants.UserId);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
