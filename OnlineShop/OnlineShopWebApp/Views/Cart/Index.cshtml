@@ -22,7 +22,13 @@
                             <td class="fw-bold">@(i + 1)</td>
                             <td align="left">@Model.Items[i].Product.Name</td>
                             <td align="left">@Model.Items[i].Product.Cost.ToString("c")</td>
-                            <td>@Model.Items[i].Quantity</td>
+                            <td>
+                                <a class="btn btn-success" href="#" style="width:30px; height:30px; padding:0; font-size:16px; line-height:30px; text-align:center; display:inline-block; vertical-align: middle;">-</a>
+                                @Model.Items[i].Quantity
+                                <a class="btn btn-success" href="#" style="width:30px; height:30px; padding:0; font-size:16px; line-height:30px; text-align:center; display:inline-block; vertical-align: middle;">+</a>
+                            </td>
+
+
                             <td class="fw-bold">@Model.Items[i].Cost.ToString("c")</td>
                         </tr>
                     }
