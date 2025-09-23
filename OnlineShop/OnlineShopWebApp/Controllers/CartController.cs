@@ -30,10 +30,8 @@ namespace OnlineShopWebApp.Controllers
             return RedirectToAction(nameof(Index));
         }
         public IActionResult Edit(int productId)
-
         {
-            var product = _productsStorage.GetById(productId);
-            _cartsStorage.Edit(product, Constants.UserId);        
+            _cartsStorage.Edit(productId, Constants.UserId);        
 
             return RedirectToAction(nameof(Index));
         }
