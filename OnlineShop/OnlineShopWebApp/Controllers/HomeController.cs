@@ -16,11 +16,7 @@ namespace OnlineShopWebApp.Controllers
         {
             var products = _productsStorage.GetAll();
             return View(products);            
-        }
-        public IActionResult Privacy()
-        {
-           return View();
-        }
+        }       
 
         
     }
