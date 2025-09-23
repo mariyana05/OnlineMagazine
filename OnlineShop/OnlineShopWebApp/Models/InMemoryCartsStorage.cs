@@ -57,7 +57,7 @@ namespace OnlineShopWebApp.Models
             }
 
         }
-        public void Edit(int productId, string userId)
+        public void Increase(int productId, string userId)
         {
             var cartExists = GetById(userId);
             var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == productId);
