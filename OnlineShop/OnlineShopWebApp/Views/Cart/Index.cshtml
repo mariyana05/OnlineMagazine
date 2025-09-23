@@ -23,9 +23,12 @@
                             <td align="left">@Model.Items[i].Product.Name</td>
                             <td align="left">@Model.Items[i].Product.Cost.ToString("c")</td>
                             <td>
-                                <a class="btn btn-success" href="#" style="width:30px; height:30px; padding:0; font-size:16px; line-height:30px; text-align:center; display:inline-block; vertical-align: middle;">-</a>
+                                <a class="btn btn-success" asp-action="#" style="width:30px; height:30px; padding:0; font-size:16px; line-height:30px; text-align:center; display:inline-block; vertical-align: middle;">-</a>
                                 @Model.Items[i].Quantity
-                                <a class="btn btn-success" href="#" style="width:30px; height:30px; padding:0; font-size:16px; line-height:30px; text-align:center; display:inline-block; vertical-align: middle;">+</a>
+                                <a class="btn btn-success"
+                                asp-controller="Cart"
+                                asp-action="Edit"
+                                   asp-route-productId="@Model.Items[i].Product.Id" style="width:30px; height:30px; padding:0; font-size:16px; line-height:30px; text-align:center; display:inline-block; vertical-align: middle;">+</a>
                             </td>
 
 

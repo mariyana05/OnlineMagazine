@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
 
+
 namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
@@ -13,7 +14,7 @@ namespace OnlineShopWebApp.Controllers
         }               
         public IActionResult Index()
         {
-            var products = _productsStorage.Products;
+            var products = _productsStorage.GetAll();
             return View(products);            
         }
         public IActionResult Privacy()

@@ -13,11 +13,19 @@
                 <div class="card shadow">
                    <img class="card-img-top" src="@product.PhotoPath" style="max-height:150px; width:auto;">
                     <div class="card-body text-center">
-                        <a class="text-success" href="/product/index/@product.Id">
-                            <h5>@product.Name</h5>
+                        <a class="text-success" 
+                        asp-controller="Product"
+                        asp-action="Index"
+                        asp-route-productId="@product.Id">
+                        <h5>@product.Name</h5>
                         </a>
                         <h2 class="text-danger">@product.Cost.ToString("c")</h2>
-                        <a class="btn btn-success" href="/cart/add?productId=@product.Id">Добавить в корзину</a>
+                        <a class="btn btn-success" 
+                        asp-controller="Cart" 
+                        asp-action="Add" 
+                        asp-route-productId="@product.Id">
+                        Добавить в корзину
+                        </a>
                     </div>
                 </div>
             </div>

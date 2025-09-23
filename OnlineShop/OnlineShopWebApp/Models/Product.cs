@@ -1,11 +1,9 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-        public record Product(string Name, decimal Cost, string Description)
-        {           
-           private static int _productIdCounter = 1;
-           public string? PhotoPath { get; } = "/img/imgDoctor.jpg";
-           public int Id { get; init; } = _productIdCounter++;
-        }      
+    public record Product(int Id, string Name, decimal Cost, string? Description)
+    {
+        public string? PhotoPath { get; init; } = "/img/imgDoctor.jpg";
+        public override string ToString() => $"{Id}{Environment.NewLine}{Name}{Environment.NewLine}{Cost:c}";
+    }
 
-    
 }

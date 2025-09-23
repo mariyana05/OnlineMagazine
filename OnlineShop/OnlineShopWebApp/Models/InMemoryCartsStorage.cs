@@ -4,6 +4,7 @@ namespace OnlineShopWebApp.Models
     public interface ICartsStorage
     {
         void Add(Product product, string userId);
+        void Edit(Product? product, string userId);
         Cart? GetById(string userId);
     }
 
@@ -55,6 +56,12 @@ namespace OnlineShopWebApp.Models
 
             }
 
+        }
+        public void Edit(Product product, string userId)
+        {
+            var cartExists = GetById(userId);
+            if (cartExists == null) { }
+              
         }
     }
 }

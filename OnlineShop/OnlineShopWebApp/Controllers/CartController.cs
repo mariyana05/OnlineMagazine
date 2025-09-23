@@ -13,11 +13,10 @@ namespace OnlineShopWebApp.Controllers
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;
         }
-
-        public static string userId = "user1";
+        
         public IActionResult Index()
         {
-            var cart = _cartsStorage.GetById(userId);
+            var cart = _cartsStorage.GetById(Constants.UserId);
             return View(cart);
         }
 
@@ -26,8 +25,16 @@ namespace OnlineShopWebApp.Controllers
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                _cartsStorage.Add(product, userId);
+                _cartsStorage.Add(product, Constants.UserId);
             }
+            return RedirectToAction(nameof(Index));
+        }
+        public IActionResult Edit(int productId)
+
+        {
+            var product = _productsStorage.GetById(productId);
+            _cartsStorage.Edit(product, Constants.UserId);        
+
             return RedirectToAction(nameof(Index));
         }
     }
