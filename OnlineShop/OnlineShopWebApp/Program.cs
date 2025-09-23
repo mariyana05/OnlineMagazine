@@ -11,7 +11,7 @@ namespace OnlineShopWebApp
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<ProductsStorage>();
-            builder.Services.AddSingleton<CartsStorage>();
+            builder.Services.AddSingleton<InMemoryCartsStorage>();
 
             var app = builder.Build();
 

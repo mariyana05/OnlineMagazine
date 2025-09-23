@@ -1,12 +1,18 @@
 ﻿
 namespace OnlineShopWebApp.Models
 {
-    public class CartsStorage
+    public interface ICartsStorage
     {
-        private List<Cart> _carts = new List<Cart> {};
-              
+        void Add(Product product, string userId);
+        Cart? GetById(string userId);
+    }
+
+    public class InMemoryCartsStorage : ICartsStorage
+    {
+        private List<Cart> _carts = new List<Cart> { };
+
         public Cart? GetById(string userId)
-        { 
+        {
             return _carts.FirstOrDefault(cart => cart.UserId == userId);
         }
         public void Add(Product product, string userId)
@@ -31,10 +37,10 @@ namespace OnlineShopWebApp.Models
                 _carts.Add(cartExists);
             }
             else
-            { 
+            {
                 var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == product.Id);
                 if (cartItem != null)
-                { 
+                {
                     cartItem.Quantity += 1;
                 }
                 else
@@ -46,7 +52,7 @@ namespace OnlineShopWebApp.Models
                         Quantity = 1
                     });
                 }
-                    
+
             }
 
         }
