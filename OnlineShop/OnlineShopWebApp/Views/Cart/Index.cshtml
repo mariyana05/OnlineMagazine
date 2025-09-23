@@ -52,7 +52,11 @@
                             Общая стоимость: @Model.TotalCost?.ToString("c")
                         </th>                        
                         <th colspan="1">
-                            <a class="btn btn-success" href="#">Оформить заказ</a>
+                            <a class="btn btn-success" 
+                            asp-controller="#"
+                            asp-action="#">
+                            Оформить заказ
+                        </a>
                         </th>
                     </tr>
                 </tfoot>
