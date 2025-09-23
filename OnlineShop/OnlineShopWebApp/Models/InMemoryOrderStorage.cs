@@ -1,16 +1,15 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public interface IOrderStorage
+    public interface IOrdersStorage
     {
-        Guid Id { get; set; }
-        List<CartItem> Items { get; set; }
-        string UserId { get; set; }
+        void Add(Order order);
     }
-
-    public class InMemoryOrderStorage : IOrderStorage
+    public class InMemoryOrderStorage : IOrdersStorage
     {
-        public Guid Id { get; set; }
-        public string UserId { get; set; }
-        public List<CartItem> Items { get; set; }
+        public static List<Order> _order = [];
+        public void Add(Order order) 
+        { 
+            _order.Add(order);
+        }    
     }
 }
