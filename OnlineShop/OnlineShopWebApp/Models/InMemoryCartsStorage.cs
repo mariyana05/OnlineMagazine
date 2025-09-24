@@ -5,19 +5,19 @@ namespace OnlineShopWebApp.Models
     {
         private List<Cart> _carts = new List<Cart> { };
 
-        public Cart? GetById(string userId)
+        public Cart? GetById(int userId)
         {
-            return _carts.FirstOrDefault(cart => cart.UserId == userId);
+            return _carts.FirstOrDefault(cart => cart.User.Id == userId);
         }
-        public void Add(Product product, string userId)
+        public void Add(Product product, User user)
         {
-            var cartExists = GetById(userId);
+            var cartExists = GetById(user.Id);
             if (cartExists == null)
             {
                 cartExists = new Cart()
                 {
                     Id = Guid.NewGuid(),
-                    UserId = userId,
+                    User = new User (Id = 1)
                     Items = new List<CartItem>()
                     {
                         new CartItem()
@@ -50,12 +50,7 @@ namespace OnlineShopWebApp.Models
             }
 
         }
-        //public void Increase(int productId, string userId)
-        //{
-        //    var cartExists = GetById(userId);
-        //    var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == productId);
-        //    cartItem.Quantity +=1;
-        //}
+       
         public void Reduce(int productId, string userId)
         {
             var cartExists = GetById(userId);

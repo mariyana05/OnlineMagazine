@@ -9,6 +9,7 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IProductsStorage _productsStorage;
         private readonly ICartsStorage _cartsStorage;
+        private readonly IUsersStorage _usersStorage;
 
         public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage)
         {
@@ -18,7 +19,7 @@ namespace OnlineShopWebApp.Controllers
         
         public IActionResult Index()
         {
-            var cart = _cartsStorage.GetById(Constants.UserId);
+            var cart = _cartsStorage.GetById(User user);
             return View(cart);
         }
 

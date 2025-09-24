@@ -4,11 +4,10 @@ namespace OnlineShopWebApp.Interface
 {
     public interface ICartsStorage
     {
-        void Add(Product product, string userId);
-        void Clear(string userId);
-        Cart? GetById(string userId);
-        //void Increase(int productId, string userId);
-        void Reduce(int productId, string userId);
+        void Add(Product product, int userId);
+        void Clear(int userId);
+        Cart? GetById(int userId);
+        void Reduce(int productId, int userId);
     }
 
 }
