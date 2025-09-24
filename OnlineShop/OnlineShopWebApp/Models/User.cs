@@ -1,6 +1,6 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public record User (int Id, string? Name, string? Address, string? PhoneNumber)
+    public record User (string Id, string? Name, string? Address, string? PhoneNumber)
     {
       
     }

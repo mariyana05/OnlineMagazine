@@ -8,16 +8,16 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly ICartsStorage _cartsStorage;
         private readonly IOrdersStorage _ordersStorage;
-        private readonly IUsersStorage _usersStorage;
-        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage, IUsersStorage usersStorage) 
+        
+        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage) 
         {
             _cartsStorage = cartsStorage;
             _ordersStorage = ordersStorage;
-            _usersStorage = usersStorage;
+            
         }
         public IActionResult Index()
         {
-            var cart = _cartsStorage.GetById(id);
+            var cart = _cartsStorage.GetById(Constants.UserId);
             return View(cart);
         }
         public IActionResult Buy()
@@ -28,7 +28,7 @@ namespace OnlineShopWebApp.Controllers
                 var order = new Order()
                 {
                     Id = Guid.NewGuid(),
-                    UserId = cart.User.Id,
+                    UserId = cart.UserId,
                     Items = cart.Items
                 };
                 _ordersStorage.Add(order);

@@ -1,23 +1,24 @@
 ﻿using OnlineShopWebApp.Interface;
+
 namespace OnlineShopWebApp.Models
 {    
     public class InMemoryCartsStorage : ICartsStorage
     {
         private List<Cart> _carts = new List<Cart> { };
 
-        public Cart? GetById(int userId)
+        public Cart? GetById(string userId)
         {
-            return _carts.FirstOrDefault(cart => cart.User.Id == userId);
+            return _carts.FirstOrDefault(cart => cart.UserId == userId);
         }
-        public void Add(Product product, User user)
+        public void Add(Product product, string userId)
         {
-            var cartExists = GetById(user.Id);
+            var cartExists = GetById(userId);
             if (cartExists == null)
             {
                 cartExists = new Cart()
                 {
                     Id = Guid.NewGuid(),
-                    User = new User (Id = 1)
+                    UserId = userId,
                     Items = new List<CartItem>()
                     {
                         new CartItem()
@@ -49,8 +50,7 @@ namespace OnlineShopWebApp.Models
 
             }
 
-        }
-       
+        }       
         public void Reduce(int productId, string userId)
         {
             var cartExists = GetById(userId);

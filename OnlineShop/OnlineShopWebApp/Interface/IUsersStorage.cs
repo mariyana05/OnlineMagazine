@@ -2,4 +2,5 @@
 public interface IUsersStorage
 {
     void Add(User user);
+    
 }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Interface;
-
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -11,15 +11,17 @@ namespace OnlineShopWebApp.Controllers
         private readonly ICartsStorage _cartsStorage;
         private readonly IUsersStorage _usersStorage;
 
-        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage)
+        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage, IUsersStorage usersStorage)
         {
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;
+            _usersStorage = usersStorage;
         }
-        
+         
         public IActionResult Index()
         {
-            var cart = _cartsStorage.GetById(User user);
+                      
+            var cart = _cartsStorage.GetById(Constants.UserId);           
             return View(cart);
         }
 
