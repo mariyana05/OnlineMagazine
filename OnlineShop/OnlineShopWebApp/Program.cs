@@ -1,4 +1,6 @@
 using OnlineShopWebApp.Models;
+using OnlineShopWebApp.Interface;
+
 
 namespace OnlineShopWebApp
 {
@@ -12,7 +14,7 @@ namespace OnlineShopWebApp
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<IProductsStorage,InMemoryProductsStorage>();
             builder.Services.AddSingleton<ICartsStorage, InMemoryCartsStorage>();
-            builder.Services.AddSingleton<IOrderStorage, InMemoryOrderStorage>();
+            builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
 
             var app = builder.Build();
 

@@ -1,11 +1,8 @@
-﻿namespace OnlineShopWebApp.Models
-{
-    public interface IProductsStorage
-    {
-        Product? GetById(int id);
-        List<Product> GetAll();
-    }
+﻿using OnlineShopWebApp.Interface;
 
+namespace OnlineShopWebApp.Models
+
+{   
     public class InMemoryProductsStorage : IProductsStorage
     {
        

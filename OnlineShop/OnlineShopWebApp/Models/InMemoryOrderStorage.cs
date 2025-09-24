@@ -1,10 +1,7 @@
-﻿namespace OnlineShopWebApp.Models
-{
-    public interface IOrdersStorage
-    {
-        void Add(Order order);
-    }
-    public class InMemoryOrderStorage : IOrdersStorage
+﻿using OnlineShopWebApp.Interface;
+namespace OnlineShopWebApp.Models
+{    
+    public class InMemoryOrdersStorage : IOrdersStorage
     {
         public static List<Order> _order = [];
         public void Add(Order order) 

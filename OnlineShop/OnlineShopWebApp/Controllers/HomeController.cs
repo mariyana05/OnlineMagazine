@@ -1,7 +1,5 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Models;
-
+using OnlineShopWebApp.Interface;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -16,8 +14,6 @@ namespace OnlineShopWebApp.Controllers
         {
             var products = _productsStorage.GetAll();
             return View(products);            
-        }       
-
-        
+        }         
     }
 }
