@@ -15,6 +15,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IProductsStorage,InMemoryProductsStorage>();
             builder.Services.AddSingleton<ICartsStorage, InMemoryCartsStorage>();
             builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
+            builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();
 
             var app = builder.Build();
 
