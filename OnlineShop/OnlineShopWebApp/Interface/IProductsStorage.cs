@@ -1,0 +1,11 @@
+﻿using OnlineShopWebApp.Models;
+
+namespace OnlineShopWebApp.Interface
+{
+    public interface IProductsStorage
+    {
+        Product? GetById(int id);
+        List<Product> GetAll();
+    }
+
+}

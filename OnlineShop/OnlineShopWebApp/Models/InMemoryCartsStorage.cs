@@ -1,15 +1,6 @@
-﻿
-namespace OnlineShopWebApp.Models
-{
-    public interface ICartsStorage
-    {
-        void Add(Product product, string userId);
-        void Clear(string userId);
-        Cart? GetById(string userId);
-        void Increase(int productId, string userId);
-        void Reduce(int productId, string userId);
-    }
-
+﻿using OnlineShopWebApp.Interface;
+namespace OnlineShopWebApp.Models{
+    
     public class InMemoryCartsStorage : ICartsStorage
     {
         private List<Cart> _carts = new List<Cart> { };
