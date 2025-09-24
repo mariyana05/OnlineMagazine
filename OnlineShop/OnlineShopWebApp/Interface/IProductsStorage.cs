@@ -1,6 +1,11 @@
-﻿namespace OnlineShopWebApp.Interface
+﻿using OnlineShopWebApp.Models;
+
+namespace OnlineShopWebApp.Interface
 {
-    public class IProductsStorage
+    public interface IProductsStorage
     {
+        List<Product> Products { get; }
+
+        Product? GetById(int id);
     }
 }
