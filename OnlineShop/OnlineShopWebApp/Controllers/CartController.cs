@@ -31,12 +31,7 @@ namespace OnlineShopWebApp.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-        //public IActionResult Increase(int productId)
-        //{
-        //    _cartsStorage.Increase(productId, Constants.UserId);        
-
-        //    return RedirectToAction(nameof(Index));
-        //}
+       
         public IActionResult Reduce(int productId)
         {
             _cartsStorage.Reduce(productId, Constants.UserId);
