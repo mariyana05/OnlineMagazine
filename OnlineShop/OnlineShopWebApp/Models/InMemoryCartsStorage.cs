@@ -1,12 +1,7 @@
-﻿
+﻿using OnlineShopWebApp.Interface;
 namespace OnlineShopWebApp.Models
 {
-    public interface ICartsStorage
-    {
-        void Add(Product product, string userId);
-        Cart? GetById(string userId);
-    }
-
+    
     public class InMemoryCartsStorage : ICartsStorage
     {
         private List<Cart> _carts = new List<Cart> { };
