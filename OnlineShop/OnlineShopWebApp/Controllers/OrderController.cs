@@ -25,13 +25,7 @@ namespace OnlineShopWebApp.Controllers
             var cart = _cartsStorage.GetById(Constants.UserId);
             if (cart != null)
             {
-                var order = new Order()
-                {
-                    Id = Guid.NewGuid(),
-                    UserId = cart.UserId,
-                    Items = cart.Items
-                };
-                _ordersStorage.Add(order);
+                _ordersStorage.Buy(cart);
                 _cartsStorage.Clear(Constants.UserId);
                 return View(nameof(OrderEnd));
             }
