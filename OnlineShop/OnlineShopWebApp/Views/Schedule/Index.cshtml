@@ -1,0 +1,80 @@
+﻿@using OnlineShopWebApp.ViewModel
+@model ScheduleViewModel
+@{
+    ViewData["Title"] = "Расписание врачей";
+    TimeSpan appointmentDuration = TimeSpan.FromMinutes(90);
+    var prevDate = Model.Date.AddDays(-1).ToString("yyyy-MM-dd");
+    var nextDate = Model.Date.AddDays(1).ToString("yyyy-MM-dd");
+}
+
+<h2>Расписание врачей на @Model.Date.ToShortDateString()</h2>
+
+<a href="@Url.Action("PreviousDay", new { currentDate = Model.Date })">⬅ Назад</a>
+<a href="@Url.Action("NextDay", new { currentDate = Model.Date })">Вперёд ➡</a>
+@foreach (var schedule in Model.Schedules)
+{
+    <div class="col-3 mb-3">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h5>@schedule.Doctor.Name</h5>
+                <a class="text-success"
+                   asp-controller="#"
+                   asp-action="#"
+                   asp-route-productId="@schedule.Doctor.Id">
+                    Лист ожидания                    
+                </a>
+                <h4>@schedule.Shift.Name (@schedule.Shift.StartTime.ToString(@"hh\:mm") - @schedule.Shift.EndTime.ToString(@"hh\:mm"))</h4>
+                @{
+                    var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                }
+                @foreach (var slot in detailedSchedule)
+                {
+                    if (slot.Appointment != null)
+                    {
+                        <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                    }
+                    else
+                    {
+                        <div>@slot.Time - Свободно</div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+@* <table border="1" cellpadding="5" cellspacing="0" style="margin-top:15px;">
+    <thead>
+        <tr>
+            <th>Врач</th>
+            <th>Смена</th>
+            <th>Приемы</th>
+            <th>Подробнее</th>
+        </tr>
+    </thead>
+    <tbody> *@
+        
+           @*  <tr>
+                <td>@schedule.Doctor.Name</td>
+                <td>@schedule.Shift.Name (@schedule.Shift.StartTime.ToString(@"hh\:mm") - @schedule.Shift.EndTime.ToString(@"hh\:mm"))</td>
+
+                <td>
+                    @{
+                        var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                    }
+                    @foreach (var slot in detailedSchedule)
+                    {
+                        if (slot.Appointment != null)
+                        {
+                            <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                        }
+                        else
+                        {
+                            <div>@slot.Time - Свободно</div>
+                        }
+                    }
+                </td>
+                <td><a href="@Url.Action("DoctorSchedule", new { doctorId = schedule.Doctor.Id, startDate = Model.Date })">Подробнее на неделю</a></td>
+            </tr> *@
+        }
+    @* </tbody> *@
+@* </table> *@

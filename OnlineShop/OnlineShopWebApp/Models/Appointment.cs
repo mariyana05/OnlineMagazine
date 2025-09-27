@@ -2,7 +2,9 @@
 {
     public class Appointment
     {
-        public int Hour { get; set; } // час записи (например, 9, 10, 11)
+        public DateTime Time { get; set; }
+        public TimeSpan Duration { get; set; } // длительность приема
         public string PatientName { get; set; }
+        public string Status { get; set; }
     }
 }

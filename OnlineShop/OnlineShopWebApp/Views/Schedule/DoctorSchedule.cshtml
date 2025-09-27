@@ -1,0 +1,45 @@
+﻿@model List<Schedule>
+@{
+    string doctorName = ViewBag.DoctorName;
+    DateTime startDate = ViewBag.StartDate;
+    TimeSpan appointmentDuration = TimeSpan.FromMinutes(90);
+}
+
+<h2>Расписание врача @doctorName на неделю начиная с @startDate.ToShortDateString()</h2>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Смена</th>
+            <th>Приемы</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var schedule in Model)
+        {
+            <tr>
+                <td>@schedule.Day.ToShortDateString()</td>
+                <td>@schedule.Shift.Name (@schedule.Shift.StartTime:hh\\:mm - @schedule.Shift.EndTime:hh\\:mm)</td>
+                <td>
+                    @{
+                        var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                    }
+                    @foreach (var slot in detailedSchedule)
+                    {
+                        if (slot.Appointment != null)
+                        {
+                            <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                        }
+                        else
+                        {
+                            <div>@slot.Time - Свободно</div>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Index")">← Назад ко всем врачам</a>
