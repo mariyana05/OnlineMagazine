@@ -1,1 +1,120 @@
-﻿
+﻿@using OnlineShopWebApp.ViewModel
+@model ScheduleViewModel
+
+@{
+    ViewData["Title"] = "Расписание врачей";
+    TimeSpan appointmentDuration = TimeSpan.FromMinutes(60);
+    var prevDate = Model.Date.AddDays(-1).ToString("yyyy-MM-dd");
+    var nextDate = Model.Date.AddDays(1).ToString("yyyy-MM-dd");
+}
+
+<h5>Расписание врачей на @Model.Date.ToShortDateString()</h5>
+<a href="@Url.Action("PreviousDay", new { currentDate = Model.Date })">⬅ Назад</a>
+<a href="@Url.Action("NextDay", new { currentDate = Model.Date })">Вперёд ➡</a>
+<div class="container">
+    <div class="row">
+        <!-- Левая колонка с расписанием врачей (8 из 12) -->
+        <div class="col-md-8">
+            <div class="row">
+                <!-- Верхняя строка с двумя карточками -->
+                @for (int i = 0; i < 2 && i < Model.Schedules.Count; i++)
+                {
+                    var schedule = Model.Schedules[i];
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow">
+                            <div class="card-body text-center" fs-7>
+                                <h5>@schedule.Doctor.Name</h5>
+                                <a class="text-success"
+                                   asp-controller="Home"
+                                   asp-action="#"
+                                   asp-route-productId="@schedule.Doctor.Id">
+                                   @schedule.Doctor.Name
+                                </a>
+                                <a class="text-success"
+                                   asp-controller="#"
+                                   asp-action="#"
+                                   asp-route-productId="@schedule.Doctor.Id">
+                                    Лист ожидания
+                                </a>
+                                @{
+                                    var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                                }
+                                <div class="text-start">
+                                    @foreach (var slot in detailedSchedule)
+                                    {
+                                        if (slot.Appointment != null)
+                                        {
+                                            <div>@slot.Time.ToString("hh\\:mm") - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                                        }
+                                        else
+                                        {
+                                            <div>@slot.Time.ToString("hh\\:mm") - Свободно</div>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="row">
+                <!-- Нижняя строка с двумя карточками -->
+                @for (int i = 2; i < 4 && i < Model.Schedules.Count; i++)
+                {
+                    var schedule = Model.Schedules[i];
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow">
+                            <div class="card-body text-center" fs-7>
+                                <h5>@schedule.Doctor.Name</h5>
+                                <a class="text-success"
+                                   asp-controller="#"
+                                   asp-action="#"
+                                   asp-route-productId="@schedule.Doctor.Id">
+                                    Лист ожидания
+                                </a>
+                                @{
+                                    var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                                }
+                                <div class="text-start">
+                                    @foreach (var slot in detailedSchedule)
+                                    {
+                                        if (slot.Appointment != null)
+                                        {
+                                            <div>@slot.Time.ToString("hh\\:mm") - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                                        }
+                                        else
+                                        {
+                                            <div>@slot.Time.ToString("hh\\:mm") - Свободно</div>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Правая колонка с календарём -->
+        <div class="col-md-4 calendar-container">
+            <div id="datepicker"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function() {
+            $("#datepicker").datepicker({
+                dateFormat: "dd.mm.yy",
+                showOtherMonths: true,
+                selectOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                onSelect: function(dateText) {
+                    $(this).val('');
+                }
+            });
+        });
+    </script>
+}
