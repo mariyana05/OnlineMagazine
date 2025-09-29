@@ -2,11 +2,11 @@
 
 namespace OnlineShopWebApp.Models
 {
-    public class ScheduleManager : IScheduleManager
+    public class InMemoryScheduleManager : IScheduleManager
     {
         private List<Schedule> schedules;
 
-        public ScheduleManager(List<Schedule> schedules)
+        public IScheduleManager(List<Schedule> schedules)
         {
             this.schedules = schedules;
         }
