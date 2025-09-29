@@ -22,19 +22,18 @@
                     var schedule = Model.Schedules[i];
                     <div class="col-md-6 mb-3">
                         <div class="card shadow">
-                            <div class="card-body text-center" fs-7>
-                                <h5>@schedule.Doctor.Name</h5>
+                            <div class="card-body text-center" fs-7>                                
                                 <a class="text-success"
                                    asp-controller="Home"
                                    asp-action="#"
                                    asp-route-productId="@schedule.Doctor.Id">
-                                   @schedule.Doctor.Name
+                                    <h3>@schedule.Doctor.Name</h3>
                                 </a>
                                 <a class="text-success"
                                    asp-controller="#"
                                    asp-action="#"
                                    asp-route-productId="@schedule.Doctor.Id">
-                                    Лист ожидания
+                                    <h6>Лист ожидания</h6>
                                 </a>
                                 @{
                                     var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
@@ -65,12 +64,17 @@
                     <div class="col-md-6 mb-3">
                         <div class="card shadow">
                             <div class="card-body text-center" fs-7>
-                                <h5>@schedule.Doctor.Name</h5>
+                                <a class="text-success"
+                                   asp-controller="Home"
+                                   asp-action="#"
+                                   asp-route-productId="@schedule.Doctor.Id">
+                                    <h3>@schedule.Doctor.Name</h3>
+                                </a>
                                 <a class="text-success"
                                    asp-controller="#"
                                    asp-action="#"
                                    asp-route-productId="@schedule.Doctor.Id">
-                                    Лист ожидания
+                                    <h6>Лист ожидания</h6>
                                 </a>
                                 @{
                                     var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);

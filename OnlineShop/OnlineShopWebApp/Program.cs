@@ -1,3 +1,7 @@
+using Microsoft.Extensions.Logging.Abstractions;
+using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
+
 namespace OnlineShopWebApp
 {
     public class Program
@@ -8,6 +12,7 @@ namespace OnlineShopWebApp
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddSingleton<IDoctorsStorage, InMemoryDoctorsStorage>();
 
             var app = builder.Build();
 

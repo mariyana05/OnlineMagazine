@@ -8,6 +8,13 @@ namespace OnlineShopWebApp.Models
         public TimeSpan Duration { get; set; }
         public TimeSpan EndTime => StartTime + Duration;
 
+        private static Shift morningShift = new Shift
+        {
+            Name = "Утро",
+            StartTime = new TimeSpan(8, 0, 0),
+            Duration = new TimeSpan(8, 0, 0)
+        };
+
         public List<AppointmentInfo> GetScheduleWithAppointments(List<Appointment> appointments, TimeSpan defaultAppointmentDuration)
         {
             var schedule = new List<AppointmentInfo>();

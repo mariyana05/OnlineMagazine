@@ -1,6 +1,8 @@
-﻿namespace OnlineShopWebApp.Models
+﻿using OnlineShopWebApp.Interface;
+
+namespace OnlineShopWebApp.Models
 {
-    public class ScheduleManager
+    public class ScheduleManager : IScheduleManager
     {
         private List<Schedule> schedules;
 

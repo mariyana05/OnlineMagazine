@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.ViewModel;
 
@@ -6,52 +7,33 @@ namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
     {
-        private static List<Doctor> doctors = DoctorsStorage.GetAll();
-
-        private static Shift morningShift = new Shift
+        private readonly IDoctorsStorage _doctorStorage;
+        private List<Doctor> doctors;
+        private List<Schedule> schedules;
+        private ScheduleManager _scheduleManager;
+        public HomeController(IDoctorsStorage doctorStorage)
         {
-            Name = "Утро",
-            StartTime = new TimeSpan(8, 0, 0),
-            Duration = new TimeSpan(8, 0, 0)
+            _doctorStorage = doctorStorage;
+            doctors = _doctorStorage.GetAll();
+
+            schedules = new List<Schedule>
+        {
+            new Schedule
+            {
+                Doctor = doctors[0],
+                Day = DateTime.Today,
+                Shift = morningShift,
+                Appointments = new List<Appointment>
+                {
+                    new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
+                    new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
+                }
+            },
+            // остальные расписания
         };
 
-        private static List<Schedule> schedules = new List<Schedule>
-    {
-        new Schedule
-        {
-            Doctor = doctors[0],
-            Day = DateTime.Today,
-            Shift = morningShift,
-            Appointments = new List<Appointment>
-            {
-                new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
-                new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
-            }
-        },
-        new Schedule
-        {
-            Doctor = doctors[1],
-            Day = DateTime.Today,
-            Shift = morningShift,
-            Appointments = new List<Appointment>()
-        },
-        new Schedule
-        {
-            Doctor = doctors[2],
-            Day = DateTime.Today,
-            Shift = morningShift,
-            Appointments = new List<Appointment>()
-        },
-        new Schedule
-        {
-            Doctor = doctors[3],
-            Day = DateTime.Today,
-            Shift = morningShift,
-            Appointments = new List<Appointment>()
-        }
-    };
-
-        private ScheduleManager _scheduleManager = new ScheduleManager(schedules);
+            _scheduleManager = new ScheduleManager(schedules);
+        }        
 
         public ActionResult Index(DateTime? date)
         {
