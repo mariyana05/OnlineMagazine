@@ -7,32 +7,13 @@ namespace OnlineShopWebApp.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IScheduleManager _scheduleManager;
         private readonly IDoctorsStorage _doctorStorage;
-        private List<Doctor> doctors;
-        private List<Schedule> schedules;
-        private ScheduleManager _scheduleManager;
-        public HomeController(IDoctorsStorage doctorStorage)
+
+        public HomeController(IScheduleManager scheduleManager, IDoctorsStorage doctorStorage)
         {
+            _scheduleManager = scheduleManager;
             _doctorStorage = doctorStorage;
-            doctors = _doctorStorage.GetAll();
-
-            schedules = new List<Schedule>
-        {
-            new Schedule
-            {
-                Doctor = doctors[0],
-                Day = DateTime.Today,
-                Shift = morningShift,
-                Appointments = new List<Appointment>
-                {
-                    new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
-                    new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
-                }
-            },
-            // остальные расписания
-        };
-
-            _scheduleManager = new ScheduleManager(schedules);
         }        
 
         public ActionResult Index(DateTime? date)
@@ -49,7 +30,6 @@ namespace OnlineShopWebApp.Controllers
 
             return View(model);
         }
-
         public ActionResult NextDay(DateTime currentDate)
         {
             return RedirectToAction("Index", new { date = currentDate.AddDays(1) });
@@ -66,7 +46,7 @@ namespace OnlineShopWebApp.Controllers
 
             var doctorSchedules = _scheduleManager.GetSchedulesByDoctorForWeek(doctorId, start);
 
-            ViewBag.DoctorName = doctors.FirstOrDefault(d => d.Id == doctorId)?.Name ?? "Врач";
+            ViewBag.DoctorName = _doctorStorage.GetById(doctorId)?.Name ?? "Врач";
             ViewBag.StartDate = start;
 
             return View(doctorSchedules);
