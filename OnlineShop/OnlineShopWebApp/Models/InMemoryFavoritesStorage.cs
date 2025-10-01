@@ -35,7 +35,7 @@ namespace OnlineShopWebApp.Models
                 bool alreadyInFavorites = favoriteExists.Items.Any(favorite =>  favorite.Product == product);
                 if (!alreadyInFavorites)
                 {
-                    favoriteExists.Items.Add(new FavoriteItem 
+                    favoriteExists.Items.Add(new Product 
                     { 
                         Id = Guid.NewGuid(), 
                         Product = product 
