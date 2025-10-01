@@ -4,13 +4,13 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class FavouritesController : Controller
+    public class FavoriteController : Controller
     {
         
         private readonly IProductsStorage _productsStorage;
         private readonly IUsersStorage _usersStorage;
         private readonly IFavoritesStorage _favoritesStorage;
-        public FavouritesController (IProductsStorage productsStorage, IUsersStorage usersStorage, IFavoritesStorage favoritesStorage)
+        public FavoriteController (IProductsStorage productsStorage, IUsersStorage usersStorage, IFavoritesStorage favoritesStorage)
         {
             _productsStorage = productsStorage;
             _usersStorage = usersStorage;
@@ -19,7 +19,8 @@ namespace OnlineShopWebApp.Controllers
 
         public IActionResult Index()
         {
-            return View();
+            var favorite = _favoritesStorage.GetById(Constants.UserId);
+            return View(favorite);
         }
         public IActionResult Add(int productId)
         {
@@ -28,6 +29,11 @@ namespace OnlineShopWebApp.Controllers
             {
                 _favoritesStorage.Add(product, Constants.UserId);
             }
+            return RedirectToAction(nameof(Index));
+        }
+        public IActionResult Delete(int productId)
+        {
+            _favoritesStorage.Delete(productId, Constants.UserId);
             return RedirectToAction(nameof(Index));
         }
     }

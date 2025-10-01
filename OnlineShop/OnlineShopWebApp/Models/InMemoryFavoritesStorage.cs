@@ -7,24 +7,20 @@ namespace OnlineShopWebApp.Models
         private static List<Favorite> _favorites = new List<Favorite>();
         public Favorite? GetById(string userId)
         {
-            return _favorites.FirstOrDefault(favorite => favorite.UserId == userId);
+            return _favorites.FirstOrDefault(x => x.UserId == userId);
         }
         public void Add(Product product, string userId)
         {
-           var favoriteExists = GetById(userId);
+            var favoriteExists = GetById(userId);
             if (favoriteExists == null)
             {
-                new Favorite()
+                var favorite = new Favorite()
                 {
                     Id = Guid.NewGuid(),
                     UserId = userId,
-                    Items = new List<Product> 
-                    {
-                        product 
-                    }
-
+                    Items = new List<Product> { product }
                 };
-                _favorites.Add(favoriteExists);
+                _favorites.Add(favorite);
             }
             else
             {
@@ -44,7 +40,7 @@ namespace OnlineShopWebApp.Models
             }
         }
 
-        public void Delete(string userId, int productId)
+        public void Delete(int productId, string userId)
         {
             var existingFavorite = GetById(userId);
             var existingFavoriteItem = existingFavorite.Items.FirstOrDefault(x => x.Id == productId);
