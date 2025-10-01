@@ -2,8 +2,8 @@
 {
     public class FavoriteItem
     {
-        public int UserId {  get; set; }
-        public int ProductId { get; set; }
-        public List<FavoriteItem> Items { get; set; }
+        public Guid Id {  get; set; }
+        public Product Product { get; set; }
+        
     }
 }
