@@ -4,7 +4,7 @@ namespace OnlineShopWebApp.Interface
 {
     public interface IFavoritesStorage
     {
-        void Add(FavoriteItem favoriteItem);
+        void Add(Product product, string userId);
         List<FavoriteItem> GetAll(int userId);
     }
 }

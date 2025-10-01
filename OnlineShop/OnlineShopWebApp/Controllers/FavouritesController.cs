@@ -9,11 +9,26 @@ namespace OnlineShopWebApp.Controllers
         
         private readonly IProductsStorage _productsStorage;
         private readonly IUsersStorage _usersStorage;
+        private readonly IFavoritesStorage _favoritesStorage;
+        public FavouritesController (IProductsStorage productsStorage, IUsersStorage usersStorage, IFavoritesStorage favoritesStorage)
+        {
+            _productsStorage = productsStorage;
+            _usersStorage = usersStorage;
+            _favoritesStorage = favoritesStorage;
+        }
 
-        public FavouritesController (IProductsStorage productsStorage, IUsersStorage _usersStorage)
         public IActionResult Index()
         {
             return View();
+        }
+        public IActionResult Add(int productId)
+        {
+            var product = _productsStorage.GetById(productId);
+            if (product != null)
+            {
+                _favoritesStorage.Add(product, Constants.UserId);
+            }
+            return RedirectToAction(nameof(Index));
         }
     }
 }

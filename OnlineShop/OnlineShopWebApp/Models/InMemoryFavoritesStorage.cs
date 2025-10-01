@@ -5,8 +5,9 @@ namespace OnlineShopWebApp.Models
     public class InMemoryFavoritesStorage : IFavoritesStorage
     {
         private static List<FavoriteItem> _favoriteItems = [];
-        public void Add(FavoriteItem favoriteItem)
+        public void Add(Product product, string userId)
         {
+           
             _favoriteItems.Add(favoriteItem);
         }
 
