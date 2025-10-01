@@ -18,13 +18,9 @@ namespace OnlineShopWebApp.Models
                 {
                     Id = Guid.NewGuid(),
                     UserId = userId,
-                    Items = new List<FavoriteItem>()
+                    Items = new List<Product> 
                     {
-                        new FavoriteItem()
-                        {
-                            Id = Guid.NewGuid(),
-                            Product = product
-                        }
+                        product 
                     }
 
                 };
@@ -32,21 +28,31 @@ namespace OnlineShopWebApp.Models
             }
             else
             {
-                bool alreadyInFavorites = favoriteExists.Items.Any(favorite =>  favorite.Product == product);
-                if (!alreadyInFavorites)
+                var existinigFavoriteItem = favoriteExists.Items.FirstOrDefault(x => x.Id == product.Id);
+                if (existinigFavoriteItem == null)
                 {
-                    favoriteExists.Items.Add(new Product 
-                    { 
-                        Id = Guid.NewGuid(), 
-                        Product = product 
-                    });
+                    favoriteExists.Items.Add(product);
                 }
             }
         }
         public void Clear(string userId)
         {
             var favoriteExists = GetById(userId);
-            favoriteExists.Items.Clear();
+            if (favoriteExists != null)
+            {
+                _favorites.Remove(favoriteExists);
+            }
+        }
+
+        public void Delete(string userId, int productId)
+        {
+            var existingFavorite = GetById(userId);
+            var existingFavoriteItem = existingFavorite.Items.FirstOrDefault(x => x.Id == productId);
+            if (existingFavoriteItem != null)
+            {
+                existingFavorite?.Items.Remove(existingFavoriteItem);
+            }
+           
         }
     }
 }

@@ -4,8 +4,9 @@ namespace OnlineShopWebApp.Interface
 {
     public interface IFavoritesStorage
     {
-        public Favorite? GetById(string userId);
+        Favorite? GetById(string userId);
         void Add(Product product, string userId);
-        public void Clear (string userId);
+        void Clear (string userId);
+        void Delete(int productId, string userId);
     }
 }
