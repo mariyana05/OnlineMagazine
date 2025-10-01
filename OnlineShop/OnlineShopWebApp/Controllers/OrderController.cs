@@ -12,8 +12,7 @@ namespace OnlineShopWebApp.Controllers
         public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage) 
         {
             _cartsStorage = cartsStorage;
-            _ordersStorage = ordersStorage;
-            
+            _ordersStorage = ordersStorage;            
         }
         public IActionResult Index()
         {
