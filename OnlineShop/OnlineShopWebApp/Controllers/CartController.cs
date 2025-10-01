@@ -19,8 +19,7 @@ namespace OnlineShopWebApp.Controllers
         }
          
         public IActionResult Index()
-        {
-                      
+        {                      
             var cart = _cartsStorage.GetById(Constants.UserId);           
             return View(cart);
         }
