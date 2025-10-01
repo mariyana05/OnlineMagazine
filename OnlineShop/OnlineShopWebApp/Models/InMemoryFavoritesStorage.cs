@@ -4,16 +4,49 @@ namespace OnlineShopWebApp.Models
 {
     public class InMemoryFavoritesStorage : IFavoritesStorage
     {
-        private static List<FavoriteItem> _favoriteItems = [];
+        private static List<Favorite> _favorites = new List<Favorite>();
+        public Favorite? GetById(string userId)
+        {
+            return _favorites.FirstOrDefault(favorite => favorite.UserId == userId);
+        }
         public void Add(Product product, string userId)
         {
-           
-            _favoriteItems.Add(favoriteItem);
-        }
+           var favoriteExists = GetById(userId);
+            if (favoriteExists == null)
+            {
+                new Favorite()
+                {
+                    Id = Guid.NewGuid(),
+                    UserId = userId,
+                    Items = new List<FavoriteItem>()
+                    {
+                        new FavoriteItem()
+                        {
+                            Id = Guid.NewGuid(),
+                            Product = product
+                        }
+                    }
 
-        public List<FavoriteItem> GetAll(int userId)
+                };
+                _favorites.Add(favoriteExists);
+            }
+            else
+            {
+                bool alreadyInFavorites = favoriteExists.Items.Any(favorite =>  favorite.Product == product);
+                if (!alreadyInFavorites)
+                {
+                    favoriteExists.Items.Add(new FavoriteItem 
+                    { 
+                        Id = Guid.NewGuid(), 
+                        Product = product 
+                    });
+                }
+            }
+        }
+        public void Clear(string userId)
         {
-            return _favoriteItems;
+            var favoriteExists = GetById(userId);
+            favoriteExists.Items.Clear();
         }
     }
 }
