@@ -8,11 +8,20 @@ namespace OnlineShopWebApp.Models
         public TimeSpan Duration { get; set; }
         public TimeSpan EndTime => StartTime + Duration;
 
-        private static Shift morningShift = new Shift
+        public TimeSpan DefaultSlot = TimeSpan.FromMinutes(60);
+
+        public static Shift MorningShift = new Shift
         {
             Name = "Утро",
             StartTime = new TimeSpan(8, 0, 0),
-            Duration = new TimeSpan(8, 0, 0)
+            Duration = new TimeSpan(6, 0, 0)
+        };
+
+        public static Shift EveningShift = new Shift
+        {
+            Name = "Вечер",
+            StartTime = new TimeSpan(15, 0, 0),
+            Duration = new TimeSpan(6, 0, 0)
         };
 
         public List<AppointmentInfo> GetScheduleWithAppointments(List<Appointment> appointments, TimeSpan defaultAppointmentDuration)

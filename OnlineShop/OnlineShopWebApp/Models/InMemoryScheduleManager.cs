@@ -13,20 +13,23 @@ namespace OnlineShopWebApp.Models
         }
 
         // Получить расписание всех врачей на выбранную дату
-        public List<Schedule> GetSchedulesByDate(DateTime date)
+        public Schedule GetSchedulesByDate(DateTime date)
         {
-            
-            return _scheduleStorage.GetAll().Where(s => s.Day.Date == date.Date).ToList();
+
+            return _scheduleStorage.GetAll().SingleOrDefault(s => s.Day.Date == date.Date);
         }
 
         // Получить расписание конкретного врача на выбранную неделю
         public List<Schedule> GetSchedulesByDoctorForWeek(int doctorId, DateTime startDate)
         {
-            DateTime endDate = startDate.AddDays(7);
-            return _scheduleStorage.GetAll().Where(s =>
-                s.Doctor.Id == doctorId
-                && s.Day.Date >= startDate.Date
-                && s.Day.Date < endDate.Date).ToList();
+            return [];
+            //DateTime endDate = startDate.AddDays(7);
+            //return _scheduleStorage.GetAll().SingleOrDefault(s => s.Day.Date >= startDate.Date && s.Day.Date < endDate.Date)
+
+            //    && s.Day.Date < endDate.Date
+            //    s.Doctors.Id == doctorId
+            //    && s.Day.Date >= startDate.Date
+            //    && s.Day.Date < endDate.Date).ToList();
         }
     }
 }

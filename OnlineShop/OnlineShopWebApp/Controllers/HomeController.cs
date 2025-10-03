@@ -22,13 +22,7 @@ namespace OnlineShopWebApp.Controllers
 
             var schedulesOnDate = _scheduleManager.GetSchedulesByDate(selectedDate);
 
-            var model = new ScheduleViewModel
-            {
-                Date = selectedDate,
-                Schedules = schedulesOnDate
-            };
-
-            return View(model);
+            return View(schedulesOnDate);
         }
         public ActionResult NextDay(DateTime currentDate)
         {

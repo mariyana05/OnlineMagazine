@@ -8,61 +8,48 @@ namespace OnlineShopWebApp.Models
         private List<Doctor> doctors;
         private List<Schedule> schedules;
 
-        private static Shift firstShift = new Shift
-        {
-            Name = "Утро",
-            StartTime = new TimeSpan(8, 0, 0),
-            Duration = new TimeSpan(8, 0, 0)
-        };
-        private static Shift twoShift = new Shift
-        {
-            Name = "Утро",
-            StartTime = new TimeSpan(14, 0, 0),
-            Duration = new TimeSpan(8, 0, 0)
-        };
         public InMemoryScheduleStorage(IDoctorsStorage doctorsStorage)
         {
             _doctorsStorage = doctorsStorage;
             doctors = _doctorsStorage.GetAll();
 
+            var doctor1 = new Doctor
+            {
+                Name = "sdfsdf",
+                Shift = Shift.MorningShift,
+                Appointments = new List<Appointment>
+                {
+                    new Appointment 
+                    { 
+                        Time = DateTime.Today.AddHours(9),
+                        Duration = TimeSpan.FromHours(1),
+                        PatientName = "Пациент 1", 
+                        Status = "Записан" 
+                    },
+                    new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
+                }
+            };
+
+            var doctor2 = new Doctor
+            {
+                Name = "sdfsdf2",
+                Shift = Shift.EveningShift,
+                Appointments = new List<Appointment>
+                {
+                    new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
+                    new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
+                }
+            };
+
             schedules = new List<Schedule>
             {
-
-        new Schedule
-        {
-            Doctor = doctors[0],
-            Day = DateTime.Today,
-            Shift = firstShift,
-            Appointments = new List<Appointment>
-            {
-                new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
-                new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
-            }
-        },
-        new Schedule
-        {
-            Doctor = doctors[1],
-            Day = DateTime.Today,
-            Shift = firstShift,
-            Appointments = new List<Appointment>()
-        },
-        new Schedule
-        {
-            Doctor = doctors[2],
-            Day = DateTime.Today,
-            Shift = twoShift,
-            Appointments = new List<Appointment>()
-        },
-        new Schedule
-        {
-            Doctor = doctors[3],
-            Day = DateTime.Today,
-            Shift = twoShift,
-            Appointments = new List<Appointment>()
-        }
+                new Schedule
+                {
+                    Day = DateTime.Today,
+                    Doctors = [doctor1, doctor2]
+                }
             };
         }
-        
         public List<Schedule> GetAll()
         {
             return schedules;

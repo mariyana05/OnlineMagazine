@@ -18,7 +18,7 @@
     <tbody>
         @foreach (var schedule in Model)
         {
-            <tr>
+            @* <tr>
                 <td>@schedule.Day.ToShortDateString()</td>
                 <td>@schedule.Shift.Name (@schedule.Shift.StartTime:hh\\:mm - @schedule.Shift.EndTime:hh\\:mm)</td>
                 <td>
@@ -37,7 +37,7 @@
                         }
                     }
                 </td>
-            </tr>
+            </tr> *@
         }
     </tbody>
 </table>

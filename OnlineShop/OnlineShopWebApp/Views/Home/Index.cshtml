@@ -1,80 +1,82 @@
 ﻿@using OnlineShopWebApp.ViewModel
-@model ScheduleViewModel
-
+@model Schedule
 @{
     ViewData["Title"] = "Расписание врачей";
     TimeSpan appointmentDuration = TimeSpan.FromMinutes(60);
-    var prevDate = Model.Date.AddDays(-1).ToString("yyyy-MM-dd");
-    var nextDate = Model.Date.AddDays(1).ToString("yyyy-MM-dd");
+    var prevDate = Model.Day.AddDays(-1).ToString("yyyy-MM-dd");
+    var nextDate = Model.Day.AddDays(1).ToString("yyyy-MM-dd");
 }
 
-<h5>Расписание врачей на @Model.Date.ToShortDateString()</h5>
-<a href="@Url.Action("PreviousDay", new { currentDate = Model.Date })">⬅ Назад</a>
-<a href="@Url.Action("NextDay", new { currentDate = Model.Date })">Вперёд ➡</a>
+<h2>Расписание врачей на @Model.Day.ToShortDateString()</h2>
+<a href="@Url.Action("PreviousDay", new { currentDate = Model.Day })">⬅ Назад</a>
+<a href="@Url.Action("NextDay", new { currentDate = Model.Day })">Вперёд ➡</a>
 <div class="container">
     <div class="row">
         <!-- Левая колонка с расписанием врачей (8 из 12) -->
         <div class="col-md-8">
             <div class="row">
                 <!-- Верхняя строка с двумя карточками -->
-                @for (int i = 0; i < 2 && i < Model.Schedules.Count; i++)
+                @for (int i = 0; i < 2 && i < Model.Doctors.Length; i++)
                 {
-                    var schedule = Model.Schedules[i];
+                    var doctor = Model.Doctors[i];
+
                     <div class="col-md-6 mb-3">
                         <div class="card shadow">
-                            <div class="card-body text-center" fs-7>                                
-                                <a class="text-success"
-                                   asp-controller="Home"
-                                   asp-action="#"
-                                   asp-route-productId="@schedule.Doctor.Id">
-                                    <h3>@schedule.Doctor.Name</h3>
-                                </a>
+                            <div class="card-body text-center">
+                                <h5>@doctor.Name</h5>
                                 <a class="text-success"
                                    asp-controller="#"
                                    asp-action="#"
-                                   asp-route-productId="@schedule.Doctor.Id">
-                                    <h6>Лист ожидания</h6>
+                                   asp-route-productId="@doctor.Id">
+                                    Лист ожидания
                                 </a>
-                                @{
-                                    var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                                @for (var currentTime = doctor.Shift.StartTime; currentTime <= doctor.Shift.EndTime; currentTime += doctor.Shift.DefaultSlot)
+                                {
+                                    <div class="text-start">
+                                        @{
+                                            var existAppointment = doctor.Appointments.FirstOrDefault(x => x.Time.TimeOfDay == currentTime);
+                                            if (existAppointment is not null)
+                                            {
+                                                <div>@existAppointment.Time - @existAppointment.PatientName (@existAppointment.Status)</div>
+                                            }
+                                            else
+                                            {
+                                                <div>@currentTime - Свободно</div>
+                                            }
+
+                                        }
+                                        @* @foreach (var slot in detailedSchedule)
+                                        {
+                                            if (slot.Appointment != null)
+                                            {
+                                                <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                                            }
+                                            else
+                                            {
+                                                <div>@slot.Time - Свободно</div>
+                                            }
+                                        } *@
+                                    </div>
                                 }
-                                <div class="text-start">
-                                    @foreach (var slot in detailedSchedule)
-                                    {
-                                        if (slot.Appointment != null)
-                                        {
-                                            <div>@slot.Time.ToString("hh\\:mm") - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
-                                        }
-                                        else
-                                        {
-                                            <div>@slot.Time.ToString("hh\\:mm") - Свободно</div>
-                                        }
-                                    }
-                                </div>
                             </div>
                         </div>
                     </div>
                 }
             </div>
-            <div class="row">
+            @* <div class="row">
                 <!-- Нижняя строка с двумя карточками -->
                 @for (int i = 2; i < 4 && i < Model.Schedules.Count; i++)
                 {
                     var schedule = Model.Schedules[i];
                     <div class="col-md-6 mb-3">
                         <div class="card shadow">
-                            <div class="card-body text-center" fs-7>
-                                <a class="text-success"
-                                   asp-controller="Home"
-                                   asp-action="#"
-                                   asp-route-productId="@schedule.Doctor.Id">
-                                    <h3>@schedule.Doctor.Name</h3>
-                                </a>
+                            <div class="card-body text-center">
+                                <h5>@schedule.Doctors.Name</h5>
                                 <a class="text-success"
                                    asp-controller="#"
                                    asp-action="#"
-                                   asp-route-productId="@schedule.Doctor.Id">
-                                    <h6>Лист ожидания</h6>
+                                   asp-route-productId="@schedule.Doctors.Id">
+                                    Лист ожидания
                                 </a>
                                 @{
                                     var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
@@ -84,11 +86,11 @@
                                     {
                                         if (slot.Appointment != null)
                                         {
-                                            <div>@slot.Time.ToString("hh\\:mm") - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                                            <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
                                         }
                                         else
                                         {
-                                            <div>@slot.Time.ToString("hh\\:mm") - Свободно</div>
+                                            <div>@slot.Time - Свободно</div>
                                         }
                                     }
                                 </div>
@@ -96,7 +98,7 @@
                         </div>
                     </div>
                 }
-            </div>
+            </div> *@
         </div>
 
         <!-- Правая колонка с календарём -->
