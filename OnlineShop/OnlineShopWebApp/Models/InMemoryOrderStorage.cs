@@ -18,6 +18,7 @@ namespace OnlineShopWebApp.Models
                 DeliveryUser = deliveryUser,
             };
              order.DeliveryUser.Id = Guid.NewGuid();
+             order.CreationDateTime = DateTime.Now;
             _order.Add(order);
             
         }
