@@ -3,18 +3,18 @@ using System.Collections.Generic;
 
 namespace OnlineShopWebApp.Models
 {
-    public class Doctor
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
+    //public class Doctor
+    //{
+    //    public int Id { get; set; }
+    //    public string Name { get; set; }
 
-        public Shift Shift { get; set; }
-        public List<Appointment> Appointments { get; set; } = new List<Appointment>();
+    //    public Shift Shift { get; set; }
+    //    public List<Appointment> Appointments { get; set; } = new List<Appointment>();
 
-        public List<AppointmentInfo> GetScheduleWithAppointments(TimeSpan appointmentDuration)
-        {
-            return Shift.GetScheduleWithAppointments(Appointments, appointmentDuration);
-        }
-    }
+    //    public List<AppointmentInfo> GetScheduleWithAppointments(TimeSpan appointmentDuration)
+    //    {
+    //        return Shift.GetScheduleWithAppointments(Appointments, appointmentDuration);
+    //    }
+    //}
 
 }

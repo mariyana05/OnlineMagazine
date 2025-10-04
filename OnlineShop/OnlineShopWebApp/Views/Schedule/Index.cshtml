@@ -1,119 +1,219 @@
-﻿@using OnlineShopWebApp.ViewModel
-@model Schedule
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@using OnlineShopWebApp.ViewModel
+@model ScheduleViewModel
+
 @{
-    ViewData["Title"] = "Расписание врачей";
-    TimeSpan appointmentDuration = TimeSpan.FromMinutes(60);
-    var prevDate = Model.Day.AddDays(-1).ToString("yyyy-MM-dd");
-    var nextDate = Model.Day.AddDays(1).ToString("yyyy-MM-dd");
+    ViewData["Title"] = "Генерация расписания врачей на месяц";
+    string monthName = new DateTime(Model.Year, Model.Month, 1).ToString("MMMM yyyy");
 }
 
-<h2>Расписание врачей на @Model.Day.ToShortDateString()</h2>
-<a href="@Url.Action("PreviousDay", new { currentDate = Model.Day })">⬅ Назад</a>
-<a href="@Url.Action("NextDay", new { currentDate = Model.Day })">Вперёд ➡</a>
-<div class="container">
-    <div class="row">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
 
-        <!-- Левая колонка с расписанием врачей (8 из 12) -->
-        <div class="col-md-8">
-            <div class="row">
-                <!-- Верхняя строка с двумя карточками -->
-                @for (int i = 0; i < 2 && i < Model.Doctors.Length; i++)
-                {
-                    var doctor = Model.Doctors[i];
-                    foreach (var appointment in doctor.Appointments)
-                    {
-                        <div class="col-md-6 mb-3">
-                            <div class="card shadow">
-                                <div class="card-body text-center">
-                                    <h5>@doctor.Name</h5>
-                                    <a class="text-success"
-                                       asp-controller="#"
-                                       asp-action="#"
-                                       asp-route-productId="@doctor.Id">
-                                        Лист ожидания
-                                    </a>
-                                    @{
-                                        var detailedSchedule = doctor.GetScheduleWithAppointments(appointmentDuration);
-                                    }
-                                    <div class="text-start">
-                                        <div>@appointment.Time - @appointment.PatientName (@appointment.Status)</div>
-                                        @* @foreach (var slot in detailedSchedule)
-                                        {
-                                            if (slot.Appointment != null)
-                                            {
-                                                <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
-                                            }
-                                            else
-                                            {
-                                                <div>@slot.Time - Свободно</div>
-                                            }
-                                        } *@
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    }
-                }
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f7f9fc;
+            color: #222;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #34495e;
+        }
+        form {
+            max-width: 650px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 7px rgb(0 0 0 / 0.1);
+        }
+        .doctor-selection {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .doctor-selection label {
+            flex: 1;
+            font-weight: 600;
+        }
+        select {
+            flex: 1;
+            padding: 6px 8px;
+            font-size: 1em;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-generate {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn-generate:hover {
+            background-color: #3498db;
+        }
+
+        /* Расписание */
+        .schedule-container {
+            max-width: 1000px;
+            margin-top: 40px;
+        }
+        .month-title {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        .doctor-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgb(0 0 0 / 0.1);
+            padding: 20px;
+            min-height: 350px;
+            overflow: auto;
+        }
+        .doctor-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #34495e;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #2980b9;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        tr:hover {
+            background-color: #f1f9ff;
+        }
+        .shift-first {
+            background-color: #27ae60;
+            color: white;
+            font-weight: 600;
+        }
+        .shift-second {
+            background-color: #f39c12;
+            color: white;
+            font-weight: 600;
+        }
+        .shift-leave {
+            background-color: #bdc3c7;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .shift-sick {
+            background-color: #e74c3c;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>@ViewData["Title"]</h1>
+
+    <form method="post">
+        @for (int i = 0; i < Model.DoctorSelections.Count; i++)
+        {
+            <div class="doctor-selection">
+                <label>Врач @((i + 1)): @Model.DoctorSelections[i].DoctorName</label>
+                <select asp-for="DoctorSelections[i].SelectedShift" asp-items="Model.ShiftsList"></select>
             </div>
-            @* <div class="row">
-                <!-- Нижняя строка с двумя карточками -->
-                @for (int i = 2; i < 4 && i < Model.Schedules.Count; i++)
+        }
+        <input type="hidden" asp-for="Year" />
+        <input type="hidden" asp-for="Month" />
+        <button type="submit" class="btn-generate">Составить расписание на месяц</button>
+    </form>
+
+    @if (Model.MonthlySchedule != null && Model.MonthlySchedule.Any())
+    {
+        <div class="schedule-container">
+            <div class="month-title">Расписание на @monthName</div>
+
+            <div class="doctor-cards">
+                @foreach(var doctor in Model.DoctorSelections)
                 {
-                    var schedule = Model.Schedules[i];
-                    <div class="col-md-6 mb-3">
-                        <div class="card shadow">
-                            <div class="card-body text-center">
-                                <h5>@schedule.Doctors.Name</h5>
-                                <a class="text-success"
-                                   asp-controller="#"
-                                   asp-action="#"
-                                   asp-route-productId="@schedule.Doctors.Id">
-                                    Лист ожидания
-                                </a>
+                    <div class="doctor-card">
+                        <h3>@doctor.DoctorName</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Дата</th>
+                                    <th>День недели</th>
+                                    <th>Смена</th>
+                                </tr>
+                            </thead>
+                            <tbody>
                                 @{
-                                    var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
-                                }
-                                <div class="text-start">
-                                    @foreach (var slot in detailedSchedule)
+                                    var scheduleForDoctor = Model.MonthlySchedule
+                                        .Where(s => s.DoctorName == doctor.DoctorName)
+                                        .OrderBy(s => s.Date)
+                                        .ToList();
+
+                                    foreach(var day in scheduleForDoctor)
                                     {
-                                        if (slot.Appointment != null)
+                                        string cssClass = day.Shift switch
                                         {
-                                            <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
-                                        }
-                                        else
-                                        {
-                                            <div>@slot.Time - Свободно</div>
-                                        }
-                                    }
-                                </div>
-                            </div>
-                        </div>
+                                            "Первая смена" => "shift-first",
+                                            "Вторая смена" => "shift-second",
+                                            "Отгул" => "shift-leave",
+                                            "Больничный" => "shift-sick",
+                                            _ => ""
+                                        };
+                                }
+                                foreach (var day in scheduleForDoctor)
+                                {
+                                    <tr>
+                                        <td>@day.Date.ToString("dd.MM.yyyy")</td>
+                                        <td>@day.Date.ToString("dddd")</td>
+                                        <td class="@(
+                                            day.Shift=="Первая смена"?"shift-first":
+                                            day.Shift=="Вторая смена"?"shift-second":
+                                            day.Shift=="Отгул"?"shift-leave":
+                                            day.Shift=="Больничный"?"shift-sick":
+                                            ""
+                                        )">@day.Shift</td>
+                                    </tr>
+                                }
+                                }
+                            </tbody>
+                        </table>
                     </div>
                 }
-            </div> *@
-        </div>
-
-        <!-- Правая колонка с календарём -->
-        <div class="col-md-4 calendar-container">
-            <div id="datepicker"></div>
         </div>
     </div>
-</div>
-
-@section Scripts {
-    <script>
-        $(function() {
-            $("#datepicker").datepicker({
-                dateFormat: "dd.mm.yy",
-                showOtherMonths: true,
-                selectOtherMonths: true,
-                changeMonth: true,
-                changeYear: true,
-                onSelect: function(dateText) {
-                    $(this).val('');
-                }
-            });
-        });
-    </script>
+        }
+</body>
+</html>
    
 }
