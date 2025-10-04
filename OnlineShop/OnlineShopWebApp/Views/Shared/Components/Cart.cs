@@ -4,10 +4,13 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Views.Shared.Components
 {
-    public class CartViewComponent(ICartsStorage cartsStorage) : ViewComponent
+    public class CartViewComponent: ViewComponent
     {
         private readonly ICartsStorage _cartsStorage;
-        
+        public CartViewComponent(ICartsStorage cartsStorage)
+        {
+            _cartsStorage = cartsStorage;
+        }
         public IViewComponentResult Invoke()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
