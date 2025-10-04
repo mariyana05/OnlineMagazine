@@ -7,6 +7,5 @@
         public List<CartItem> Items { get; set; }
         public DeliveyUser DeliveyUser { get; set; }
         public DateTime DateTime { get; set; }
-
     }
 }
