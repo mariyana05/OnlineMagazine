@@ -6,11 +6,7 @@ namespace OnlineShopWebApp.Models
         private DeliveyUser _deliveyuser;
         private DateTime _date;
         private static List<Order> _order = new List<Order>();
-        public InMemoryOrdersStorage (DeliveyUser deliveyUser, DateTime dateTime)
-        {            
-            _deliveyuser = deliveyUser;
-            _date = dateTime;
-        }
+        
         public void Add(Order order) 
         { 
             _order.Add(order);
