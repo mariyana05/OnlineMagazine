@@ -19,6 +19,7 @@ namespace OnlineShopWebApp.Controllers
             var cart = _cartsStorage.GetById(Constants.UserId);
             return View(cart);
         }
+        [HttpPost]
         public IActionResult Buy()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
