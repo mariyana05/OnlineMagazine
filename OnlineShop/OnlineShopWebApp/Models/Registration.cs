@@ -2,5 +2,8 @@
 {
     public class Registration
     {
+        public string Login { get; set; }
+        public string Password { get; set; }
+        public string СonfirmationPassword { get; set; }
     }
 }
