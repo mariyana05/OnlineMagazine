@@ -3,8 +3,7 @@
 namespace OnlineShopWebApp.Interface
 {
     public interface IOrdersStorage
-    {
-        void Add(Order order);
-        void Buy(Cart cart);
+    {       
+        void Buy(Cart cart, DeliveryUser deliveryUser);
     }
 }

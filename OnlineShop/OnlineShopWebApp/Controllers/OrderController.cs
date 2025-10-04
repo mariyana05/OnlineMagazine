@@ -20,12 +20,12 @@ namespace OnlineShopWebApp.Controllers
             return View(cart);
         }
         [HttpPost]
-        public IActionResult Buy(DeliveyUser deliveyUser)
+        public IActionResult Buy(DeliveryUser deliveyUser)
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
             if (cart != null)
             {
-                _ordersStorage.Buy(cart);
+                _ordersStorage.Buy(cart, deliveyUser);
                 _cartsStorage.Clear(Constants.UserId);
                 return View(nameof(OrderEnd));
             }

@@ -3,25 +3,21 @@ namespace OnlineShopWebApp.Models
 {    
     public class InMemoryOrdersStorage : IOrdersStorage
     {
-        private DeliveyUser _deliveyuser;
-        private DateTime _date;
+       
         private static List<Order> _order = new List<Order>();
+             
         
-        public void Add(Order order) 
-        { 
-            _order.Add(order);
-        }  
-        
-        public void Buy(Cart cart) 
-        {
+        public void Buy(Cart cart, DeliveryUser deliveryUser) 
+        {             
+           
             var order = new Order()
             {
                 Id = Guid.NewGuid(),
                 UserId = cart.UserId,
                 Items = cart.Items,
-                DeliveyUser = _deliveyuser,
-                DateTime = _date,
+                DeliveryUser = deliveryUser,
             };
+             order.DeliveryUser.Id = Guid.NewGuid();
             _order.Add(order);
             
         }
