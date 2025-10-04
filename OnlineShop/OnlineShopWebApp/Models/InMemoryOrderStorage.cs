@@ -22,7 +22,9 @@ namespace OnlineShopWebApp.Models
             {
                 Id = Guid.NewGuid(),
                 UserId = cart.UserId,
-                Items = cart.Items
+                Items = cart.Items,
+                DeliveyUser = _deliveyuser,
+                DateTime = _date,
             };
             _order.Add(order);
             
