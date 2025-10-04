@@ -6,7 +6,7 @@
 <div class="text-center text-uppercase text-success mb-5 mt-5">
     <h2 class="row-title">Оформление заказа</h2>
 </div>
-
+<form method="post">
 @if (Model != null && Model.Items.Count > 0)
 {
     <div class="row justify-content-center mt-3">
@@ -84,11 +84,11 @@
     </div>
 
     <div class="text-center">
-        <a class="btn btn-outline-danger"
+        <button class="btn btn-outline-danger" type="submit"
            asp-controller="Order"
            asp-action="Buy">
             Оплатить заказ
-        </a>
+            </button>
     </div>
 }
 else
@@ -97,7 +97,7 @@ else
         <h2 class="row-title">Нет заказа для оформления!</h2>
     </div>
 }
-
+</form>
 <div class="text-center m-5">
     <a class="btn btn-outline-success"
        asp-controller="Home"
