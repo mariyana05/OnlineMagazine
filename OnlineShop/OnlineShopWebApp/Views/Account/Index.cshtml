@@ -1,5 +1,4 @@
-﻿@model User
-@{
+﻿@{
     ViewData["Title"] = "Авторизация пользователя";
 }
 
@@ -11,22 +10,22 @@
         <div class="col-6 mb-3">
             <p>
                 <label class="form-label">Логин</label><br />
-                <input class="form-control" placeholder="Ваш логин" required name="ИМЯ_СВОЙСТВА_КЛАССА_МОДЕЛИ" />
+                <input class="form-control" placeholder="Ваш логин" required name="Login" />
             </p>
             <p>
                 <label class="form-label">Пароль</label><br />
-                <input class="form-control" placeholder="Ваш пароль" required name="ИМЯ_СВОЙСТВА_КЛАССА_МОДЕЛИ" />
+                <input class="form-control" placeholder="Ваш пароль" required name="Password" />
             </p>
             <p>
                 <label class="form-check-label">Запомнить меня</label>
-                <input class="form-check-input" type="checkbox" value="true" name="ИМЯ_СВОЙСТВА_КЛАССА_МОДЕЛИ" />
+                <input class="form-check-input" type="checkbox" value="true" name="IsRememberMe" />
             </p>
         </div>
     </div>
     <div class="text-center m-3">
-        <button class="btn btn-outline-success" type="ОТПРАВКА_ДАННЫХ_ФОРМЫ"
-                asp-controller="КОНТРОЛЛЕР"
-                asp-action="МЕТОД_КОНТРОЛЛЕРА">
+        <button class="btn btn-outline-success" type="submit"
+                asp-controller="Account"
+                asp-action="Authorization">
             Войти
         </button>
     </div>
