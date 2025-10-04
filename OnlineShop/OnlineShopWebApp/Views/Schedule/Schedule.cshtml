@@ -1,0 +1,59 @@
+﻿@model List<DayScheduleViewModel>
+
+<div class="container mt-3">
+    <div class="row">
+        @foreach (var day in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <strong>@day.Date.ToString("dd MMMM yyyy")</strong> (@day.DayOfWeek)
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Врач</th>
+                                    <th>Смена</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var doctor in day.DoctorShifts)
+                                {
+                                    <tr>
+                                        <td>@doctor.DoctorName</td>
+                                        <td>
+                                            <select class="form-select shift-select" data-doctor-id="@doctor.DoctorId" data-date="@day.Date.ToString("yyyy-MM-dd")">
+                                                <option value="">-- Выберите смену --</option>
+                                                <option value="Первая смена" selected="@(doctor.SelectedShift == "Первая смена" ? "selected" : null)">Первая смена</option>
+                                                <option value="Вторая смена" selected="@(doctor.SelectedShift == "Вторая смена" ? "selected" : null)">Вторая смена</option>
+                                                <option value="Больничный" selected="@(doctor.SelectedShift == "Больничный" ? "selected" : null)">Больничный</option>
+                                                <option value="Отгул" selected="@(doctor.SelectedShift == "Отгул" ? "selected" : null)">Отгул</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.querySelectorAll('.shift-select').forEach(select => {
+        select.addEventListener('change', function () {
+            const doctorId = this.dataset.doctorId;
+            const date = this.dataset.date;
+            const shift = this.value;
+
+            console.log(`Doctor ${doctorId} on ${date} selected shift: ${shift}`);
+
+            // Здесь добавьте AJAX-запрос на сервер для сохранения выбора смены по врачу и дате
+        });
+    });
+</script>
+}
