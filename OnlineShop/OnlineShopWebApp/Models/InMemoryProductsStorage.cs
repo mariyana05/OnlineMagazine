@@ -43,6 +43,10 @@ namespace OnlineShopWebApp.Models
             }
            
         }
+        public List<Product> Search(string text)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
     
