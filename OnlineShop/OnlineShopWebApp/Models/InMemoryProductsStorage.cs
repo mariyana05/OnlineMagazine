@@ -5,12 +5,13 @@ namespace OnlineShopWebApp.Models
 {   
     public class InMemoryProductsStorage : IProductsStorage
     {
-       
+        private static int _instanceCounter = 0;
+
         private readonly List<Product> _products =
         [
-            new Product(1, "Name1", 10, "Description1"),
-            new Product(2, "Name2", 20, "Description2"),
-            new Product(3, "Name3", 30, "Description3")
+            new Product(++_instanceCounter, "Name1", 10, "Description1"),
+            new Product(++_instanceCounter, "Name2", 20, "Description2"),
+            new Product(++_instanceCounter, "Name3", 30, "Description3")
         ];        
         public Product? GetById(int productId)
         {
@@ -19,7 +20,8 @@ namespace OnlineShopWebApp.Models
 
         public List<Product> GetAll() => _products;
         public void Add(Product product)
-        { 
+        {
+            product.Id = ++_instanceCounter;
             _products.Add(product);
         }
 
