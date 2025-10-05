@@ -40,12 +40,12 @@ namespace OnlineShopWebApp.Models
                 upDatingProduct.Name = product.Name;
                 upDatingProduct.Cost = product.Cost;
                 upDatingProduct.Description = product.Description;
-            }
-           
+            }           
         }
         public List<Product> Search(string text)
         {
-            throw new NotImplementedException();
+            var product = GetAll().Where(product => product.Name!.Contains(text, StringComparison.OrdinalIgnoreCase));
+            return product.ToList() ?? [];
         }
     }
 }
