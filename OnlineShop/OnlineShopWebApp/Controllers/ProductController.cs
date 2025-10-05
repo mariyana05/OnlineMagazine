@@ -22,8 +22,10 @@ namespace OnlineShopWebApp.Controllers
         {
             return View("NewProduct");
         }
+        [HttpPost]
         public IActionResult Add(Product product)
         {
+            _productsStorage.Add(product);
             return View("NewProduct");
         }
 
