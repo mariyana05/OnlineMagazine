@@ -8,5 +8,21 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
+        public IActionResult Oders()
+        {
+            return View();
+        }
+        public IActionResult Products()
+        {
+            return View();
+        }
+        public IActionResult Roles()
+        {
+            return View();
+        }
+        public IActionResult Users()
+        {
+            return View();
+        }
     }
 }
