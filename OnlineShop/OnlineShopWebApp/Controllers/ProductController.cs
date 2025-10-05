@@ -12,16 +12,12 @@ namespace OnlineShopWebApp.Controllers
         {
             _productsStorage = productsStorage;
         }
-        public IActionResult Index(int productId)
+        public IActionResult Index(int id)
         {
-            var product = _productsStorage.GetById(productId);
+            var product = _productsStorage.GetById(id);
 
             return View(product);
-        }
-        public IActionResult Add()
-        {
-            return View("NewProduct");
-        }
+        }       
         
 
     }

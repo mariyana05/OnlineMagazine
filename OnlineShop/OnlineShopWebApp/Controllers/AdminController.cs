@@ -19,22 +19,40 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
+        #region Products
         public IActionResult Products()
         {
             var products = _productsStorage.GetAll();
             return View(products);
         }
+
+        public IActionResult AddProduct()
+        {
+            return View();
+        }
         [HttpPost]
         public IActionResult AddProduct(Product product)
         {
             _productsStorage.Add(product);
-            return RedirectToAction("Products", "Admin");
+            return RedirectToAction("Products");
         }
         public IActionResult DeleteProduct(int id)
         {
             _productsStorage.Delete(id);
             return RedirectToAction("Products");
         }
+        public IActionResult UpDateProduct(int id)
+        {
+            var product = _productsStorage.GetById(id);            
+            return View(product);
+        }
+        [HttpPost]
+        public IActionResult UpDateProduct(Product product)
+        {
+            _productsStorage.UpDate(product);
+            return RedirectToAction("Products");
+        }
+        #endregion
 
         public IActionResult Roles()
         {

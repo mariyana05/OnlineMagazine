@@ -2,7 +2,7 @@
 
 namespace OnlineShopWebApp.Models
 
-{   
+{
     public class InMemoryProductsStorage : IProductsStorage
     {
         private static int _instanceCounter = 0;
@@ -12,7 +12,7 @@ namespace OnlineShopWebApp.Models
             new Product(++_instanceCounter, "Name1", 10, "Description1"),
             new Product(++_instanceCounter, "Name2", 20, "Description2"),
             new Product(++_instanceCounter, "Name3", 30, "Description3")
-        ];        
+        ];
         public Product? GetById(int productId)
         {
             return _products.FirstOrDefault(x => x.Id == productId);
@@ -32,6 +32,18 @@ namespace OnlineShopWebApp.Models
                 _products.Remove(product);
             }
         }
-
+        public void UpDate(Product product)
+        {
+            var upDatingProduct = GetById(product.Id);
+            if (upDatingProduct != null)
+            {
+                upDatingProduct.Name = product.Name;
+                upDatingProduct.Cost = product.Cost;
+                upDatingProduct.Description = product.Description;
+            }
+           
+        }
     }
 }
+    
+
