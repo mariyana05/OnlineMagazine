@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -23,6 +24,7 @@ namespace OnlineShopWebApp.Controllers
             var products = _productsStorage.GetAll();
             return View("Products", products);
         }
+        
         public IActionResult Roles()
         {
             return View();
