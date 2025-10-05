@@ -6,5 +6,6 @@ namespace OnlineShopWebApp.Interface
     {
         Product? GetById(int id);
         List<Product> GetAll();
+        void Add (Product product);
     }
 }

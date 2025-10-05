@@ -1,9 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Interface;
 
 namespace OnlineShopWebApp.Controllers
 {
     public class AdminController : Controller
     {
+        private readonly IProductsStorage _productsStorage;
+        public AdminController(IProductsStorage productsStorage)
+        {
+            _productsStorage = productsStorage;
+        }
         public IActionResult Index()
         {
             return View();
@@ -14,7 +20,8 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Products()
         {
-            return View();
+            var products = _productsStorage.GetAll();
+            return View("Products", products);
         }
         public IActionResult Roles()
         {

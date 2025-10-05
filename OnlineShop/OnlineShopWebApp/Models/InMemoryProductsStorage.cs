@@ -18,6 +18,10 @@ namespace OnlineShopWebApp.Models
         }
 
         public List<Product> GetAll() => _products;
+        public void Add(Product product)
+        { 
+            _products.Add(product);
+        }
 
     }
 }
