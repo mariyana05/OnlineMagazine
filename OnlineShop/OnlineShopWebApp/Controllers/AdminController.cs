@@ -8,7 +8,7 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
-        public IActionResult Oders()
+        public IActionResult Orders()
         {
             return View();
         }
