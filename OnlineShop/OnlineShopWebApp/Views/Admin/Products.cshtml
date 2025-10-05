@@ -14,11 +14,11 @@
 @if (Model != null && Model.Count > 0)
 {
     <div class="row justify-content-center mt-3">
-        <div class="col-8">
+        <div class="col-12">
             <div class="text-end">
                 <a class="btn btn-outline-success mb-2 mt-2"
-                   asp-controller="Product"
-                   asp-action="Add">
+                   asp-controller="Admin"
+                   asp-action="AddProduct">
                     Добавить новый продукт
                 </a>
             </div>
@@ -41,14 +41,14 @@
                                 <a class="text-success"
                                    asp-controller="Product"
                                    asp-action="Index"
-                                   asp-route-productId="@Model[i].Id">
+                                   asp-route-Id="@Model[i].Id">
                                     <h5>@Model[i].Name</h5>
                                 </a>
                             </td>
                             <td>@Model[i].Cost</td>
                             <td> 
                                 <a class="btn btn-outline-success"
-                                   asp-controller="Product"
+                                   asp-controller="Admin"
                                    asp-action="UpDate"
                                    asp-route-Id="@Model[i].">
                                     Редактировать
@@ -56,9 +56,9 @@
                             </td>
                             <td>
                                 <a class="btn btn-outline-success"
-                                   asp-controller="Product"
-                                   asp-action="Delete"
-                                   asp-route-Id="ID_ТОВАРА">
+                                   asp-controller="Admin"
+                                   asp-action="DeleteProduct"
+                                   asp-route-Id="@Model[i].Id">
                                     Удалить
                                 </a>
                             </td>
@@ -84,8 +84,8 @@ else
     </div>
     <div class="text-center mt-5">
         <a class="btn btn-outline-success mb-2 mt-2"
-           asp-controller="Product"
-           asp-action="Add">
+           asp-controller="Admin"
+           asp-action="AddProduct">
             Добавить новый продукт
         </a>
     </div>

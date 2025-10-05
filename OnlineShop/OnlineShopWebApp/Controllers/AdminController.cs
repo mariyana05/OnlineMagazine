@@ -22,9 +22,20 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Products()
         {
             var products = _productsStorage.GetAll();
-            return View("Products", products);
+            return View(products);
         }
-        
+        [HttpPost]
+        public IActionResult AddProduct(Product product)
+        {
+            _productsStorage.Add(product);
+            return RedirectToAction("Products", "Admin");
+        }
+        public IActionResult DeleteProduct(int id)
+        {
+            _productsStorage.Delete(id);
+            return RedirectToAction("Products");
+        }
+
         public IActionResult Roles()
         {
             return View();

@@ -24,6 +24,14 @@ namespace OnlineShopWebApp.Models
             product.Id = ++_instanceCounter;
             _products.Add(product);
         }
+        public void Delete(int id)
+        {
+            var product = GetById(id);
+            if (product != null)
+            {
+                _products.Remove(product);
+            }
+        }
 
     }
 }

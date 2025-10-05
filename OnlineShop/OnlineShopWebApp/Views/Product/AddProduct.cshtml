@@ -18,12 +18,14 @@
             </p>
             <p>
                 <label class="form-label">Описание товара</label><br />
-                <input class="form-control" placeholder="Описание товара" name="ИМЯ_СВОЙСТВА_КЛАССА_МОДЕЛИ" />
+                <input class="form-control" placeholder="Описание товара" name="Description" />
             </p>
         </div>
     </div>
     <div class="text-center m-3">
-        <button class="btn btn-outline-success" type="ОТПРАВКА_ДАННЫХ_ФОРМЫ">
+        <button class="btn btn-outline-success" type="submit"
+            asp-controller="Admin"
+            asp-action="AddProduct">
             Добавить
         </button>
     </div>
