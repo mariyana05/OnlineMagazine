@@ -40,7 +40,7 @@ namespace OnlineShopWebApp.Models
                 upDatingProduct.Name = product.Name;
                 upDatingProduct.Cost = product.Cost;
                 upDatingProduct.Description = product.Description;
-            }           
+            }
         }
         public List<Product> Search(string text)
         {
@@ -49,10 +49,10 @@ namespace OnlineShopWebApp.Models
             {
                 return new List<Product>();
             }
-              var filtered = products.Where(product => product.Name!.Contains(text, StringComparison.OrdinalIgnoreCase));
-            return products.ToList() ?? [];
+            var filtered = products.Where(product => product.Name!.Contains(text, StringComparison.OrdinalIgnoreCase));
+            return filtered.ToList() ?? [];
         }
     }
 }
-    
+
 
