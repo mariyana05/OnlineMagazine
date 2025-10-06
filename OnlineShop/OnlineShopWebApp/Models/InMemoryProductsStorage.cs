@@ -44,8 +44,13 @@ namespace OnlineShopWebApp.Models
         }
         public List<Product> Search(string text)
         {
-            var product = GetAll().Where(product => product.Name!.Contains(text, StringComparison.OrdinalIgnoreCase));
-            return product.ToList() ?? [];
+            var products = GetAll();
+            if (products == null)
+            {
+                return new List<Product>();
+            }
+              var filtered = products.Where(product => product.Name!.Contains(text, StringComparison.OrdinalIgnoreCase));
+            return products.ToList() ?? [];
         }
     }
 }
