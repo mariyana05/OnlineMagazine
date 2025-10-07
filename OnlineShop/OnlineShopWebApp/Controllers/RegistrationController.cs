@@ -20,7 +20,7 @@ namespace OnlineShopWebApp.Controllers
             {
                 return View("Registration");
             }
-            return View(nameof(Index), "Home");
+            return RedirectToAction(nameof(Index), "Home");
         }
     }
 }
