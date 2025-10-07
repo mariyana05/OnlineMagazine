@@ -12,7 +12,15 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Registration(Registration registration)
         {
-            return View();
+            if (registration.Login == registration.Password)
+            {
+                ModelState.AddModelError("", "Логин и пароль не должны совпадать");
+            }
+            if (!ModelState.IsValid)
+            {
+                return View("Registration");
+            }
+            return View(nameof(Index), "Home");
         }
     }
 }
