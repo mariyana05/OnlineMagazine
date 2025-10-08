@@ -3,7 +3,7 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class AccountController : Controller
+    public class AuthorizationController : Controller
     {
         public IActionResult Index()
         {
@@ -18,7 +18,7 @@ namespace OnlineShopWebApp.Controllers
             }
             if (!ModelState.IsValid)
             {
-                return View("Authorization");
+                return View("Index");
             }
             return RedirectToAction (nameof(Index), "Home");
         }
