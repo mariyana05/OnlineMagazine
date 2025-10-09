@@ -17,8 +17,11 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
-
-            return View(cart);
+            var order = new Order()
+            {
+                Items = cart?.Items,
+            };
+            return View(order);
         }
         [HttpPost]
         public IActionResult Buy(DeliveryUser deliveyUser)

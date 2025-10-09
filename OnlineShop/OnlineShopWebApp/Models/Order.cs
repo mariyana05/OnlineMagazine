@@ -17,5 +17,6 @@ namespace OnlineShopWebApp.Models
         public List<CartItem> Items { get; set; }
         public DeliveryUser DeliveryUser  { get; set; }
         public DateTime CreationDateTime { get; set; }
+        public decimal? TotalCost => Items?.Sum(item => item.Cost);
     }
 }
