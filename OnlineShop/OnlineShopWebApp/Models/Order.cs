@@ -1,9 +1,19 @@
-﻿ namespace OnlineShopWebApp.Models
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
+namespace OnlineShopWebApp.Models
+
 {
     public class Order
-    {
+    {        
         public Guid Id { get; set; }
+
+        [ValidateNever]
+        [AllowNull]
         public string UserId { get; set; }
+
+        [ValidateNever]
+        [AllowNull]
         public List<CartItem> Items { get; set; }
         public DeliveryUser DeliveryUser  { get; set; }
         public DateTime CreationDateTime { get; set; }
