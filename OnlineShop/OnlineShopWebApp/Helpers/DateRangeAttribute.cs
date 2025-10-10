@@ -1,9 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-
 namespace OnlineShopWebApp.Helpers
 {
-
     public class DateRangeAttribute : ValidationAttribute
     {
         private readonly DateOnly minDate;
@@ -29,7 +27,5 @@ namespace OnlineShopWebApp.Helpers
             }
             return ValidationResult.Success;
         }
-
     }
-
 }

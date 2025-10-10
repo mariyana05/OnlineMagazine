@@ -3,7 +3,7 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
-    public class AuthorizationController : Controller
+    public class AccountController : Controller
     {
         public IActionResult Index()
         {

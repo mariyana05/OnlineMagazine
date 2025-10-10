@@ -24,13 +24,24 @@ namespace OnlineShopWebApp.Controllers
             return View(order);
         }
         [HttpPost]
-        public IActionResult Buy(DeliveryUser deliveyUser)
-        {
-            
+        public IActionResult Buy(Order order)
+        {            
             var cart = _cartsStorage.GetById(Constants.UserId);
+            if (cart == null)
+            {
+                return View(nameof(Index), order);
+            }
+            order.Items = cart?.Items;
+            order.UserId = Constants.UserId;
+
+            if (!ModelState.IsValid)
+            {
+                return View(nameof(Index), order);
+            }
+            
             if (cart != null)
             {
-                _ordersStorage.Buy(cart, deliveyUser);
+                _ordersStorage.Buy(order);
                 _cartsStorage.Clear(Constants.UserId);
                 return View(nameof(OrderEnd));
             }

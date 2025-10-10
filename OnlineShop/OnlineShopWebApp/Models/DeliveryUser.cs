@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.Data;
+using OnlineShopWebApp.Helpers;
 
 namespace OnlineShopWebApp.Models
 {
@@ -22,6 +22,7 @@ namespace OnlineShopWebApp.Models
         [Display(Name = "Дата доставки")]
         [Required(ErrorMessage = "Не указана дата доставки")]
         [DataType(DataType.Date)]
+
         [DateRange]
         public DateTime Date {  get; set; }
 
