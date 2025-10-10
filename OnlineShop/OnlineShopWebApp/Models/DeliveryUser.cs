@@ -27,6 +27,6 @@ namespace OnlineShopWebApp.Models
 
         [Display(Name = "Комментарий", Prompt = "Ваш комментарий")]
         [MaxLength(516, ErrorMessage = "Максимальная длина комментария 516 символов")]
-        public string Comment { get; set; }
+        public string? Comment { get; set; }
     }
 }
