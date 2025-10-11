@@ -43,17 +43,16 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult UpDateProduct(int id)
         {
-            var product = _productsStorage.GetById(id);
-            if (!ModelState.IsValid)
-            {
-                return View(product);
-            }
-                    
+            var product = _productsStorage.GetById(id);                      
             return View(product);
         }
         [HttpPost]
         public IActionResult UpDateProduct(Product product)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
             _productsStorage.UpDate(product);
             return RedirectToAction("Products");
         }
