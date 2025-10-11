@@ -18,5 +18,8 @@ namespace OnlineShopWebApp.Models
         public DeliveryUser DeliveryUser  { get; set; }
         public DateTime CreationDateTime { get; set; }
         public decimal? TotalCost => Items?.Sum(item => item.Cost);
+
+        [Required]
+        public OrderStatus Status {  get; set; }
     }
 }
