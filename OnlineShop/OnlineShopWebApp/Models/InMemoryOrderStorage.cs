@@ -12,5 +12,18 @@ namespace OnlineShopWebApp.Models
              order.CreationDateTime = DateTime.Now;
             _order.Add(order);            
         }
+        public List<Order> GetAll()
+        {
+            return _order;
+        }
+        public Order? GetById(Guid orderId)
+        {
+            return _order.FirstOrDefault(x => x.Id == orderId);            
+        }
+        public void UpdateStatus(Guid orderId, OrderStatus status)
+        {
+            var order = GetById(orderId);
+            order.Status = status;
+        }
     }
 }
