@@ -24,6 +24,12 @@ namespace OnlineShopWebApp.Controllers
             var order = _ordersStorage.GetById(id);
             return View(order);
         }
+        public IActionResult UpdateOrderStatus(Guid id, OrderStatus status)
+        {
+            _ordersStorage.UpdateStatus(id, status);
+            return RedirectToAction(nameof(Orders));
+        }
+
         #endregion
         #region Products
         public IActionResult Products()

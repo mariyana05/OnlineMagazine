@@ -20,10 +20,13 @@ namespace OnlineShopWebApp.Models
         {
             return _order.FirstOrDefault(x => x.Id == orderId);
         }
-        public void UpdateStatus(Guid orderId, OrderStatus status)
+        public void UpdateStatus(Guid id, OrderStatus status)
         {
-            var order = GetById(orderId);
-            order.Status = status;
+            var existingOrder = GetById(id);
+            if (existingOrder != null)
+            {
+                existingOrder.Status = status;
+            }
         }
     }
 }
