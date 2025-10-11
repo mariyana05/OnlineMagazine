@@ -29,6 +29,10 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult AddProduct(Product product)
         {
+            if (!ModelState.IsValid)
+            {
+                return View("AddProduct", "Admin");
+            }
             _productsStorage.Add(product);
             return RedirectToAction("Products");
         }
