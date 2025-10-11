@@ -13,7 +13,7 @@ namespace OnlineShopWebApp.Controllers
             _productsStorage = productsStorage;
             _ordersStorage = ordersStorage;
         }
-        #region Products
+        #region Orders
         public IActionResult Orders()
         {
             var orders = _ordersStorage.GetAll();
@@ -73,7 +73,6 @@ namespace OnlineShopWebApp.Controllers
             return RedirectToAction("Products");
         }
         #endregion
-
         public IActionResult Roles()
         {
             return View();
