@@ -3,14 +3,13 @@ namespace OnlineShopWebApp.Models
 {
     public class InMemoryOrdersStorage : IOrdersStorage
     {
-
-        private static List<Order> _order = new List<Order>();
+        private readonly List<Order> _order = []; 
 
         public void Buy(Order order)
         {
+            order.Id = Guid.NewGuid();
             order.DeliveryUser.Id = Guid.NewGuid();
-            order.CreationDateTime = DateTime.Now;
-            order.CreationTime = order.CreationDateTime.TimeOfDay;
+            order.CreationDateTime = DateTime.Now;           
             _order.Add(order);
         }
         public List<Order> GetAll()

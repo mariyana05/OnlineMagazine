@@ -8,11 +8,11 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly ICartsStorage _cartsStorage;
         private readonly IOrdersStorage _ordersStorage;
-        
-        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage) 
+
+        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage)
         {
             _cartsStorage = cartsStorage;
-            _ordersStorage = ordersStorage;            
+            _ordersStorage = ordersStorage;
         }
         public IActionResult Index()
         {
@@ -25,28 +25,33 @@ namespace OnlineShopWebApp.Controllers
         }
         [HttpPost]
         public IActionResult Buy(Order order)
-        {            
+        {
             var cart = _cartsStorage.GetById(Constants.UserId);
             if (cart == null)
             {
                 return View(nameof(Index), order);
             }
-            order.Items = cart?.Items;
+            order.Items = cart.Items.Select(item => new CartItem
+            {
+                Id = item.Id,
+                Product = item.Product,
+                Quantity = item.Quantity,
+            }).ToList();
             order.UserId = Constants.UserId;
 
             if (!ModelState.IsValid)
             {
                 return View(nameof(Index), order);
             }
-            
-            if (cart != null)
-            {
-                _ordersStorage.Buy(order);
-                _cartsStorage.Clear(Constants.UserId);
-                return View(nameof(OrderEnd));
-            }
-            return RedirectToAction(nameof(Index), "Home");
 
+            _ordersStorage.Buy(order);
+            _cartsStorage.Clear(Constants.UserId);
+
+            return RedirectToAction(nameof(OrderEnd));
+        }
+        public IActionResult Success()
+        {
+            return View();
         }
         public IActionResult OrderEnd()
         {

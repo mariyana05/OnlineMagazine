@@ -7,14 +7,24 @@ namespace OnlineShopWebApp.Controllers
     public class AdminController : Controller
     {
         private readonly IProductsStorage _productsStorage;
-        public AdminController(IProductsStorage productsStorage)
+        private readonly IOrdersStorage _ordersStorage;
+        public AdminController(IProductsStorage productsStorage, IOrdersStorage ordersStorage)
         {
             _productsStorage = productsStorage;
+            _ordersStorage = ordersStorage;
         }
+        #region Products
         public IActionResult Orders()
         {
-            return View();
+            var orders = _ordersStorage.GetAll();
+            return View(orders);
         }
+        public IActionResult DetailsOrder(Guid id)
+        {
+            var order = _ordersStorage.GetById(id);
+            return View(order);
+        }
+        #endregion
         #region Products
         public IActionResult Products()
         {

@@ -6,22 +6,25 @@ namespace OnlineShopWebApp.Models
 
 {
     public class Order
-    {        
+    {
         public Guid Id { get; set; }
 
         [ValidateNever]
-        [AllowNull]
         public string UserId { get; set; }
 
         [ValidateNever]
-        [AllowNull]
         public List<CartItem> Items { get; set; }
-        public DeliveryUser DeliveryUser  { get; set; }
-        public DateTime CreationDateTime { get; set; }
-        public TimeSpan CreationTime { get; set; }
-        public decimal? TotalCost => Items?.Sum(item => item.Cost);
 
         [Required]
-        public OrderStatus Status {  get; set; }
+        public DeliveryUser DeliveryUser { get; set; }
+
+        [ValidateNever]
+        public DateTime CreationDateTime { get; set; }
+
+        public decimal? TotalCost => Items?.Sum(item => item.Cost);
+
+        public int? ItemsQuantity => Items?.Sum(item => item.Quantity);
+
+        public OrderStatus Status { get; set; }
     }
 }
