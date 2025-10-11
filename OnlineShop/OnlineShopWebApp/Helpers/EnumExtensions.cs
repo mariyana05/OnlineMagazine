@@ -5,13 +5,15 @@ namespace OnlineShopWebApp.Helpers
 {
     public static class EnumExtensions
     {
-        public static string GetDisplayName<TEnum>(this Enum enumValue)
+        public static string GetDisplayName(this Enum enumValue)
         {
             return enumValue?.GetType()
-                .GetMember(enumValue.ToString() ?? "")
-                .First()
-                .GetCustomAttribute<DisplayAttribute>()?
-                .GetName() ?? string.Empty;
+                         .GetMember(enumValue.ToString() ?? "")
+                         .First()
+                         .GetCustomAttribute<DisplayAttribute>()?
+                         .GetName() ?? string.Empty;
         }
     }
 }
+
+
