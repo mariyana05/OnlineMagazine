@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace OnlineShopWebApp.Models
 
 {
@@ -17,6 +18,7 @@ namespace OnlineShopWebApp.Models
         public List<CartItem> Items { get; set; }
         public DeliveryUser DeliveryUser  { get; set; }
         public DateTime CreationDateTime { get; set; }
+        public DateTime FullDateTime { get; set; }
         public decimal? TotalCost => Items?.Sum(item => item.Cost);
 
         [Required]
