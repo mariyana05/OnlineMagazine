@@ -31,7 +31,7 @@ namespace OnlineShopWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return View("AddProduct", "Admin");
+                return View(product);
             }
             _productsStorage.Add(product);
             return RedirectToAction("Products");
@@ -43,7 +43,12 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult UpDateProduct(int id)
         {
-            var product = _productsStorage.GetById(id);            
+            var product = _productsStorage.GetById(id);
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
+                    
             return View(product);
         }
         [HttpPost]
