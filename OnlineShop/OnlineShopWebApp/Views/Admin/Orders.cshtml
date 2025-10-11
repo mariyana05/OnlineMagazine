@@ -36,12 +36,12 @@
                             <td>@Model[i].Status</td>
                             <td>@Model[i].DeliveryUser</td>
                             <td>@Model[i].CreationDateTime</td>
-                            <td>ВРЕМЯ_СОЗДАНИЯ_ЗАКАЗА</td>
+                            <td>@Model[i].CreationTime</td>
                             <td align="left">
                                 <a class="text-success"
-                                   asp-controller="КОНТРОЛЛЕР"
-                                   asp-action="МЕТОД_КОНТРОЛЛЕРА"
-                                   asp-route-OrderId="ID_ЗАКАЗА">
+                                   asp-controller="Order"
+                                   asp-action="GetById"
+                                   asp-route-OrderId="@Model[i].Id">
                                     Подробнее
                                 </a>
                             </td>
