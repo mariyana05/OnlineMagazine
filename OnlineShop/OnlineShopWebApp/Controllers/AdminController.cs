@@ -102,9 +102,13 @@ namespace OnlineShopWebApp.Controllers
             
             return RedirectToAction(nameof(Roles));
         }
-        public IActionResult DeleteRole(Guid roleId)
+        public IActionResult DeleteRole(Guid id)
         {
-            _rolesStorage.Delete(roleId);
+            var existingRole = _rolesStorage.GetById(id);
+            if (existingRole != null)
+            {
+                _rolesStorage.Delete(id);
+            }
             return RedirectToAction(nameof(Roles));
         }
 
