@@ -2,8 +2,10 @@
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
-namespace OnlineShopWebApp.Area.Controllers
+namespace OnlineShopWebApp.Area.Admin.Controlles
 {
+
+    [Area("Admin")]
     public class AdminController : Controller
     {
         private readonly IProductsStorage _productsStorage;
