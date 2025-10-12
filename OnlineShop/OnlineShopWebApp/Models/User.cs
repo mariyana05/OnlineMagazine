@@ -1,7 +1,11 @@
-﻿namespace OnlineShopWebApp.Models
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace OnlineShopWebApp.Models
 {
-    public record User (string Id, string? Name, string? Address, string? PhoneNumber)
+    public class User
     {
-      
+        public string Name { get; set; }
+        public string Password { get; set; }
+
     }
 }

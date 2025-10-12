@@ -2,10 +2,8 @@
 {
     public class InMemoryUsersStorage : IUsersStorage
     {
-        private List<User> _users = 
-        [
-            new User("User1", "Name1", "Address1", "PhoneNumber1")
-        ];
+        private readonly List<User> _users = [];
+        
 
         public void Add(User user) 
         {  
