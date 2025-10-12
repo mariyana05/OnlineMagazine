@@ -1,4 +1,5 @@
-﻿using OnlineShopWebApp.Interface;
+﻿using OnlineShopWebApp.Areas.Admin.Models;
+using OnlineShopWebApp.Interface;
 using System.Reflection.Metadata;
 
 namespace OnlineShopWebApp.Models
