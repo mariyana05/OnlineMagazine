@@ -2,12 +2,18 @@
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
+
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class OrderController : Controller
     {
         private readonly IOrdersStorage _ordersStorage;
+        public OrderController(IOrdersStorage ordersStorage)
+        {
+            _ordersStorage = ordersStorage;
+        }
+
         public IActionResult Index()
         {
             var orders = _ordersStorage.GetAll();

@@ -8,6 +8,11 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
     public class ProductController : Controller
     {
         private readonly IProductsStorage _productsStorage;
+        public ProductController(IProductsStorage productsStorage)
+        {
+            _productsStorage = productsStorage;
+        }
+
         public IActionResult Index()
         {
             var products = _productsStorage.GetAll();

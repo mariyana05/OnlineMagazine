@@ -8,6 +8,11 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
     public class RoleController : Controller
     {
         private readonly IRolesStorage _rolesStorage;
+        public RoleController(IRolesStorage rolesStorage)
+        {
+            _rolesStorage = rolesStorage;
+        } 
+
         public IActionResult Index()
         {
             var roles = _rolesStorage.GetAll();
