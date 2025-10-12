@@ -8,10 +8,12 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IProductsStorage _productsStorage;
         private readonly IOrdersStorage _ordersStorage;
-        public AdminController(IProductsStorage productsStorage, IOrdersStorage ordersStorage)
+        private readonly IRolesStorage _rolesStorage;
+        public AdminController(IProductsStorage productsStorage, IOrdersStorage ordersStorage, IRolesStorage rolesStorage)
         {
             _productsStorage = productsStorage;
             _ordersStorage = ordersStorage;
+            _rolesStorage = rolesStorage;
         }
         #region Orders
         public IActionResult Orders()
@@ -73,10 +75,40 @@ namespace OnlineShopWebApp.Controllers
             return RedirectToAction("Products");
         }
         #endregion
+        #region Roles
         public IActionResult Roles()
+        {
+            var roles = _rolesStorage.GetAll();
+            return View(roles);
+        }
+        public IActionResult AddRole()
         {
             return View();
         }
+
+        [HttpPost]
+        public IActionResult AddRole(Role role)
+        {
+            var existingRole = _rolesStorage.GetByName(role.Name);
+            if (existingRole != null)
+            {
+                ModelState.AddModelError("", "Такая роль уже существует");
+            }
+            if (!ModelState.IsValid)
+            {
+                return View(role);
+            }
+            _rolesStorage.Add(role);
+            
+            return RedirectToAction(nameof(Roles));
+        }
+        public IActionResult DeleteRole(Guid roleId)
+        {
+            _rolesStorage.Delete(roleId);
+            return RedirectToAction(nameof(Roles));
+        }
+
+        #endregion
         public IActionResult Users()
         {
             return View();
