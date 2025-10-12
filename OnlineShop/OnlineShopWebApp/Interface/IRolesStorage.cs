@@ -3,9 +3,10 @@ namespace OnlineShopWebApp.Interface
 {
     public interface IRolesStorage
     {
-        void Delete(Guid RoleId);
         List<Role> GetAll();
+        Role? GetByName(string roleName);
         Role? GetById(Guid RoleId);
-        void Add(Guid RoleId, Role role);        
+        void Add(Role role);
+        void Delete(Guid RoleId);
     }
 }
