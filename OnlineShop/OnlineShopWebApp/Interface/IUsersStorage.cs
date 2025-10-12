@@ -2,5 +2,7 @@
 public interface IUsersStorage
 {
     void Add(UserAccount user);
+    List<UserAccount> GetAll();
+    UserAccount GetByName(string name);
     
 }
