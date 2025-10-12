@@ -1,4 +1,5 @@
-﻿@model List<Role>
+﻿@using OnlineShopWebApp.Areas.Admin.Models
+@model List<Role>
 @{
     ViewData["Title"] = "Роли";
 }
@@ -16,8 +17,9 @@
                 <div class="col-12">
                     <div class="text-end">
                         <a class="btn btn-outline-success mb-2 mt-2"
-                           asp-controller="Admin"
-                           asp-action="AddRole">
+                           asp-area="Admin"
+                           asp-controller="Role"
+                           asp-action="Add">
                             Добавить новую роль
                         </a>
                     </div>
@@ -39,8 +41,9 @@
                                     </td>
                                     <td>
                                         <a class="btn btn-outline-success"
-                                           asp-controller="Admin"
-                                           asp-action="DeleteRole"
+                                           asp-area="Admin"
+                                           asp-controller="Role"
+                                           asp-action="Delete"
                                            asp-route-Id="@Model[i].Id">
                                             Удалить
                                         </a>
@@ -67,8 +70,9 @@
             </div>
             <div class="text-center mt-5">
                 <a class="btn btn-outline-success mb-2 mt-2"
-                   asp-controller="Admin"
-                   asp-action="AddRole">
+                   asp-area="Admin"
+                   asp-controller="Role"
+                   asp-action="Add">
                     Добавить новую роль
                 </a>
             </div>

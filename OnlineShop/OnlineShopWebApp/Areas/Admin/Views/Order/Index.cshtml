@@ -39,8 +39,9 @@
                             <td>@Model[i].CreationDateTime.ToShortTimeString()</td>
                             <td align="left">
                                 <a class="text-success"
-                                   asp-controller="Admin"
-                                   asp-action="DetailsOrder"
+                                   asp-area="Admin"
+                                   asp-controller="Order"
+                                   asp-action="Details"
                                    asp-route-Id="@Model[i].Id">
                                     Подробнее
                                 </a>

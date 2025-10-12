@@ -1,4 +1,5 @@
-﻿using OnlineShopWebApp.Models;
+﻿using OnlineShopWebApp.Areas.Admin.Models;
+
 namespace OnlineShopWebApp.Interface
 {
     public interface IRolesStorage

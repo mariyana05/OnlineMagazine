@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
 
+
 namespace OnlineShopWebApp.Controllers
 {
     public class AccountController : Controller

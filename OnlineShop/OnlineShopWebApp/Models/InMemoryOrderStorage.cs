@@ -1,4 +1,5 @@
-﻿using OnlineShopWebApp.Interface;
+﻿using OnlineShopWebApp.Areas.Admin.Models;
+using OnlineShopWebApp.Interface;
 namespace OnlineShopWebApp.Models
 {
     public class InMemoryOrdersStorage : IOrdersStorage

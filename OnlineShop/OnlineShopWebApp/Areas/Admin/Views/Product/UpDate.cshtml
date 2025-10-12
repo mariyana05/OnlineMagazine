@@ -1,15 +1,16 @@
 ﻿@model Product
 @{
-    ViewData["Title"] = "Добавление товара";
+    ViewData["Title"] = "Редактирование товара";
 }
 
 <div class="text-center text-uppercase text-success mb-5 mt-5">
-    <h2 class="row-title">Добавление нового товара</h2>
+    <h2 class="row-title">Редактирование товара</h2>
 </div>
 <form method="post">
     <div class="row justify-content-center mt-3">
         <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All"></div>
         <div class="col-6 mb-3">
+            <input type="hidden" name="id" value="@Model.Id" />
             <p>
                 <label class="form-label" asp-for="@Model.Name"></label><br />
                 <input class="form-control" asp-for="@Model.Name" />
@@ -17,9 +18,8 @@
             </p>
             <p>
                 <label class="form-label" asp-for="@Model.Cost"></label><br />
-                <input class="form-control" asp-for="@Model.Cost" />
+                <input type="number" class="form-control" asp-for="@Model.Cost" />
                 <span asp-validation-for="@Model.Cost"></span>
-            </p>
             <p>
                 <label class="form-label" asp-for="@Model.Description"></label><br />
                 <input class="form-control" asp-for="@Model.Description" />
@@ -27,10 +27,12 @@
         </div>
     </div>
     <div class="text-center m-3">
-        <button class="btn btn-outline-success" type="submit"
-            asp-controller="Admin"
-            asp-action="AddProduct">
-            Добавить
-        </button>
-    </div>
+        <div class="text-center m-3">
+            <button class="btn btn-outline-success" type="submit"
+                    asp-area="Admin"
+                    asp-controller="Product"
+                    asp-action="UpDate">
+                Редактировать
+            </button>
+        </div>
 </form>

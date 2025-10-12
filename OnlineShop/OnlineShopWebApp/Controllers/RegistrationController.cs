@@ -5,9 +5,9 @@ namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
     {
-        public IActionResult Registration()
+        public IActionResult Index()
         {
-            return View();
+            return View(nameof(Index));
         }
         [HttpPost]
         public IActionResult Registration(Registration registration)
@@ -18,7 +18,7 @@ namespace OnlineShopWebApp.Controllers
             }
             if (!ModelState.IsValid)
             {
-                return View("Registration");
+                return View(nameof(Index));
             }
             return RedirectToAction(nameof(Index), "Home");
         }
