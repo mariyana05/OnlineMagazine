@@ -2,7 +2,7 @@
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
-namespace OnlineShopWebApp.Controllers
+namespace OnlineShopWebApp.Area.Controllers
 {
     public class AdminController : Controller
     {
