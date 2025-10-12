@@ -2,17 +2,20 @@
 {
     public class InMemoryUsersStorage : IUsersStorage
     {
-        private readonly List<User> _users = [];
+        private readonly List<UserAccount> _users = [];
         
 
-        public void Add(User user) 
+        public void Add(UserAccount user) 
         {  
             _users.Add(user); 
         }
-        public User GetById(string userId)
+        public UserAccount GetAll()
         {
-            return _users.FirstOrDefault(user => user.Id == userId);           
+            return _users;           
         }
-
+        public UserAccount GetByName(string name)
+        {
+            return _users.FirstOrDefault(user => user.Name == name);
+        }
     }
 }
