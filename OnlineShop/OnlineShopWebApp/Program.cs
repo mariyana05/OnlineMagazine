@@ -1,7 +1,6 @@
-using Microsoft.AspNetCore.Localization;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
-using System.Globalization;
+using Serilog;
 
 
 namespace OnlineShopWebApp
@@ -10,8 +9,16 @@ namespace OnlineShopWebApp
     {
         public static void Main(string[] args)
         {
+            
             var builder = WebApplication.CreateBuilder(args);
-    //        
+
+            builder.Host.UseSerilog((context, services, configuration) =>
+            {
+                configuration
+                    .ReadFrom.Configuration(context.Configuration)
+                    .Enrich.WithProperty("ApplicationName", "OnlineShopWebApp");
+            });
+            
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<IProductsStorage, InMemoryProductsStorage>();
@@ -22,6 +29,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
 
             var app = builder.Build();
+            app.UseSerilogRequestLogging();
 
             app.UseHttpsRedirection();
             app.UseRouting();
@@ -34,5 +42,6 @@ namespace OnlineShopWebApp
 
             app.Run();
         }
+       
     }
 }
