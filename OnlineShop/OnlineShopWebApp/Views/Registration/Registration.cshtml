@@ -1,4 +1,4 @@
-﻿
+﻿@model Registration
 @{
     ViewData["Title"] = "Регистрация пользователя";
 }
@@ -8,18 +8,22 @@
 </div>
 <form method="post">
     <div class="row justify-content-center mt-3">
+        <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All"></div>
         <div class="col-6 mb-3">
             <p>
-                <label class="form-label">Логин</label><br />
-                <input class="form-control" placeholder="Ваш логин" required name="Login" />
+                <label asp-for="Login" class="form-label"></label><br />
+                <input asp-for="Login" class="form-control" required />
+                <span asp-validation-for="Login" class="text-danger"></span>
             </p>
             <p>
-                <label class="form-label">Пароль</label><br />
-                <input class="form-control" placeholder="Ваш пароль" required name="Password" />
+                <label asp-for="Password" class="form-label"></label><br />
+                <input asp-for="Password" class="form-control" type="password" required />
+                <span asp-validation-for="Password" class="text-danger"></span>
             </p>
             <p>
-                <label class="form-label">Подтвердите пароль</label><br />
-                <input class="form-control" placeholder="Подтвердите пароль" required name="СonfirmationPassword" />
+                <label asp-for="СonfirmationPassword" class="form-label"></label><br />
+                <input asp-for="СonfirmationPassword" class="form-control" type="password" required />
+                <span asp-validation-for="СonfirmationPassword" class="text-danger"></span>
             </p>
         </div>
     </div>

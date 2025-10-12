@@ -8,29 +8,50 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly ICartsStorage _cartsStorage;
         private readonly IOrdersStorage _ordersStorage;
-        
-        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage) 
+
+        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage)
         {
             _cartsStorage = cartsStorage;
-            _ordersStorage = ordersStorage;            
+            _ordersStorage = ordersStorage;
         }
         public IActionResult Index()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
-            return View(cart);
+            var order = new Order()
+            {
+                Items = cart?.Items,
+            };
+            return View(order);
         }
         [HttpPost]
-        public IActionResult Buy(DeliveryUser deliveyUser)
+        public IActionResult Buy(Order order)
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
-            if (cart != null)
+            if (cart == null)
             {
-                _ordersStorage.Buy(cart, deliveyUser);
-                _cartsStorage.Clear(Constants.UserId);
-                return View(nameof(OrderEnd));
+                return View(nameof(Index), order);
             }
-            return RedirectToAction(nameof(Index), "Home");
+            order.Items = cart.Items.Select(item => new CartItem
+            {
+                Id = item.Id,
+                Product = item.Product,
+                Quantity = item.Quantity,
+            }).ToList();
+            order.UserId = Constants.UserId;
 
+            if (!ModelState.IsValid)
+            {
+                return View(nameof(Index), order);
+            }
+
+            _ordersStorage.Buy(order);
+            _cartsStorage.Clear(Constants.UserId);
+
+            return RedirectToAction(nameof(OrderEnd));
+        }
+        public IActionResult Success()
+        {
+            return View();
         }
         public IActionResult OrderEnd()
         {

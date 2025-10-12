@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -11,12 +12,14 @@ namespace OnlineShopWebApp.Controllers
         {
             _productsStorage = productsStorage;
         }
-        public IActionResult Index(int productId)
-         {
-            var product = _productsStorage.GetById(productId);
-            
+        public IActionResult Index(int id)
+        {
+            var product = _productsStorage.GetById(id);
+
             return View(product);
         }
         
+        
+
     }
 }
