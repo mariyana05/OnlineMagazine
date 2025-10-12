@@ -2,7 +2,7 @@
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
-    [Area("Admin")]
+    [Area("Admin")] 
     public class UserController : Controller
     {
         public IActionResult Index()
