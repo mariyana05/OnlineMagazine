@@ -4,7 +4,7 @@ using OnlineShopWebApp.Models;
 namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
-    { 
+    {
         private readonly IUsersStorage _usersStorage;
         public RegistrationController(IUsersStorage usersStorage)
         {
@@ -20,19 +20,22 @@ namespace OnlineShopWebApp.Controllers
             if (registration.Login == registration.Password)
             {
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
+                return View("Index");
             }
-            if (!ModelState.IsValid)
+            var userExist = _usersStorage.GetByName(registration.Login);
+            if (userExist != null)
             {
-                return View(nameof(Index), registration);
+                ModelState.AddModelError("", "Пользователь с таким именем уже существует");
+                return View("Index");
             }
             if (ModelState.IsValid)
             {
-                var userAccount = new UserAccount()
+                var newUserAccount = new UserAccount()
                 {
                     Name = registration.Login,
                     Password = registration.Password,
                 };
-                _usersStorage.Add(userAccount);                
+                _usersStorage.Add(newUserAccount);
             }
             return RedirectToAction(nameof(Index), "Home");
         }
