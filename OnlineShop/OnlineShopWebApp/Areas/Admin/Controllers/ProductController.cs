@@ -38,19 +38,19 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             _productsStorage.Delete(id);
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult UpDate(int id)
+        public IActionResult Update(int id)
         {
             var product = _productsStorage.GetById(id);
             return View(product);
         }
         [HttpPost]
-        public IActionResult UpDate(Product product)
+        public IActionResult Update(Product product)
         {
             if (!ModelState.IsValid)
             {
                 return View(product);
             }
-            _productsStorage.UpDate(product);
+            _productsStorage.Update(product);
             return RedirectToAction(nameof(Index));
         }
     }
