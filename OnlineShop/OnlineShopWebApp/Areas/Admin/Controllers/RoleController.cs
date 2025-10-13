@@ -39,7 +39,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult DeleteRole(Guid id)
+        public IActionResult Delete(Guid id)
         {
             var existingRole = _rolesStorage.GetById(id);
             if (existingRole != null)
