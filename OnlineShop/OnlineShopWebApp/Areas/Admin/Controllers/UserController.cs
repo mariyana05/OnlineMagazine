@@ -15,7 +15,8 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Index()
         {
-            return View();
+            var users = _usersStorage.GetAll();
+            return View(users);
         }
     }
 }

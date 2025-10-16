@@ -35,7 +35,7 @@ namespace OnlineShopWebApp.Controllers
                     Id = Guid.NewGuid(),
                     Name = registration.Login,
                     Password = registration.Password,
-                   
+                    Phone = registration.Phone                   
                 };
                 _usersStorage.Add(newUserAccount);
             }
