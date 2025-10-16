@@ -23,6 +23,11 @@
                             <td class="w-50 p-4">
                                 <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All"></div>
                                 <p>
+                                    <label class="form-label" asp-for="DeliveryUser.SurName">Имя</label><br />
+                                    <input class="form-control" asp-for="DeliveryUser.SurName" />
+                                    <span asp-validation-for="DeliveryUser.SurName"></span>
+                                </p>
+                                <p>
                                     <label class="form-label" asp-for="DeliveryUser.Name">Имя</label><br />
                                     <input class="form-control" asp-for="DeliveryUser.Name" />
                                     <span asp-validation-for="DeliveryUser.Name"></span>
