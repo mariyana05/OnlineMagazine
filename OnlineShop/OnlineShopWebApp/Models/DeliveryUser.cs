@@ -6,7 +6,12 @@ namespace OnlineShopWebApp.Models
     public class DeliveryUser
     {        
         public Guid Id { get; set; }
-        [Required(ErrorMessage =("Не указано имя покупателя"))]
+        [Required(ErrorMessage =("Не указана фамилия покупателя"))]
+        [StringLength(25, MinimumLength = 2, ErrorMessage = "Длина имени от 2 до 25 символов")]
+        [Display(Name = "Фамилия покупателя", Prompt = "Введите вашу фамилию")]
+        public string SurName { get; set; }
+
+        [Required(ErrorMessage = ("Не указано имя покупателя"))]
         [StringLength(25, MinimumLength = 2, ErrorMessage = "Длина имени от 2 до 25 символов")]
         [Display(Name = "Имя покупателя", Prompt = "Введите ваше имя")]
         public string Name { get; set; }
