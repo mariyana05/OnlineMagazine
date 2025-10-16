@@ -5,7 +5,12 @@ namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
     {
-        public IActionResult Registration()
+        private readonly IUsersStorage _usersStorage;
+        public RegistrationController(IUsersStorage usersStorage)
+        {
+            _usersStorage = usersStorage;
+        }
+        public IActionResult Index()
         {
             return View();
         }
@@ -14,11 +19,23 @@ namespace OnlineShopWebApp.Controllers
         {
             if (registration.Login == registration.Password)
             {
-                ModelState.AddModelError("", "Логин и пароль не должны совпадать");
+                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
+                return View("Index");
             }
-            if (!ModelState.IsValid)
+            var userExist = _usersStorage.GetByName(registration.Login);
+            if (userExist != null)
             {
-                return View("Registration");
+                ModelState.AddModelError("", "Пользователь с таким именем уже существует");
+                return View("Index");
+            }
+            if (ModelState.IsValid)
+            {
+                var newUserAccount = new UserAccount()
+                {
+                    Name = registration.Login,
+                    Password = registration.Password,
+                };
+                _usersStorage.Add(newUserAccount);
             }
             return RedirectToAction(nameof(Index), "Home");
         }

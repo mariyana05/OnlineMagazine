@@ -17,8 +17,9 @@
         <div class="col-12">
             <div class="text-end">
                 <a class="btn btn-outline-success mb-2 mt-2"
-                   asp-controller="Admin"
-                   asp-action="AddProduct">
+                   asp-area="Admin"
+                   asp-controller="Product"
+                   asp-action="Add">
                     Добавить новый продукт
                 </a>
             </div>
@@ -46,18 +47,20 @@
                                 </a>
                             </td>
                             <td>@Model[i].Cost</td>
-                            <td> 
+                            <td>
                                 <a class="btn btn-outline-success"
-                                   asp-controller="Admin"
-                                   asp-action="UpDateProduct"
+                                   asp-area="Admin"
+                                   asp-controller="Product"
+                                   asp-action="UpDate"
                                    asp-route-Id="@Model[i].Id">
                                     Редактировать
                                 </a>
                             </td>
                             <td>
                                 <a class="btn btn-outline-success"
-                                   asp-controller="Admin"
-                                   asp-action="DeleteProduct"
+                                   asp-area="Admin"
+                                   asp-controller="Product"
+                                   asp-action="Delete"
                                    asp-route-Id="@Model[i].Id">
                                     Удалить
                                 </a>
@@ -84,11 +87,10 @@ else
     </div>
     <div class="text-center mt-5">
         <a class="btn btn-outline-success mb-2 mt-2"
-           asp-controller="Admin"
-           asp-action="AddProduct">
+           asp-area="Admin"
+           asp-controller="Product"
+           asp-action="Add">
             Добавить новый продукт
         </a>
     </div>
 }
-</div>
-</div>

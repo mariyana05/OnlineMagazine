@@ -1,0 +1,57 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
+
+namespace OnlineShopWebApp.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class ProductController : Controller
+    {
+        private readonly IProductsStorage _productsStorage;
+        public ProductController(IProductsStorage productsStorage)
+        {
+            _productsStorage = productsStorage;
+        }
+
+        public IActionResult Index()
+        {
+            var products = _productsStorage.GetAll();
+            return View(products);
+        }
+
+        public IActionResult Add()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult Add(Product product)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
+            _productsStorage.Add(product);
+            return RedirectToAction(nameof(Index));
+        }
+        public IActionResult Delete(int id)
+        {
+            _productsStorage.Delete(id);
+            return RedirectToAction(nameof(Index));
+        }
+        public IActionResult UpDate(int id)
+        {
+            var product = _productsStorage.GetById(id);
+            return View(product);
+        }
+        [HttpPost]
+        public IActionResult UpDate(Product product)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(product);
+            }
+            _productsStorage.UpDate(product);
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}
