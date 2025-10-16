@@ -33,7 +33,9 @@ namespace OnlineShopWebApp.Controllers
                 var newUserAccount = new UserAccount()
                 {
                     Id = Guid.NewGuid(),
-                    Name = registration.Login,
+                    Login = registration.Login,
+                    SurName = registration.SurName,
+                    Name = registration.Name,
                     Password = registration.Password,
                     Phone = registration.Phone                   
                 };

@@ -16,5 +16,9 @@
         {
             return _users.FirstOrDefault(user => user.Name == name);
         }
+        public UserAccount GetById(Guid id)
+        {
+            return _users.FirstOrDefault(user => user.Id == id);
+        }
     }
 }
