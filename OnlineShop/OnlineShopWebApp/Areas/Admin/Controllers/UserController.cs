@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
@@ -23,16 +24,19 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             var user = _usersStorage.GetById(id);
             return View(nameof(Details), user);
         }
-        public IActionResult ChangePassword(Guid id)
+        public IActionResult ChangePassword(string name)
         {
-            var user = _usersStorage.GetById(id);
-            return View(nameof(ChangePassword), id);
+            var changePassword = new ChangePassword
+            {
+                Name = name,
+            };
+            return View(nameof(ChangePassword), changePassword);
         }
         [HttpPost]
-        public IActionResult ChangePassword(Guid id)
+        public IActionResult ChangePassword(ChangePassword changePassword)
         {
-            var user = _usersStorage.GetById(id);
-            return View(nameof(ChangePassword), id);
+            var user = _usersStorage.ChangePassword(changePassword.Name, changePassword.Password);
+            return View(nameof(ChangePassword));
         }
     }
 }
