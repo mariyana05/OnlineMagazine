@@ -15,13 +15,18 @@ namespace OnlineShopWebApp.Models
         {
             return _users;           
         }
-        public UserAccount GetByName(string name)
+        public UserAccount GetByName(string login)
         {
-            return _users.FirstOrDefault(user => user.Name == name);
+            return _users.FirstOrDefault(user => user.Login == login);
         }
         public UserAccount GetById(Guid id)
         {
             return _users.FirstOrDefault(user => user.Id == id);
+        }
+        public void ChangePassword(string login, string newPassword)
+        {
+            var account = GetByName(login);
+            account.Password = newPassword;
         }
     }
 }

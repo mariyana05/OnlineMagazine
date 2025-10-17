@@ -4,9 +4,7 @@ namespace OnlineShopWebApp.Areas.Admin.Models
 {
     public class ChangePassword
     {
-        [Required]
-        [StringLength(30, MinimumLength = 5, ErrorMessage = "Длина логина от 5 до 30 символов")]
-        public string Name { get; set; }
+        public string? Login { get; set; }
         [Required(ErrorMessage = "Не указан пароль")]
         [DataType(DataType.Password)]
         [StringLength(50, MinimumLength = 6, ErrorMessage = "Длина логина от 6 до 50 символов")]

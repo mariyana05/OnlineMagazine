@@ -5,4 +5,5 @@ public interface IUsersStorage
     List<UserAccount> GetAll();
     UserAccount GetByName(string name);
     UserAccount GetById(Guid id);
+    void ChangePassword(string login, string password);
 }

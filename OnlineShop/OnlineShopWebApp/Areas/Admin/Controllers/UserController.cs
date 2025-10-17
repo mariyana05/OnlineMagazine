@@ -2,6 +2,7 @@
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using System.Net;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -24,19 +25,29 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             var user = _usersStorage.GetById(id);
             return View(nameof(Details), user);
         }
-        public IActionResult ChangePassword(string name)
+        public IActionResult ChangePassword(string login)
         {
             var changePassword = new ChangePassword
             {
-                Name = name,
+                Login = login,
             };
             return View(nameof(ChangePassword), changePassword);
         }
         [HttpPost]
         public IActionResult ChangePassword(ChangePassword changePassword)
         {
-            var user = _usersStorage.ChangePassword(changePassword.Name, changePassword.Password);
-            return View(nameof(ChangePassword));
+            if (changePassword.Login == changePassword.Password)
+            {
+                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
+                return View(nameof(ChangePassword), changePassword);
+            }
+            if (ModelState.IsValid) 
+            { 
+                 _usersStorage.ChangePassword(changePassword.Login, changePassword.Password);
+                 return RedirectToAction(nameof(Index));
+            }
+            return RedirectToAction(nameof(ChangePassword));
+           
         }
     }
 }
