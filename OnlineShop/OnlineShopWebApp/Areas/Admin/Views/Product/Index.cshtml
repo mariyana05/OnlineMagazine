@@ -3,34 +3,32 @@
     ViewData["Title"] = "Продкуты";
 }
 
-<div class="row mt-3">
+<div class="row" style="margin-bottom: 0;">
     @await Html.PartialAsync("SideBar")
-    <div class="col-9 mb-3">
-        <div class="text-center text-uppercase text-success mb-5 mt-5">
-            <h2 class="row-title">Продкуты</h2>
+    <div class="col-9 mb-0" style="margin-bottom: 0;">
+        <div class="text-center text-uppercase text-success mb-0 mt-0">
+            <h2 class="row-title" style="margin: 0;">Продукты</h2>
         </div>
-    </div>
-</div>
-@if (Model != null && Model.Count > 0)
-{
-    <div class="row justify-content-center mt-3">
-        <div class="col-12">
-            <div class="text-end">
-                <a class="btn btn-outline-success mb-2 mt-2"
-                   asp-area="Admin"
-                   asp-controller="Product"
-                   asp-action="Add">
-                    Добавить новый продукт
-                </a>
-            </div>
-            <table class="table table-responsive table-striped table-hover mb-5">
+
+        <div class="text-end" style="margin: 4px 0 6px 0; padding: 0;">
+            <a class="btn btn-outline-success btn"
+               asp-area="Admin"
+               asp-controller="Product"
+               asp-action="Add">
+                Добавить новый продукт
+            </a>
+        </div>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <table class="table table-striped table-hover mb-0" style="margin-top: 0;">
                 <thead>
                     <tr align="center">
-                        <th scope="col">#</th>
-                        <th scope="col">Наименование товара</th>
-                        <th scope="col">Цена, руб.</th>
-                        <th scope="col"></th>
-                        <th scope="col"></th>
+                        <th>#</th>
+                        <th>Наименование товара</th>
+                        <th>Цена, руб.</th>
+                        <th></th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -43,12 +41,12 @@
                                    asp-controller="Product"
                                    asp-action="Index"
                                    asp-route-Id="@Model[i].Id">
-                                    <h5>@Model[i].Name</h5>
+                                    @Model[i].Name
                                 </a>
                             </td>
                             <td>@Model[i].Cost</td>
                             <td>
-                                <a class="btn btn-outline-success"
+                                <a class="btn btn-outline-success btn-sm"
                                    asp-area="Admin"
                                    asp-controller="Product"
                                    asp-action="UpDate"
@@ -57,7 +55,7 @@
                                 </a>
                             </td>
                             <td>
-                                <a class="btn btn-outline-success"
+                                <a class="btn btn-outline-success btn-sm"
                                    asp-area="Admin"
                                    asp-controller="Product"
                                    asp-action="Delete"
@@ -71,26 +69,26 @@
                 <tfoot>
                     <tr align="center">
                         <th colspan="2"></th>
-                        <th colspan="3">
-                            Общее количество товаров: @Model.Count
-                        </th>
+                        <th colspan="3">Общее количество товаров: @Model.Count</th>
                     </tr>
                 </tfoot>
             </table>
-        </div>
+        }
+        else
+        {
+            <div class="text-center" style="margin-top: 0;">
+                <h2 class="row-title" style="margin: 0;">В хранилище нет товаров!</h2>
+            </div>
+            <div class="text-center" style="margin-top: 4px;">
+                <a class="btn btn-outline-success btn-sm"
+                   asp-area="Admin"
+                   asp-controller="Product"
+                   asp-action="Add">
+                    Добавить новый продукт
+                </a>
+            </div>
+        }
     </div>
-}
-else
-{
-    <div class="text-center">
-        <h2 class="row-title">В хранилище нет товаров!</h2>
-    </div>
-    <div class="text-center mt-5">
-        <a class="btn btn-outline-success mb-2 mt-2"
-           asp-area="Admin"
-           asp-controller="Product"
-           asp-action="Add">
-            Добавить новый продукт
-        </a>
-    </div>
-}
+</div>
+
+

@@ -1,12 +1,17 @@
-﻿using OnlineShopWebApp.Areas.Admin.Models;
+﻿using Microsoft.AspNetCore.Identity;
 using OnlineShopWebApp.Interface;
-using System.Reflection.Metadata;
+using System.Xml.Linq;
 
-namespace OnlineShopWebApp.Models
+
+namespace OnlineShopWebApp.Areas.Admin.Models
 {
     public class InMemoryRolesStorage : IRolesStorage
     {
-        List<Role> _roles = [];
+        List<Role> _roles = new List<Role>
+        {
+            new Role { Id = Guid.Parse("d290f1ee-6c54-4b01-90e6-d701748f0851"), Name = "Пользователь" },
+            new Role { Id = Guid.Parse("d290f1ee-6c54-4b01-90e6-d701748f0852"), Name = "Администратор" }
+        };      
 
         public List<Role> GetAll()
         {
@@ -35,7 +40,7 @@ namespace OnlineShopWebApp.Models
 
         public Role? GetById(Guid RoleId)
         {
-            return _roles.FirstOrDefault(role =>role.Id == RoleId);
+            return _roles.FirstOrDefault(role => role.Id == RoleId);
         }
     }
 }

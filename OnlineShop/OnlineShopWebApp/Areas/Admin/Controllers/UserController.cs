@@ -20,7 +20,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Details(Guid id)
         {
-            var user = _usersStorage.GetByName(id);
+            var user = _usersStorage.GetById(id);
             return View(nameof(Details), user);
         }
     }

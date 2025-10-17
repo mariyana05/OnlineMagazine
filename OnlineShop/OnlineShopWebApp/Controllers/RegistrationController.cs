@@ -1,14 +1,16 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Areas.Admin.Models;
+using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
     {
-        private readonly IUsersStorage _usersStorage;
+        private readonly IUsersStorage _usersStorage;        
         public RegistrationController(IUsersStorage usersStorage)
         {
-            _usersStorage = usersStorage;
+            _usersStorage = usersStorage;           
         }
         public IActionResult Index()
         {
@@ -29,7 +31,7 @@ namespace OnlineShopWebApp.Controllers
                 return View("Index");
             }
             if (ModelState.IsValid)
-            {
+            {                
                 var newUserAccount = new UserAccount()
                 {
                     Id = Guid.NewGuid(),
@@ -37,7 +39,9 @@ namespace OnlineShopWebApp.Controllers
                     SurName = registration.SurName,
                     Name = registration.Name,
                     Password = registration.Password,
-                    Phone = registration.Phone                   
+                    Phone = registration.Phone,
+                    Role = "Пользователь",
+                    RegistrationDateTime = DateTime.Now
                 };
                 _usersStorage.Add(newUserAccount);
             }

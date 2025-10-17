@@ -1,11 +1,14 @@
-﻿namespace OnlineShopWebApp.Models
+﻿using OnlineShopWebApp.Areas.Admin.Models;
+
+
+namespace OnlineShopWebApp.Models
 {
     public class InMemoryUsersStorage : IUsersStorage
     {
         private readonly List<UserAccount> _users = [];        
 
         public void Add(UserAccount user) 
-        {  
+        {
             _users.Add(user); 
         }
         public List<UserAccount> GetAll()
