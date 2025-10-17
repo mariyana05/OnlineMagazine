@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
@@ -10,9 +11,11 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
     public class UserController : Controller
     {
         private readonly IUsersStorage _usersStorage;
-        public UserController(IUsersStorage usersStorage)
+        private readonly IRolesStorage _rolesStorage;
+        public UserController(IUsersStorage usersStorage, IRolesStorage rolesStorage)
         {
             _usersStorage = usersStorage;
+            _rolesStorage = rolesStorage;
         }
         public IActionResult Index()
         {
@@ -21,8 +24,8 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Details(Guid id)
         {
-            var user = _usersStorage.GetById(id);
-            return View(nameof(Details), user);
+            var userAccount = _usersStorage.GetById(id);
+            return View(nameof(Details), userAccount);
         }
         public IActionResult ChangePassword(string login)
         {
@@ -61,7 +64,33 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(Update));
-
+        }
+        public IActionResult ChangeRole(string login)
+        {
+            var userRole = _usersStorage.GetRole(login);
+            var roles = _rolesStorage.GetAll();            
+            var changeRole = new ChangeRole
+            {
+                Login = login,
+                Role = userRole,
+                RolesList = roles.Select(r => new SelectListItem
+                {
+                    Value = r.Name,
+                    Text = r.Name,                    
+                })
+            };
+            return View(changeRole);
+        }           
+        
+        [HttpPost]
+        public IActionResult ChangeRole(ChangeRole сhangeRole)
+        {
+            if (ModelState.IsValid)
+            {                
+                _usersStorage.ChangeRole(сhangeRole.Login, сhangeRole.Role);
+                return RedirectToAction(nameof(Index));
+            }
+            return RedirectToAction(nameof(ChangeRole));
         }
     }
 }

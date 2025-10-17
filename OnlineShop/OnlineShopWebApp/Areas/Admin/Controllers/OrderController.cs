@@ -24,6 +24,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             var order = _ordersStorage.GetById(id);
             return View(order);
         }
+        [HttpPost]
         public IActionResult UpdateStatus(Guid id, OrderStatus status)
         {
             _ordersStorage.UpdateStatus(id, status);

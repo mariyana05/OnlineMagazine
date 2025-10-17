@@ -30,13 +30,24 @@ namespace OnlineShopWebApp.Models
             var account = GetByName(login);
             account.Password = newPassword;
         }
-
         public void Update(UserAccount updatingUser)
         {
             var account = GetByName(updatingUser.Login);
             account.SurName = updatingUser.SurName;
             account.Name = updatingUser.Name;
             account.Phone = updatingUser.Phone;
+        }
+
+        public void ChangeRole(string login, string role)
+        {
+            var account = GetByName(login);            
+            account.Role = role;
+        }
+
+        public string GetRole(string login)
+        {
+            var account = GetByName(login);          
+            return account.Role;      
         }
     }
 }

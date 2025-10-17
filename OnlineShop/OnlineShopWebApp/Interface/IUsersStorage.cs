@@ -1,4 +1,6 @@
-﻿namespace OnlineShopWebApp.Models;
+﻿using OnlineShopWebApp.Areas.Admin.Models;
+
+namespace OnlineShopWebApp.Models;
 public interface IUsersStorage
 {
     void Add(UserAccount user);
@@ -7,4 +9,6 @@ public interface IUsersStorage
     UserAccount GetById(Guid id);
     void ChangePassword(string login, string password);
     void Update(UserAccount updatingUser);
+    void ChangeRole(string login, string role);
+    string GetRole(string login);
 }

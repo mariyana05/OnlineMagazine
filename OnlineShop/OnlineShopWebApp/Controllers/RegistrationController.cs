@@ -7,10 +7,13 @@ namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
     {
-        private readonly IUsersStorage _usersStorage;        
-        public RegistrationController(IUsersStorage usersStorage)
+        private readonly IUsersStorage _usersStorage;
+        private readonly IRolesStorage _rolesStorage;
+
+       public RegistrationController(IUsersStorage usersStorage, IRolesStorage rolesStorage)
         {
-            _usersStorage = usersStorage;           
+            _usersStorage = usersStorage;    
+            _rolesStorage = rolesStorage;
         }
         public IActionResult Index()
         {
@@ -31,7 +34,8 @@ namespace OnlineShopWebApp.Controllers
                 return View("Index");
             }
             if (ModelState.IsValid)
-            {                
+            {      
+               
                 var newUserAccount = new UserAccount()
                 {
                     Id = Guid.NewGuid(),
