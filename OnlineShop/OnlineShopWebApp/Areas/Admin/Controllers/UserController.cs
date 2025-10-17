@@ -2,12 +2,11 @@
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
-using System.Net;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
-    [Area("Admin")] 
+    [Area("Admin")]
     public class UserController : Controller
     {
         private readonly IUsersStorage _usersStorage;
@@ -41,13 +40,28 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
                 return View(nameof(ChangePassword), changePassword);
             }
-            if (ModelState.IsValid) 
-            { 
-                 _usersStorage.ChangePassword(changePassword.Login, changePassword.Password);
-                 return RedirectToAction(nameof(Index));
+            if (ModelState.IsValid)
+            {
+                _usersStorage.ChangePassword(changePassword.Login, changePassword.Password);
+                return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(ChangePassword));
-           
+        }
+        public IActionResult Update(string login)
+        {
+            var userAccount = _usersStorage.GetByName(login);
+            return View(userAccount);
+        }
+        [HttpPost]
+        public IActionResult Update(UserAccount userAccount)
+        {
+            if (ModelState.IsValid)
+            {
+                _usersStorage.Update(userAccount);
+                return RedirectToAction(nameof(Index));
+            }
+            return RedirectToAction(nameof(Update));
+
         }
     }
 }

@@ -1,4 +1,6 @@
 ﻿using OnlineShopWebApp.Areas.Admin.Models;
+using Serilog;
+using System.Security.Principal;
 
 
 namespace OnlineShopWebApp.Models
@@ -27,6 +29,14 @@ namespace OnlineShopWebApp.Models
         {
             var account = GetByName(login);
             account.Password = newPassword;
+        }
+
+        public void Update(UserAccount updatingUser)
+        {
+            var account = GetByName(updatingUser.Login);
+            account.SurName = updatingUser.SurName;
+            account.Name = updatingUser.Name;
+            account.Phone = updatingUser.Phone;
         }
     }
 }

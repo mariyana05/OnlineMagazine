@@ -38,6 +38,7 @@
                             <td class="fw-bold">@(i + 1)</td>
                             <td align="left">
                                 <a class="text-success"
+                                   asp-area=""
                                    asp-controller="Product"
                                    asp-action="Index"
                                    asp-route-Id="@Model[i].Id">
@@ -46,16 +47,16 @@
                             </td>
                             <td>@Model[i].Cost</td>
                             <td>
-                                <a class="btn btn-outline-success btn-sm"
+                                <a class="btn btn-outline-success btn"
                                    asp-area="Admin"
                                    asp-controller="Product"
-                                   asp-action="UpDate"
+                                   asp-action="Update"
                                    asp-route-Id="@Model[i].Id">
                                     Редактировать
                                 </a>
                             </td>
                             <td>
-                                <a class="btn btn-outline-success btn-sm"
+                                <a class="btn btn-outline-success btn"
                                    asp-area="Admin"
                                    asp-controller="Product"
                                    asp-action="Delete"

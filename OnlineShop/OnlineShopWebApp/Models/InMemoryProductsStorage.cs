@@ -32,7 +32,7 @@ namespace OnlineShopWebApp.Models
                 _products.Remove(product);
             }
         }
-        public void UpDate(Product product)
+        public void Update(Product product)
         {
             var upDatingProduct = GetById(product.Id);
             if (upDatingProduct != null)
