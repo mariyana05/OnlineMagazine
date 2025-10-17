@@ -23,5 +23,16 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             var user = _usersStorage.GetById(id);
             return View(nameof(Details), user);
         }
+        public IActionResult ChangePassword(Guid id)
+        {
+            var user = _usersStorage.GetById(id);
+            return View(nameof(ChangePassword), id);
+        }
+        [HttpPost]
+        public IActionResult ChangePassword(Guid id)
+        {
+            var user = _usersStorage.GetById(id);
+            return View(nameof(ChangePassword), id);
+        }
     }
 }
