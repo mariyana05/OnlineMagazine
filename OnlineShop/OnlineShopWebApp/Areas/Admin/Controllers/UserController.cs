@@ -92,5 +92,10 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             return RedirectToAction(nameof(ChangeRole));
         }
+        public IActionResult Delete(string login)
+        {
+            _usersStorage.Delete(login);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

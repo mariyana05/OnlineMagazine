@@ -49,5 +49,11 @@ namespace OnlineShopWebApp.Models
             var account = GetByName(login);          
             return account.Role;      
         }
+
+        public void Delete(string login)
+        {
+            var account = GetByName(login);
+            _users.Remove(account);
+        }
     }
 }
