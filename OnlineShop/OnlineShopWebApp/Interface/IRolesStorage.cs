@@ -1,4 +1,5 @@
-﻿using OnlineShopWebApp.Areas.Admin.Models;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using OnlineShopWebApp.Areas.Admin.Models;
 
 namespace OnlineShopWebApp.Interface
 {
@@ -9,5 +10,6 @@ namespace OnlineShopWebApp.Interface
         Role? GetById(Guid RoleId);
         void Add(Role role);
         void Delete(Guid RoleId);
+        List<SelectListItem> GetRolesDropdownItems();
     }
 }

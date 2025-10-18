@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using OnlineShopWebApp.Interface;
 using System.Xml.Linq;
-
 
 namespace OnlineShopWebApp.Areas.Admin.Models
 {
@@ -41,6 +41,14 @@ namespace OnlineShopWebApp.Areas.Admin.Models
         public Role? GetById(Guid RoleId)
         {
             return _roles.FirstOrDefault(role => role.Id == RoleId);
+        }
+        public List<SelectListItem> GetRolesDropdownItems()
+        {            
+            return _roles.Select(r => new SelectListItem
+            {
+                Value = r.Name,
+                Text = r.Name
+            }).ToList();
         }
     }
 }
