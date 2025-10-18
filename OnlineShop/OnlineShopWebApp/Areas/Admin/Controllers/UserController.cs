@@ -26,28 +26,20 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Add()
         {
-            var roles = _rolesStorage.GetAll();
+            var rolesList = _rolesStorage.GetRolesDropdownItems();
             {
                 var newUserAccount = new UserAccount
                 {
-                    RolesList = roles.Select(r => new SelectListItem
-                    {
-                        Value = r.Name,
-                        Text = r.Name,
-                    })
+                    RolesList = rolesList
                 };
                 return View(newUserAccount);
-            }            
+            }
         }
         [HttpPost]
         public IActionResult Add(UserAccount newUserAccount)
         {
-            var roles = _rolesStorage.GetAll();
-            newUserAccount.RolesList = roles.Select(r => new SelectListItem
-            {
-                Value = r.Name,
-                Text = r.Name,
-            }); 
+            var rolesList = _rolesStorage.GetRolesDropdownItems();
+            newUserAccount.RolesList = rolesList;
             if (newUserAccount.Login == newUserAccount.Password)
             {
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
@@ -58,13 +50,13 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             {
                 ModelState.AddModelError("", "Пользователь с таким именем уже существует");
                 return View(nameof(Add), newUserAccount);
-            }            
+            }
             if (ModelState.IsValid)
             {
                 _usersStorage.Add(newUserAccount);
                 return RedirectToAction(nameof(Index));
             }
-            return RedirectToAction(nameof(Add), newUserAccount); 
+            return RedirectToAction(nameof(Add), newUserAccount);
         }
         public IActionResult Details(Guid id)
         {
@@ -96,15 +88,22 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Update(string login)
         {
-            var userAccount = _usersStorage.GetByName(login);
-            return View(userAccount);
+            var user = _usersStorage.GetByName(login);
+            var updateUser = new UpdateUser
+            {
+                Login = user.Login,
+                SurName = user.SurName,
+                Name = user.Name,
+                Phone = user.Phone
+            };
+            return View(updateUser);
         }
         [HttpPost]
-        public IActionResult Update(UserAccount userAccount)
+        public IActionResult Update(UpdateUser updateUser)
         {
             if (ModelState.IsValid)
             {
-                _usersStorage.Update(userAccount);
+                _usersStorage.Update(updateUser);
                 return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(Update));
@@ -112,25 +111,21 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult ChangeRole(string login)
         {
             var userRole = _usersStorage.GetRole(login);
-            var roles = _rolesStorage.GetAll();            
+            var rolesList = _rolesStorage.GetRolesDropdownItems();
             var changeRole = new ChangeRole
             {
                 Login = login,
                 Role = userRole,
-                RolesList = roles.Select(r => new SelectListItem
-                {
-                    Value = r.Name,
-                    Text = r.Name,                    
-                })
+                RolesList = rolesList
             };
             return View(changeRole);
-        }           
-        
+        }
+
         [HttpPost]
         public IActionResult ChangeRole(ChangeRole сhangeRole)
         {
             if (ModelState.IsValid)
-            {                
+            {
                 _usersStorage.ChangeRole(сhangeRole.Login, сhangeRole.Role);
                 return RedirectToAction(nameof(Index));
             }

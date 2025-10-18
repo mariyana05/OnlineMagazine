@@ -9,6 +9,6 @@ namespace OnlineShopWebApp.Areas.Admin.Models
 
         public string Role { get; set; }
         [ValidateNever]
-        public IEnumerable<SelectListItem> RolesList { get; set; }
+        public List<SelectListItem> RolesList { get; set; }
     }
 }

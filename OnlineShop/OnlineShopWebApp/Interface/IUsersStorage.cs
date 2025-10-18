@@ -9,7 +9,7 @@ public interface IUsersStorage
     UserAccount GetByName(string name);
     UserAccount GetById(Guid id);
     void ChangePassword(string login, string password);
-    void Update(UserAccount updatingUser);
+    void Update(UpdateUser updateUser);
     void ChangeRole(string login, string role);
     string GetRole(string login);
 }

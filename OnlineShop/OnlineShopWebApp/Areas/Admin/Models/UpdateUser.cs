@@ -6,7 +6,7 @@ namespace OnlineShopWebApp.Areas.Admin.Models
 {
     public class UpdateUser
     {
-        public Guid Id { get; set; }
+        public string Login { get; set; }
 
         [Display(Name = "Фамилия пользователя", Prompt = "Введите вашу фамилию")]
         [Required(ErrorMessage = ("Не указана фамилия покупателя"))]
