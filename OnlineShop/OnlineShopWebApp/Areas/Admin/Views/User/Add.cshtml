@@ -1,0 +1,63 @@
+﻿@model UserAccount
+@{
+    ViewData["Title"] = "Добавление пользователя";
+}
+<div class="text-center text-uppercase text-success mb-1 mt-1" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+    <h2 class="row-title" style="margin-bottom: 0.5rem;">Создать нового пользователя</h2>
+</div>
+<form method="post">
+    <div class="row justify-content-center mt-2 mb-2" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+        <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All" style="margin-bottom: 0.25rem;"></div>
+        <div class="col-6 mb-2" style="margin-bottom: 0.5rem;">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <p style="margin-bottom: 0.5rem;">
+                <label class="form-label" asp-for="@Model.Login" style="margin-bottom: 0.1rem;"></label><br />
+                <input class="form-control" asp-for="@Model.Login" />
+                <span asp-validation-for="@Model.Login"></span>
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <label class="form-label" asp-for="@Model.SurName" style="margin-bottom: 0.1rem;"></label><br />
+                <input class="form-control" asp-for="@Model.SurName" />
+                <span asp-validation-for="@Model.SurName"></span>
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <label class="form-label" asp-for="@Model.Name" style="margin-bottom: 0.1rem;"></label><br />
+                <input class="form-control" asp-for="@Model.Name" />
+                <span asp-validation-for="@Model.Name"></span>
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <label class="form-label" asp-for="@Model.Phone" style="margin-bottom: 0.1rem;"></label><br />
+                <input type="number" class="form-control" asp-for="@Model.Phone" />
+                <span asp-validation-for="@Model.Phone"></span>
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <label class="form-label" asp-for="@Model.Password" style="margin-bottom: 0.1rem;"></label><br />
+                <input class="form-control" asp-for="@Model.Password" />
+                <span asp-validation-for="@Model.Password"></span>
+            </p>
+            <p style="margin-bottom: 0.5rem;">
+                <label class="form-label" asp-for="СonfirmationPassword" style="margin-bottom: 0.1rem;"></label><br />
+                <input class="form-control" asp-for="СonfirmationPassword" type="password" required />
+                <span asp-validation-for="СonfirmationPassword" class="text-danger"></span>
+            </p>
+            <div style="margin-top: 0.5rem;">
+                <select asp-for="@Model.Role"
+                        class="form-select list-group-item-success"
+                        asp-items="@Model.RolesList"
+                        style="width: 5cm; padding: 0.25rem;">
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mb-3 mt-3" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+        <div class="text-center m-2">
+            <button class="btn btn-outline-success" type="submit"
+                    asp-area="Admin"
+                    asp-controller="User"
+                    asp-action="Add"
+                    style="padding: 0.5rem 1rem;">
+                Создать
+            </button>
+        </div>
+    </div>
+</form>

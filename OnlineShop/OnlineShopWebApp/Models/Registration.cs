@@ -30,7 +30,6 @@ namespace OnlineShopWebApp.Models
         [DataType(DataType.Password)]
         [StringLength(50, MinimumLength = 6, ErrorMessage = "Длина логина от 6 до 50 символов")]
         [Display(Name = "Пароль", Prompt = "Ваш пароль")]
-
         public string Password { get; set; }
 
         [Required(ErrorMessage = "Не указан повторный пароль")]

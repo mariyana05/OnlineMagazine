@@ -34,8 +34,7 @@ namespace OnlineShopWebApp.Controllers
                 return View("Index");
             }
             if (ModelState.IsValid)
-            {      
-               
+            {                  
                 var newUserAccount = new UserAccount()
                 {
                     Id = Guid.NewGuid(),

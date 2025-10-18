@@ -11,6 +11,8 @@ namespace OnlineShopWebApp.Models
 
         public void Add(UserAccount user) 
         {
+            user.Id = Guid.NewGuid();
+            user.RegistrationDateTime = DateTime.Now;
             _users.Add(user); 
         }
         public List<UserAccount> GetAll()

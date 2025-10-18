@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using Serilog;
+using System.Data;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -21,6 +23,48 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             var users = _usersStorage.GetAll();
             return View(users);
+        }
+        public IActionResult Add()
+        {
+            var roles = _rolesStorage.GetAll();
+            {
+                var newUserAccount = new UserAccount
+                {
+                    RolesList = roles.Select(r => new SelectListItem
+                    {
+                        Value = r.Name,
+                        Text = r.Name,
+                    })
+                };
+                return View(newUserAccount);
+            }            
+        }
+        [HttpPost]
+        public IActionResult Add(UserAccount newUserAccount)
+        {
+            var roles = _rolesStorage.GetAll();
+            newUserAccount.RolesList = roles.Select(r => new SelectListItem
+            {
+                Value = r.Name,
+                Text = r.Name,
+            }); 
+            if (newUserAccount.Login == newUserAccount.Password)
+            {
+                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
+                return View(nameof(Add), newUserAccount);
+            }
+            var userExists = _usersStorage.GetByName(newUserAccount.Login);
+            if (userExists != null)
+            {
+                ModelState.AddModelError("", "Пользователь с таким именем уже существует");
+                return View(nameof(Add), newUserAccount);
+            }            
+            if (ModelState.IsValid)
+            {
+                _usersStorage.Add(newUserAccount);
+                return RedirectToAction(nameof(Index));
+            }
+            return RedirectToAction(nameof(Add), newUserAccount); 
         }
         public IActionResult Details(Guid id)
         {
