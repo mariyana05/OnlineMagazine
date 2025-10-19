@@ -11,7 +11,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public RoleController(IRolesStorage rolesStorage)
         {
             _rolesStorage = rolesStorage;
-        } 
+        }
 
         public IActionResult Index()
         {
@@ -39,13 +39,10 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult DeleteRole(Guid id)
+        [HttpPost]
+        public IActionResult Delete(Guid id)
         {
-            var existingRole = _rolesStorage.GetById(id);
-            if (existingRole != null)
-            {
-                _rolesStorage.Delete(id);
-            }
+            _rolesStorage.Delete(id);
             return RedirectToAction(nameof(Index));
         }
     }
