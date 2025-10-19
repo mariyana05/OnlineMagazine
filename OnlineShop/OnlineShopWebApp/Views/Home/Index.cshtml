@@ -30,6 +30,7 @@
                                    asp-route-productId="@doctor.Id">
                                     Лист ожидания
                                 </a>
+                              
                                 @for (var currentTime = doctor.Shift.StartTime; currentTime <= doctor.Shift.EndTime; currentTime += doctor.Shift.DefaultSlot)
                                 {
                                     <div class="text-start">
