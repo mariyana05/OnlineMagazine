@@ -12,7 +12,6 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             _productsStorage = productsStorage;
         }
-
         public IActionResult Index()
         {
             var products = _productsStorage.GetAll();
@@ -32,6 +31,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             _productsStorage.Add(product);
             return RedirectToAction(nameof(Index));
         }
+        //[HTTPpost] метод не помечен но данные принимает
         public IActionResult Delete(int id)
         {
             _productsStorage.Delete(id);
