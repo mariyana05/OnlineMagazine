@@ -4,7 +4,7 @@
     {
         public Doctor[] Doctors { get; set; }
         public DateTime Day { get; set; }
-       
+
     }
 }
 

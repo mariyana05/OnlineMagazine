@@ -13,7 +13,7 @@ namespace OnlineShopWebApp
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<IDoctorsStorage, InMemoryDoctorsStorage>();
-            builder.Services.AddSingleton<IScheduleManager, InMemoryScheduleManager>();
+            //builder.Services.AddSingleton<IScheduleManager, InMemoryScheduleManager>();
             builder.Services.AddSingleton<IScheduleStorage, InMemoryScheduleStorage>();
 
             var app = builder.Build();

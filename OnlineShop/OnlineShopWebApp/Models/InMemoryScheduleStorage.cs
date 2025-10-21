@@ -19,12 +19,12 @@ namespace OnlineShopWebApp.Models
                 Shift = Shift.MorningShift,
                 Appointments = new List<Appointment>
                 {
-                    new Appointment 
-                    { 
+                    new Appointment
+                    {
                         Time = DateTime.Today.AddHours(9),
                         Duration = TimeSpan.FromHours(1),
-                        PatientName = "Пациент 1", 
-                        Status = "Записан" 
+                        PatientName = "Пациент 1",
+                        Status = "Записан"
                     },
                     new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
                 }
@@ -53,6 +53,25 @@ namespace OnlineShopWebApp.Models
         public List<Schedule> GetAll()
         {
             return schedules;
+        }
+        // Получить расписание всех врачей на выбранную дату
+        public Schedule GetSchedulesByDate(DateTime date)
+        {
+
+            return GetAll().SingleOrDefault(s => s.Day.Date == date.Date);
+        }
+
+        // Получить расписание конкретного врача на выбранную неделю
+        public List<Schedule> GetSchedulesByDoctorForWeek(int doctorId, DateTime startDate)
+        {
+            return [];
+            //DateTime endDate = startDate.AddDays(7);
+            //return _scheduleStorage.GetAll().SingleOrDefault(s => s.Day.Date >= startDate.Date && s.Day.Date < endDate.Date)
+
+            //    && s.Day.Date < endDate.Date
+            //    s.Doctors.Id == doctorId
+            //    && s.Day.Date >= startDate.Date
+            //    && s.Day.Date < endDate.Date).ToList();
         }
 
     }
