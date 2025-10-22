@@ -24,17 +24,18 @@ namespace OnlineShopWebApp.Controllers
         {
             var doctors = _doctorsStorage.GetAll();
             var shiftList = _shiftStorage.GetShiftDropDownItems();
-            var createSchedule = new CreateSchedule
+            var createSchedule = new DaySchedule
             {
                 Doctors = doctors,
                 ShiftSelectLists = shiftList
             };
-            return View(nameof(CreateSchedule), createSchedule);
+            return View(nameof(DaySchedule), createSchedule);
         }
         [HttpPost]
-        public IActionResult Create(CreateSchedule createSсhedule)
+        public IActionResult Create(DaySchedule createSсhedule)
         {
-           return View();
+           
+            return View();
         }
     }
 }

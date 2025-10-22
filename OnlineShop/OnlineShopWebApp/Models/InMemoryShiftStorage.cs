@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using OnlineShopWebApp.Interface;
 
 namespace OnlineShopWebApp.Models
 {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace OnlineShopWebApp.Models
+namespace OnlineShopWebApp.Interface
 {
     public interface IShiftStorage
     {

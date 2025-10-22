@@ -1,4 +1,4 @@
-﻿@model CreateSchedule
+﻿@model DaySchedule
 @{
     ViewData["Title"] = "Составить расписание";
 }
@@ -28,17 +28,11 @@
                                 </td>
                                 <td>
                                     <p>
-                                        <select asp-for="@Model.ShiftSelectLists"
-                                                class="form-select list-group-item-success w-50"
+                                        <select asp-for="@Model.Doctors[i].ShiftName"
+                                                class="form-select list-group-item-primary w-50"
                                                 asp-items="@Model.ShiftSelectLists">
                                         </select>
-                                        <div style="margin-top: 0.5rem;">
-                                            <select asp-for="@Model.ShiftSelectLists"
-                                                    class="form-select list-group-item-success"
-                                                    asp-items="@Model.ShiftSelectLists"
-                                                    style="width: 5cm; padding: 0.25rem;">
-                                            </select>
-                                        </div>
+                                       
                                     </p>
                                 </td>
 
@@ -57,7 +51,7 @@
                     asp-area=""
                     asp-controller="Schedule"
                     asp-action="Create">
-                Создать
+                Составить расписание
             </button>
         </div>
     </div>
