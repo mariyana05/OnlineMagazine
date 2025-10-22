@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 using System.Data;
 
 namespace OnlineShopWebApp.Controllers
@@ -8,10 +9,12 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IDoctorsStorage _doctorsStorage;
         private readonly IScheduleStorage _scheduleStorage;
-        public ScheduleController (IDoctorsStorage doctorsStorage, IScheduleStorage scheduleStorage) 
+        private readonly IShiftStorage _shiftStorage;
+        public ScheduleController (IDoctorsStorage doctorsStorage, IScheduleStorage scheduleStorage, IShiftStorage shiftStorage) 
         {
             _doctorsStorage = doctorsStorage;
             _scheduleStorage = scheduleStorage;
+            _shiftStorage = shiftStorage;
         }
         public IActionResult Index()
         {
@@ -19,8 +22,14 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult AddSchedule()
         {
-            
-            return View();
+            var doctors = _doctorsStorage.GetAll();
+            var shiftList = _shiftStorage.GetShiftDropDownItems();
+            var createSchedule = new CreateSchedule
+            {
+                Doctors = doctors,
+                selectLists = shiftList
+            };
+            return View(nameof(AddSchedule), createSchedule);
         }
     }
 }
