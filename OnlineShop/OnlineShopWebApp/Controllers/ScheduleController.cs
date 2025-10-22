@@ -20,7 +20,7 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
-        public IActionResult AddSchedule()
+        public IActionResult Create()
         {
             var doctors = _doctorsStorage.GetAll();
             var shiftList = _shiftStorage.GetShiftDropDownItems();
@@ -29,7 +29,12 @@ namespace OnlineShopWebApp.Controllers
                 Doctors = doctors,
                 ShiftSelectLists = shiftList
             };
-            return View(nameof(AddSchedule), createSchedule);
+            return View(nameof(CreateSchedule), createSchedule);
+        }
+        [HttpPost]
+        public IActionResult Create(CreateSchedule createSсhedule)
+        {
+           return View();
         }
     }
 }
