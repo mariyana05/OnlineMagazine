@@ -6,6 +6,18 @@
     <div class="row justify-content-center mt-2 mb-2">
         <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All"></div>
         <div class="col-6 mb-2">
+            <div>
+                <label class="form-label" asp-for="@Model.StartDate"></label>
+                <br />
+                <input class="form-control" asp-for="@Model.StartDate" />
+                <span asp-validation-for="@Model.StartDate"></span>
+            </div>
+            <div>
+                <label class="form-label" asp-for="@Model.EndDate"></label>
+                <br />
+                <input class="form-control" asp-for="@Model.EndDate" />
+                <span asp-validation-for="@Model.EndDate"></span>
+            </div>
             @if (Model != null)
             {
                 <table class="table table-striped table-hover mb-0" style="margin-top: 0;">
@@ -50,7 +62,7 @@
             <button class="btn btn-outline-primary" type="submit"
                     asp-area=""
                     asp-controller="Schedule"
-                    asp-action="Create">
+                    asp-action="MonthSchedule">
                 Составить расписание
             </button>
         </div>

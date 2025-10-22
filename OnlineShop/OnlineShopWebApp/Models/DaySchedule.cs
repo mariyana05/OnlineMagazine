@@ -18,5 +18,7 @@ namespace OnlineShopWebApp.Models
         public List<Doctor> Doctors { get; set; }
         [ValidateNever]
         public List<SelectListItem> ShiftSelectLists { get; set; }
+        public DaySchedule() { }
+
     }
 }

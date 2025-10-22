@@ -6,4 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Controllers\ScheduleController.cs~RF2302360c.TMP" />
+  </ItemGroup>
+
 </Project>

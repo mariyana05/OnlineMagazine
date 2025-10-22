@@ -2,8 +2,8 @@
 {
     public class MonthSchedule
     {
-        public DateTime FirstDay { get; set; }
-        public DaySchedule DaySchedule { get; set; }
-        public int LengthDays { get; set; }
+        public List<Doctor> Doctors { get; set; }
+        public List<DateTime> Dates { get; set; }
+        public List<DaySchedule> DaySchedules { get; set; }
     }
 }

@@ -24,18 +24,35 @@ namespace OnlineShopWebApp.Controllers
         {
             var doctors = _doctorsStorage.GetAll();
             var shiftList = _shiftStorage.GetShiftDropDownItems();
-            var createSchedule = new DaySchedule
+            var daySchedule = new DaySchedule
             {
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(30),
                 Doctors = doctors,
                 ShiftSelectLists = shiftList
             };
-            return View(nameof(DaySchedule), createSchedule);
+            return View(nameof(Create), daySchedule);
         }
         [HttpPost]
-        public IActionResult Create(DaySchedule createSсhedule)
+        public IActionResult MonthSchedule(DaySchedule daySchedule)
         {
-           
-            return View();
+            if (!ModelState.IsValid)
+            {
+                var shiftList = _shiftStorage.GetShiftDropDownItems();
+                daySchedule.ShiftSelectLists = shiftList;
+                return View(nameof(Create), daySchedule);
+            }
+            var scheduleList = _scheduleStorage.GetSchedulesByMonth(daySchedule);
+            var doctors = scheduleList.FirstOrDefault()?.Doctors ?? new List<Doctor>();
+            var dates = scheduleList.Select(s => s.StartDate).ToList();
+            var vm = new MonthSchedule
+            {
+                Doctors = doctors,
+                Dates = dates,
+                DaySchedules = scheduleList
+            };
+
+            return View(nameof(MonthSchedule), scheduleList);
         }
     }
 }

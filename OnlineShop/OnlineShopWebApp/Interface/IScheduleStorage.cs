@@ -6,7 +6,7 @@ namespace OnlineShopWebApp.Interface
     {
         List<Schedule> GetAll();
         Schedule GetSchedulesByDate(DateTime date);
-
         List<Schedule> GetSchedulesByDoctorForWeek(int doctorId, DateTime startDate);
+        List<DaySchedule> GetSchedulesByMonth(DaySchedule input);
     }
 }
