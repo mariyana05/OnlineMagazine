@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
-using OnlineShopWebApp.ViewModel;
+
 
 namespace OnlineShopWebApp.Controllers
 {
