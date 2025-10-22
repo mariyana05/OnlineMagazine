@@ -27,7 +27,7 @@ namespace OnlineShopWebApp.Controllers
             var createSchedule = new CreateSchedule
             {
                 Doctors = doctors,
-                selectLists = shiftList
+                ShiftSelectLists = shiftList
             };
             return View(nameof(AddSchedule), createSchedule);
         }
