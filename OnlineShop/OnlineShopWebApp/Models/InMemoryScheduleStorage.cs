@@ -15,7 +15,7 @@ namespace OnlineShopWebApp.Models
 
             var doctor1 = new Doctor
             {
-                Name = "sdfsdf",
+                Name = "Иванов Иван Иванович",
                 Shift = Shift.MorningShift,
                 Appointments = new List<Appointment>
                 {
@@ -32,7 +32,8 @@ namespace OnlineShopWebApp.Models
 
             var doctor2 = new Doctor
             {
-                Name = "sdfsdf2",
+                
+                Name = "Петров Петр Петрович",
                 Shift = Shift.EveningShift,
                 Appointments = new List<Appointment>
                 {
@@ -40,14 +41,15 @@ namespace OnlineShopWebApp.Models
                     new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
                 }
             };
-
-            schedules = new List<Schedule>
+           
+            schedules = new List<Schedule>()
             {
-                new Schedule
-                {
-                    Day = DateTime.Today,
-                    Doctors = [doctor1, doctor2]
-                }
+                new Schedule {Day = new DateTime(2025, 10, 20), Doctors = [doctor1, doctor2] },
+                new Schedule {Day = new DateTime(2025, 10, 21), Doctors = [doctor1, doctor2] },
+                new Schedule {Day = new DateTime(2025, 10, 22), Doctors = [doctor1, doctor2] },
+                new Schedule {Day = new DateTime(2025, 10, 23), Doctors = [doctor1, doctor2] },
+                new Schedule {Day = new DateTime(2025, 10, 24), Doctors = [doctor1, doctor2] },
+                new Schedule {Day = new DateTime(2025, 10, 25), Doctors = [doctor1, doctor2] },
             };
         }
         public List<Schedule> GetAll()

@@ -5,9 +5,8 @@ namespace OnlineShopWebApp.Models
 {
     public class Doctor
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public string Name { get; set; }
-
         public Shift Shift { get; set; }
         public List<Appointment> Appointments { get; set; } = new List<Appointment>();
 
