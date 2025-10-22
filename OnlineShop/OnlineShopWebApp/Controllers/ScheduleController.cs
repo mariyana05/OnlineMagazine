@@ -8,7 +8,7 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IDoctorsStorage _doctorsStorage;
         private readonly IScheduleStorage _scheduleStorage;
-        public ScheduleController (IDoctorsStorage doctorsStorage, IScheduleStorage scheduleStorage)
+        public ScheduleController (IDoctorsStorage doctorsStorage, IScheduleStorage scheduleStorage) 
         {
             _doctorsStorage = doctorsStorage;
             _scheduleStorage = scheduleStorage;
