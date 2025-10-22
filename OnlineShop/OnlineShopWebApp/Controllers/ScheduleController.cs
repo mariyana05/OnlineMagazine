@@ -45,14 +45,14 @@ namespace OnlineShopWebApp.Controllers
             var scheduleList = _scheduleStorage.GetSchedulesByMonth(daySchedule);
             var doctors = scheduleList.FirstOrDefault()?.Doctors ?? new List<Doctor>();
             var dates = scheduleList.Select(s => s.StartDate).ToList();
-            var vm = new MonthSchedule
+            var monthSchedule = new MonthSchedule
             {
                 Doctors = doctors,
                 Dates = dates,
                 DaySchedules = scheduleList
             };
 
-            return View(nameof(MonthSchedule), scheduleList);
+            return View(nameof(MonthSchedule), monthSchedule);
         }
     }
 }
