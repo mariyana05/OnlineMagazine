@@ -1,38 +1,32 @@
-﻿@model List<DaySchedule>
+﻿@model MonthSchedule
 
 @{
     ViewData["Title"] = "Расписание врачей";
 }
 
-// Получаем уникальный список врачей из первого дня (строки таблицы)
-var doctors = Model.FirstOrDefault()?.Doctors ?? new List<Doctor>
-    ();
-    // Получаем список дат для столбцов
-    var dates = Model.Select(d => d.StartDate).ToList();
-
-    <table class="table table-bordered table-striped">
-        <thead>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Врач / Дата</th>
+            @foreach (var date in Model.Dates)
+            {
+                <th>@date.ToString("dd.MM.yyyy") (@date.ToString("ddd"))</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model.Doctors)
+        {
             <tr>
-                <th>Врач / Дата</th>
-                @foreach (var date in dates)
+                <td>@doctor.Name</td>
+                @foreach (var date in Model.Dates)
                 {
-                    <th>@date.ToString("dd.MM.yyyy") (@date.ToString("ddd"))</th>
+                    var daySchedule = Model.DaySchedules.FirstOrDefault(ds => ds.StartDate.Date == date.Date);
+                    var docInDay = daySchedule?.Doctors.FirstOrDefault(d => d.Id == doctor.Id);
+                    string shiftText = docInDay == null ? "" : (docInDay.ShiftName == "В" ? "Выходной" : $"Смена {docInDay.ShiftName}");
+                    <td>@shiftText</td>
                 }
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var doctor in doctors)
-            {
-                <tr>
-                    <td>@doctor.Name</td>
-                    @foreach (var day in Model)
-                    {
-                        // Находим смену врача в конкретный день
-                        var dayDoctor = day.Doctors.FirstOrDefault(d => d.Id == doctor.Id);
-                        string shiftText = dayDoctor == null ? "" : (dayDoctor.ShiftName == "B" ? "Выходной" : $"Смена {dayDoctor.ShiftName}");
-                        <td>@shiftText</td>
-                    }
-                </tr>
-            }
-        </tbody>
-    </table>
+        }
+    </tbody>
+</table>
