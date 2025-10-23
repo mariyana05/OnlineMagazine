@@ -21,9 +21,9 @@
                 <td>@doctor.Name</td>
                 @foreach (var date in Model.Dates)
                 {
-                    var daySchedule = Model.DaySchedules.FirstOrDefault(ds => ds.StartDate.Date == date.Date);
+                    var daySchedule = Model.MonthSchedules.FirstOrDefault(ds => ds.Day.Date == date.Date);
                     var docInDay = daySchedule?.Doctors.FirstOrDefault(d => d.Id == doctor.Id);
-                    string shiftText = docInDay == null ? "" : (docInDay.ShiftName == "В" ? "Выходной" : $"Смена {docInDay.ShiftName}");
+                    string shiftText = docInDay == null ? "" : (docInDay.ShiftName == "В" ? "Выходной" : docInDay.ShiftName);
                     <td>@shiftText</td>
                 }
             </tr>

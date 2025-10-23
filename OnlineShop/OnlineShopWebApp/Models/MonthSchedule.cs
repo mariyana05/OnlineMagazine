@@ -4,6 +4,7 @@
     {
         public List<Doctor> Doctors { get; set; }
         public List<DateTime> Dates { get; set; }
-        public List<DaySchedule> DaySchedules { get; set; }
+        public List<DaySchedule> MonthSchedules { get; set; }
+        public DateTime StartDate { get; set; }
     }
 }

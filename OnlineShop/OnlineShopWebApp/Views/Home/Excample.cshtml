@@ -1,5 +1,5 @@
 ﻿
-@model Schedule
+@model DaySchedule
 @{
     ViewData["Title"] = "Расписание врачей";
     TimeSpan appointmentDuration = TimeSpan.FromMinutes(60);
@@ -15,7 +15,7 @@
         <div class="col-md-8">
             <div class="row">
                 <!-- Верхняя строка с двумя карточками -->
-                @for (int i = 0; i < 2 && i < Model.Doctors.Length; i++)
+                @for (int i = 0; i < 2 && i < Model.Doctors.Count; i++)
                 {
                     var doctor = Model.Doctors[i];
                     <div class="col-md-6 mb-3">

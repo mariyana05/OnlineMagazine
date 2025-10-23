@@ -1,3 +1,5 @@
+using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp
 {

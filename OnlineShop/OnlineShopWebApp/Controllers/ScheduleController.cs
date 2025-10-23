@@ -24,39 +24,36 @@ namespace OnlineShopWebApp.Controllers
         {
             var doctors = _doctorsStorage.GetAll();
             var shiftList = _shiftStorage.GetShiftDropDownItems();
-            var daySchedule = new DaySchedule
+            var createSchedule = new CreateSchedule
             {
                 StartDate = DateTime.Today,
                 EndDate = DateTime.Today.AddDays(30),
                 Doctors = doctors,
                 ShiftSelectLists = shiftList
             };
-            return View(nameof(Create), daySchedule);
+            return View(nameof(Create), createSchedule);
         }
         [HttpPost]
-        public IActionResult MonthSchedule(DaySchedule daySchedule)
+        public IActionResult MonthSchedule(CreateSchedule firstDaySchedule)
         {
             if (!ModelState.IsValid)
             {
                 var shiftList = _shiftStorage.GetShiftDropDownItems();
-                daySchedule.ShiftSelectLists = shiftList;
-                return View(nameof(Create), daySchedule);
+                firstDaySchedule.ShiftSelectLists = shiftList;
+                return View(nameof(Create), firstDaySchedule);
             }
-            var scheduleList = _scheduleStorage.GetSchedulesByMonth(daySchedule);
+            var scheduleList = _scheduleStorage.GetSchedulesByMonth(firstDaySchedule);
             var doctors = _doctorsStorage.GetAll();
-            var dates = scheduleList.Select(s => s.StartDate).ToList();
+            var dates = scheduleList.Select(s => s.Day).ToList();
             var monthSchedule = new MonthSchedule
             {
                 Doctors = doctors,
                 Dates = dates,
-                DaySchedules = scheduleList
+                MonthSchedules = scheduleList
             };
 
             return View(nameof(MonthSchedule), monthSchedule);
-        }
-
-        // По умолчанию — первая смена
-        return "Первая смена";
+        }       
 
     }
 }
