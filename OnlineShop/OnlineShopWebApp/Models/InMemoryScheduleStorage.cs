@@ -12,46 +12,47 @@ namespace OnlineShopWebApp.Models
         {
             _doctorsStorage = doctorsStorage;
             doctors = _doctorsStorage.GetAll();
-
-            var doctor1 = new Doctor
-            {
-                Name = "Иванов Иван Иванович",
-                Shift = Shift.MorningShift,
-                Appointments = new List<Appointment>
-                {
-                    new Appointment
-                    {
-                        Time = DateTime.Today.AddHours(9),
-                        Duration = TimeSpan.FromHours(1),
-                        PatientName = "Пациент 1",
-                        Status = "Записан"
-                    },
-                    new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
-                }
-            };
-
-            var doctor2 = new Doctor
-            {
-                
-                Name = "Петров Петр Петрович",
-                Shift = Shift.EveningShift,
-                Appointments = new List<Appointment>
-                {
-                    new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
-                    new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
-                }
-            };
-           
-            schedules = new List<Schedule>()
-            {
-                new Schedule {Day = new DateTime(2025, 10, 20), Doctors = [doctor1, doctor2] },
-                new Schedule {Day = new DateTime(2025, 10, 21), Doctors = [doctor1, doctor2] },
-                new Schedule {Day = new DateTime(2025, 10, 22), Doctors = [doctor1, doctor2] },
-                new Schedule {Day = new DateTime(2025, 10, 23), Doctors = [doctor1, doctor2] },
-                new Schedule {Day = new DateTime(2025, 10, 24), Doctors = [doctor1, doctor2] },
-                new Schedule {Day = new DateTime(2025, 10, 25), Doctors = [doctor1, doctor2] },
-            };
         }
+
+        //    var doctor1 = new Doctor
+        //    {
+        //        Name = "Иванов Иван Иванович",
+        //        Shift = Shift.MorningShift,
+        //        Appointments = new List<Appointment>
+        //        {
+        //            new Appointment
+        //            {
+        //                Time = DateTime.Today.AddHours(9),
+        //                Duration = TimeSpan.FromHours(1),
+        //                PatientName = "Пациент 1",
+        //                Status = "Записан"
+        //            },
+        //            new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
+        //        }
+        //    };
+
+        //    var doctor2 = new Doctor
+        //    {
+
+        //        Name = "Петров Петр Петрович",
+        //        Shift = Shift.EveningShift,
+        //        Appointments = new List<Appointment>
+        //        {
+        //            new Appointment { Time = DateTime.Today.AddHours(9), PatientName = "Пациент 1", Status = "Записан" },
+        //            new Appointment { Time = DateTime.Today.AddHours(10).AddMinutes(30), PatientName = "Пациент 2", Status = "Записан" }
+        //        }
+        //    };
+
+        //    schedules = new List<Schedule>()
+        //    {
+        //        new Schedule {Day = new DateTime(2025, 10, 20), Doctors = [doctor1, doctor2] },
+        //        new Schedule {Day = new DateTime(2025, 10, 21), Doctors = [doctor1, doctor2] },
+        //        new Schedule {Day = new DateTime(2025, 10, 22), Doctors = [doctor1, doctor2] },
+        //        new Schedule {Day = new DateTime(2025, 10, 23), Doctors = [doctor1, doctor2] },
+        //        new Schedule {Day = new DateTime(2025, 10, 24), Doctors = [doctor1, doctor2] },
+        //        new Schedule {Day = new DateTime(2025, 10, 25), Doctors = [doctor1, doctor2] },
+        //    };
+        //}
         public List<Schedule> GetAll()
         {
             return schedules;

@@ -37,6 +37,8 @@
                                 <td class="fw-bold">@(i + 1)</td>
                                 <td align="left">
                                     <span class="text-primary">@Model.Doctors[i].Name</span>
+                                    <input type="hidden" asp-for="Doctors[@i].Id" />
+                                    <input type="hidden" asp-for="Doctors[@i].Name" />
                                 </td>
                                 <td>
                                     <p>
