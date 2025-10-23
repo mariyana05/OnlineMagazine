@@ -14,6 +14,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IDoctorsStorage, InMemoryDoctorsStorage>();           
             builder.Services.AddSingleton<IScheduleStorage, InMemoryScheduleStorage>();
             builder.Services.AddSingleton<IShiftStorage, InMemoryShiftStorage>();
+            builder.Services.AddSingleton<IAppointmentsStorage, InMemoryAppointmentsStorage>();
 
             var app = builder.Build();
 

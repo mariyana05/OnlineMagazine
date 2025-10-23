@@ -14,9 +14,13 @@ namespace OnlineShopWebApp.Controllers
             _scheduleStorage = scheduleStorage;
             _doctorStorage = doctorStorage;
         }
-        public ActionResult Index()
+        public ActionResult Index(DateTime? date)
         {
-            return View();
+            DateTime selectedDate = date ?? DateTime.Today;
+
+            var schedulesOnDate = _scheduleStorage.GetSchedulesByDate(selectedDate);
+
+            return View(schedulesOnDate);
         }
         public ActionResult NextDay(DateTime currentDate)
         {

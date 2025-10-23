@@ -4,30 +4,110 @@ namespace OnlineShopWebApp.Models
     public class InMemoryScheduleStorage : IScheduleStorage
     {
         private readonly IDoctorsStorage _doctorsStorage;
+        private readonly IAppointmentsStorage _appointmentsStorage;
 
-        public InMemoryScheduleStorage(IDoctorsStorage doctorsStorage)
+        public InMemoryScheduleStorage(IDoctorsStorage doctorsStorage, IAppointmentsStorage appointmentsStorage)
         {
             _doctorsStorage = doctorsStorage;
+            _appointmentsStorage = appointmentsStorage;
         }
         public List<DaySchedule> GetAll()
         {
-            var schedules = new List<DaySchedule>();
             var doctors = _doctorsStorage.GetAll();
+            var schedules = new List<DaySchedule>();
+
+            schedules.Add(new DaySchedule
+            {
+                Day = new DateTime(2025, 10, 22),
+                Doctors = new List<Doctor>()
                 {
-                new DaySchedule { Day = new DateTime(2025, 10, 20), Doctors = doctors };
-                new DaySchedule { Day = new DateTime(2025, 10, 21), Doctors = doctors };
-                new DaySchedule { Day = new DateTime(2025, 10, 22), Doctors = doctors };
-                new DaySchedule { Day = new DateTime(2025, 10, 23), Doctors = doctors };
-                new DaySchedule { Day = new DateTime(2025, 10, 24), Doctors = doctors };
-                new DaySchedule { Day = new DateTime(2025, 10, 25), Doctors = doctors };
-                };
+                    new Doctor
+                    {
+                       Id = doctors[0].Id,
+                       Name = doctors[0].Name,
+                       Shift = new Shift
+                       {
+                           StartTime = TimeSpan.FromHours(8),
+                           Duration = TimeSpan.FromHours(8)
+                       }
+                    },
+                    new Doctor
+                    {
+                        Id = doctors[1].Id,
+                        Name = doctors[1].Name,
+                        Shift = new Shift
+                        {
+                           StartTime = TimeSpan.FromHours(14),
+                           Duration = TimeSpan.FromHours(8)
+                        }
+                    }
+                }
+            });
+
+            schedules.Add(new DaySchedule
+            {
+                Day = new DateTime(2025, 10, 23),
+                Doctors = new List<Doctor>
+                {
+                    new Doctor
+                    {
+                        Id = doctors[0].Id,
+                        Name = doctors[0].Name,
+                        Shift = new Shift
+                        {
+                            StartTime = TimeSpan.FromHours(14),
+                            Duration = TimeSpan.FromHours(8)
+                        }
+                    },
+
+                    new Doctor
+                    {
+                        Id = doctors[1].Id,
+                        Name = doctors[1].Name,
+                        Shift = new Shift
+                        {
+                            StartTime = TimeSpan.FromHours(8),
+                            Duration = TimeSpan.FromHours(8)
+                        }
+                    }
+                }
+            });
+            schedules.Add(new DaySchedule
+            {
+                Day = new DateTime(2025, 10, 24),
+                Doctors = new List<Doctor>
+                {
+                    new Doctor
+                    {
+                        Id = doctors[0].Id,
+                        Name = doctors[0].Name,
+                        Shift = new Shift
+                        {
+                         StartTime = TimeSpan.FromHours(8),
+                         Duration = TimeSpan.FromHours(8)
+                        }
+                    },
+
+                    new Doctor
+                    {
+                        Id = doctors[1].Id,
+                        Name = doctors[1].Name,
+                        Shift = new Shift
+                        {
+                         StartTime = TimeSpan.FromHours(14),
+                         Duration = TimeSpan.FromHours(8)
+                        }
+                    }
+                }
+            });
+
             return schedules;
         }
         //Получить расписание всех врачей на выбранную дату
         public DaySchedule GetSchedulesByDate(DateTime date)
         {
             return GetAll().SingleOrDefault(s => s.Day.Date == date.Date);
-        }        
+        }
         public List<DaySchedule> GetSchedulesByMonth(CreateSchedule input)
         {
             List<DaySchedule> scheduleList = new List<DaySchedule>();
@@ -90,11 +170,11 @@ namespace OnlineShopWebApp.Models
                         Id = d.Id,
                         Name = d.Name,
                         ShiftName = d.ShiftName
-                    }).ToList(),                    
+                    }).ToList(),
                 });
             }
             return scheduleList;
         }
-           
+
     }
 }
