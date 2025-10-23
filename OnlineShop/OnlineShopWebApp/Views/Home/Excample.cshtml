@@ -1,0 +1,192 @@
+﻿
+@model Schedule
+@{
+    ViewData["Title"] = "Расписание врачей";
+    TimeSpan appointmentDuration = TimeSpan.FromMinutes(60);
+    var prevDate = Model.Day.AddDays(-1).ToString("yyyy-MM-dd");
+    var nextDate = Model.Day.AddDays(1).ToString("yyyy-MM-dd");
+}
+
+<a href="@Url.Action("PreviousDay", new { currentDate = Model.Day })">⬅ Назад</a>
+<a href="@Url.Action("NextDay", new { currentDate = Model.Day })">Вперёд ➡</a>
+<div class="container">
+    <div class="row">
+        <!-- Левая колонка с расписанием врачей (8 из 12) -->
+        <div class="col-md-8">
+            <div class="row">
+                <!-- Верхняя строка с двумя карточками -->
+                @for (int i = 0; i < 2 && i < Model.Doctors.Length; i++)
+                {
+                    var doctor = Model.Doctors[i];
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow">
+                            <div class="card-body text-center">
+                                <h5>@doctor.Name</h5>
+                                <a class="text-primary"
+                                   asp-controller="#"
+                                   asp-action="#"
+                                   asp-route-productId="@doctor.Id">
+                                    Лист ожидания
+                                </a>
+
+                                @for (var currentTime = doctor.Shift.StartTime; currentTime <= doctor.Shift.EndTime; currentTime += doctor.Shift.DefaultSlot)
+                                {
+                                    <div class="text-start">
+                                        @{
+                                            var existAppointment = doctor.Appointments.FirstOrDefault(x => x.Time.TimeOfDay == currentTime);
+                                            if (existAppointment is not null)
+                                            {
+                                                // <div>@existAppointment.Time - @existAppointment.PatientName (@existAppointment.Status)</div>
+                                                <button type="button" class="btn btn-outline-primary">
+
+                                                    @existAppointment.Time.ToString(@"hh\:mm") - @existAppointment.PatientName (@existAppointment.Status)
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                                                    @currentTime.ToString(@"hh\:mm")
+                                                </button>
+                                            }
+                                            <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <form class="modal-content" id="appointmentForm">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="modalLabel">Записаться к врачу</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <div class="mb-3">
+                                                                <label for="doctorName" class="form-label">Врач</label>
+                                                                <input type="text" class="form-control" id="doctorName" readonly />
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="patientName" class="form-label">Ваше имя</label>
+                                                                <input type="text" class="form-control" id="patientName" required />
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label for="appointmentDate" class="form-label">Дата и время</label>
+                                                                <input type="datetime-local" class="form-control" id="appointmentDate" required />
+                                                            </div>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="submit" class="btn btn-primary">Записаться</button>
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+
+
+
+                                        }
+                                        @* @foreach (var slot in detailedSchedule)
+                                        {
+                                            if (slot.Appointment != null)
+                                            {
+                                                <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                                            }
+                                            else
+                                            {
+                                                <div>@slot.Time - Свободно</div>
+                                            }
+                                        } *@
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @* <div class="row">
+                <!-- Нижняя строка с двумя карточками -->
+                @for (int i = 2; i < 4 && i < Model.Schedules.Count; i++)
+                {
+                    var schedule = Model.Schedules[i];
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow">
+                            <div class="card-body text-center">
+                                <h5>@schedule.Doctors.Name</h5>
+                                <a class="text-success"
+                                   asp-controller="#"
+                                   asp-action="#"
+                                   asp-route-productId="@schedule.Doctors.Id">
+                                    Лист ожидания
+                                </a>
+                                @{
+                                    var detailedSchedule = schedule.GetScheduleWithAppointments(appointmentDuration);
+                                }
+                                <div class="text-start">
+                                    @foreach (var slot in detailedSchedule)
+                                    {
+                                        if (slot.Appointment != null)
+                                        {
+                                            <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
+                                        }
+                                        else
+                                        {
+                                            <div>@slot.Time - Свободно</div>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div> *@
+        </div>
+
+        <!-- Правая колонка с календарём -->
+        <div class="col-md-4 calendar-container">
+            <div id="datepicker"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function() {
+            $("#datepicker").datepicker({
+                dateFormat: "dd.mm.yy",
+                showOtherMonths: true,
+                selectOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                onSelect: function(dateText) {
+                    $(this).val('');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Получаем все кнопки с временем записи
+            const timeButtons = document.querySelectorAll('button[data-bs-toggle="modal"]');
+
+            timeButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Получаем имя врача из ближайшего card-body или заданным способом
+                    const doctorCard = this.closest('.card-body');
+                    const doctorName = doctorCard.querySelector('h5').textContent.trim();
+
+                    // Время на кнопке
+                    const time = this.textContent.trim();
+
+                    // Формируем значение для input appointmentDate (дата + время)
+                    // Здесь нужно подставить актуальную дату, например сегодняшнюю
+                    const today = new Date();
+                    const dateStr = today.toISOString().split('T')[0]; // yyyy-MM-dd
+
+                    // time формируется как hh:mm, преобразуем в HH:mm
+                    const timeStr = time.length === 5 ? time : time.padStart(5, '0');
+
+                    const dateTimeLocal = `${dateStr}T${timeStr}`;
+
+                    // Заполняем поля модального окна
+                    document.getElementById('doctorName').value = doctorName;
+                    document.getElementById('appointmentDate').value = dateTimeLocal;
+                });
+            });
+        });
+    </script>
+
+}

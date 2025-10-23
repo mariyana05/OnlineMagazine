@@ -1,0 +1,32 @@
+﻿@model MonthSchedule
+
+@{
+    ViewData["Title"] = "Расписание врачей";
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Врач / Дата</th>
+            @foreach (var date in Model.Dates)
+            {
+                <th>@date.ToString("dd.MM.yyyy") (@date.ToString("ddd"))</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doctor in Model.Doctors)
+        {
+            <tr>
+                <td>@doctor.Name</td>
+                @foreach (var date in Model.Dates)
+                {
+                    var daySchedule = Model.DaySchedules.FirstOrDefault(ds => ds.StartDate.Date == date.Date);
+                    var docInDay = daySchedule?.Doctors.FirstOrDefault(d => d.Id == doctor.Id);
+                    string shiftText = docInDay == null ? "" : (docInDay.ShiftName == "В" ? "Выходной" : $"Смена {docInDay.ShiftName}");
+                    <td>@shiftText</td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

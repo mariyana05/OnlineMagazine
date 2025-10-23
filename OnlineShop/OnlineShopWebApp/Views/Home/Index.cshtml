@@ -1,5 +1,4 @@
-﻿@* @using OnlineShopWebApp.ViewModel
-@model Schedule
+﻿@model Schedule
 @{
     ViewData["Title"] = "Расписание врачей";
     TimeSpan appointmentDuration = TimeSpan.FromMinutes(60);
@@ -7,7 +6,6 @@
     var nextDate = Model.Day.AddDays(1).ToString("yyyy-MM-dd");
 }
 
-<h2>Расписание врачей на @Model.Day.ToShortDateString()</h2>
 <a href="@Url.Action("PreviousDay", new { currentDate = Model.Day })">⬅ Назад</a>
 <a href="@Url.Action("NextDay", new { currentDate = Model.Day })">Вперёд ➡</a>
 <div class="container">
@@ -19,43 +17,44 @@
                 @for (int i = 0; i < 2 && i < Model.Doctors.Length; i++)
                 {
                     var doctor = Model.Doctors[i];
-
                     <div class="col-md-6 mb-3">
                         <div class="card shadow">
                             <div class="card-body text-center">
-                                <h5>@doctor.Name</h5>
-                                <a class="text-success"
-                                   asp-controller="#"
-                                   asp-action="#"
-                                   asp-route-productId="@doctor.Id">
-                                    Лист ожидания
-                                </a>
+                                <div>
+                                    <a asp-controller="#"
+                                       asp-action="#"
+                                       asp-route-productId="@doctor.Id">
+                                        @doctor.Name
+                                    </a>
+                                </div>
+                                <div>
+                                    <a class="text-primary"
+                                       asp-controller="#"
+                                       asp-action="#"
+                                       asp-route-productId="@doctor.Id">
+                                        Лист ожидания
+                                    </a>
+                                </div>
                                 @for (var currentTime = doctor.Shift.StartTime; currentTime <= doctor.Shift.EndTime; currentTime += doctor.Shift.DefaultSlot)
                                 {
                                     <div class="text-start">
                                         @{
                                             var existAppointment = doctor.Appointments.FirstOrDefault(x => x.Time.TimeOfDay == currentTime);
                                             if (existAppointment is not null)
-                                            {
-                                                <div>@existAppointment.Time - @existAppointment.PatientName (@existAppointment.Status)</div>
+                                            {                                                
+                                                <button type="button" class="btn btn-outline-primary">
+
+                                                    @existAppointment.Time.ToString(@"hh\:mm") - @existAppointment.PatientName (@existAppointment.Status)
+                                                </button>
                                             }
                                             else
                                             {
-                                                <div>@currentTime - Свободно</div>
+                                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                                                    @currentTime.ToString(@"hh\:mm")
+                                                </button>
                                             }
 
-                                        }
-                                        @* @foreach (var slot in detailedSchedule)
-                                        {
-                                            if (slot.Appointment != null)
-                                            {
-                                                <div>@slot.Time - @slot.Appointment.PatientName (@slot.Appointment.Status)</div>
-                                            }
-                                            else
-                                            {
-                                                <div>@slot.Time - Свободно</div>
-                                            }
-                                        } *@
+                                        }                                        
                                     </div>
                                 }
                             </div>
@@ -123,4 +122,5 @@
             });
         });
     </script>
-} * *@
+
+}

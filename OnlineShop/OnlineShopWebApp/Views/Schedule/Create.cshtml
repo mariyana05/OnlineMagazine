@@ -1,0 +1,73 @@
+﻿@model DaySchedule
+@{
+    ViewData["Title"] = "Составить расписание";
+}
+<form method="post">
+    <div class="row justify-content-center mt-2 mb-2">
+        <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All"></div>
+        <div class="col-6 mb-2">
+            <div>
+                <label class="form-label" asp-for="@Model.StartDate"></label>
+                <br />
+                <input class="form-control" asp-for="@Model.StartDate" />
+                <span asp-validation-for="@Model.StartDate"></span>
+            </div>
+            <div>
+                <label class="form-label" asp-for="@Model.EndDate"></label>
+                <br />
+                <input class="form-control" asp-for="@Model.EndDate" />
+                <span asp-validation-for="@Model.EndDate"></span>
+            </div>
+            @if (Model != null)
+            {
+                <table class="table table-striped table-hover mb-0" style="margin-top: 0;">
+                    <thead>
+                        <tr align="center">
+                            <th>#</th>
+                            <th>ФИО врача</th>
+                            <th>Смена</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.Doctors.Count; i++)
+                        {
+                            <tr align="center" class="align-baseline">
+                                <td class="fw-bold">@(i + 1)</td>
+                                <td align="left">
+                                    <span class="text-primary">@Model.Doctors[i].Name</span>
+                                    <input type="hidden" asp-for="Doctors[@i].Id" />
+                                    <input type="hidden" asp-for="Doctors[@i].Name" />
+                                </td>
+                                <td>
+                                    <p>
+                                        <select asp-for="@Model.Doctors[i].ShiftName"
+                                                class="form-select list-group-item-primary w-50"
+                                                asp-items="@Model.ShiftSelectLists">
+                                        </select>
+                                       
+                                    </p>
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            }
+
+        </div>
+    </div>
+    <div class="text-center mb-3 mt-3">
+        <div class="text-center m-2">
+            <button class="btn btn-outline-primary" type="submit"
+                    asp-area=""
+                    asp-controller="Schedule"
+                    asp-action="MonthSchedule">
+                Составить расписание
+            </button>
+        </div>
+    </div>
+</form>
+

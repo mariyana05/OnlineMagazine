@@ -1,26 +1,26 @@
-﻿//using Microsoft.AspNetCore.Mvc;
-//using OnlineShopWebApp.Interface;
-//using OnlineShopWebApp.Models;
-//using OnlineShopWebApp.ViewModel;
+﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 
-//namespace OnlineShopWebApp.Controllers
-//{
-//    public class HomeController : Controller
-//    {
-//        private readonly IScheduleManager _scheduleManager;
-//        private readonly IDoctorsStorage _doctorStorage;
 
-//        public HomeController(IScheduleManager scheduleManager, IDoctorsStorage doctorStorage)
-//        {
-//            _scheduleManager = scheduleManager;
-//            _doctorStorage = doctorStorage;
-//        }        
+namespace OnlineShopWebApp.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly IScheduleStorage _scheduleStorage;
+        private readonly IDoctorsStorage _doctorStorage;
+
+        public HomeController(IScheduleStorage scheduleStorage, IDoctorsStorage doctorStorage)
+        {
+            _scheduleStorage = scheduleStorage;
+            _doctorStorage = doctorStorage;
+        }        
 
 //        public ActionResult Index(DateTime? date)
 //        {
 //            DateTime selectedDate = date ?? DateTime.Today;
 
-//            var schedulesOnDate = _scheduleManager.GetSchedulesByDate(selectedDate);
+            var schedulesOnDate = _scheduleStorage.GetSchedulesByDate(selectedDate);
 
 //            return View(schedulesOnDate);
 //        }
@@ -38,7 +38,7 @@
 //        {
 //            DateTime start = startDate ?? DateTime.Today;
 
-//            var doctorSchedules = _scheduleManager.GetSchedulesByDoctorForWeek(doctorId, start);
+            var doctorSchedules = _scheduleStorage.GetSchedulesByDoctorForWeek(doctorId, start);
 
 //            ViewBag.DoctorName = _doctorStorage.GetById(doctorId)?.Name ?? "Врач";
 //            ViewBag.StartDate = start;

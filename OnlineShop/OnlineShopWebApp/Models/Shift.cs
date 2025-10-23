@@ -3,16 +3,22 @@ namespace OnlineShopWebApp.Models
 {
     public class Shift
     {
-        public string Name { get; set; } = "";
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan Duration { get; set; }
+        public TimeSpan EndTime => StartTime + Duration;
 
-        public static List<Shift> AllShifts => new List<Shift>
-    {
-        new Shift { Name = "Первая смена" },
-        new Shift { Name = "Вторая смена" },
-        new Shift { Name = "Отгул" },
-        new Shift { Name = "Больничный" }
-    };
-    }
+        public TimeSpan DefaultSlot = TimeSpan.FromMinutes(60);
+        
+        public Shift() {}
+
+        public static Shift MorningShift = new Shift
+        {
+            Name = "Утро",
+            StartTime = new TimeSpan(8, 0, 0),
+            Duration = new TimeSpan(6, 0, 0)
+        };
 
     // Выбор врача со сменой
     public class DoctorShiftSelection
