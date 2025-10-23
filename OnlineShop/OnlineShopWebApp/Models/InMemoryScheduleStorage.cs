@@ -29,7 +29,8 @@ namespace OnlineShopWebApp.Models
                        {
                            StartTime = TimeSpan.FromHours(8),
                            Duration = TimeSpan.FromHours(8)
-                       }
+                       },
+                       Appointments = _appointmentsStorage.GetByDateAndDoctor(doctors[0].Id, new DateTime(2025, 10, 22))
                     },
                     new Doctor
                     {
@@ -39,7 +40,8 @@ namespace OnlineShopWebApp.Models
                         {
                            StartTime = TimeSpan.FromHours(14),
                            Duration = TimeSpan.FromHours(8)
-                        }
+                        },
+                        Appointments = _appointmentsStorage.GetByDateAndDoctor(doctors[0].Id, new DateTime(2025, 10, 22))
                     }
                 }
             });
@@ -57,7 +59,8 @@ namespace OnlineShopWebApp.Models
                         {
                             StartTime = TimeSpan.FromHours(14),
                             Duration = TimeSpan.FromHours(8)
-                        }
+                        },
+                         Appointments = _appointmentsStorage.GetByDateAndDoctor(doctors[0].Id, new DateTime(2025, 10, 23))
                     },
 
                     new Doctor
@@ -68,7 +71,8 @@ namespace OnlineShopWebApp.Models
                         {
                             StartTime = TimeSpan.FromHours(8),
                             Duration = TimeSpan.FromHours(8)
-                        }
+                        },
+                         Appointments = _appointmentsStorage.GetByDateAndDoctor(doctors[0].Id, new DateTime(2025, 10, 23))
                     }
                 }
             });
@@ -85,7 +89,8 @@ namespace OnlineShopWebApp.Models
                         {
                          StartTime = TimeSpan.FromHours(8),
                          Duration = TimeSpan.FromHours(8)
-                        }
+                        },
+                         Appointments = _appointmentsStorage.GetByDateAndDoctor(doctors[0].Id, new DateTime(2025, 10, 24))
                     },
 
                     new Doctor
@@ -96,13 +101,17 @@ namespace OnlineShopWebApp.Models
                         {
                          StartTime = TimeSpan.FromHours(14),
                          Duration = TimeSpan.FromHours(8)
-                        }
+                        },
+                         Appointments = _appointmentsStorage.GetByDateAndDoctor(doctors[0].Id, new DateTime(2025, 10, 24))
                     }
                 }
             });
 
             return schedules;
         }
+
+       
+
         //Получить расписание всех врачей на выбранную дату
         public DaySchedule GetSchedulesByDate(DateTime date)
         {

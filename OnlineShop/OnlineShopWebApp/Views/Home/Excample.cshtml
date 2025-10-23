@@ -33,21 +33,21 @@
                                 {
                                     <div class="text-start">
                                         @{
-                                            var existAppointment = doctor.Appointments.FirstOrDefault(x => x.Time.TimeOfDay == currentTime);
-                                            if (existAppointment is not null)
-                                            {
-                                                // <div>@existAppointment.Time - @existAppointment.PatientName (@existAppointment.Status)</div>
-                                                <button type="button" class="btn btn-outline-primary">
+                                            // var existAppointment = doctor.Appointments.FirstOrDefault(x => x.Time.TimeOfDay == currentTime);
+                                            // if (existAppointment is not null)
+                                            // {
+                                            //     // <div>@existAppointment.Time - @existAppointment.PatientName (@existAppointment.Status)</div>
+                                            //     <button type="button" class="btn btn-outline-primary">
 
-                                                    @existAppointment.Time.ToString(@"hh\:mm") - @existAppointment.PatientName (@existAppointment.Status)
-                                                </button>
-                                            }
-                                            else
-                                            {
-                                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">
-                                                    @currentTime.ToString(@"hh\:mm")
-                                                </button>
-                                            }
+                                            //         @existAppointment.Time.ToString(@"hh\:mm") - @existAppointment.PatientName (@existAppointment.Status)
+                                            //     </button>
+                                            // }
+                                            // else
+                                            // {
+                                            //     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                                            //         @currentTime.ToString(@"hh\:mm")
+                                            //     </button>
+                                            // }
                                             <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
                                                 <div class="modal-dialog">
                                                     <form class="modal-content" id="appointmentForm">

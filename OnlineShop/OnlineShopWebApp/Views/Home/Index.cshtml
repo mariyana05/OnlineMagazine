@@ -39,12 +39,12 @@
                                 {
                                     <div class="text-start">
                                         @{
-                                            var existAppointment = doctor.Appointments.FirstOrDefault(x => x.Time.TimeOfDay == currentTime);
+                                            var existAppointment = doctor.Appointments.FirstOrDefault(x => x.StartTime.TimeOfDay == currentTime);
                                             if (existAppointment is not null)
                                             {                                                
                                                 <button type="button" class="btn btn-outline-primary">
 
-                                                    @existAppointment.Time.ToString(@"hh\:mm") - @existAppointment.PatientName (@existAppointment.Status)
+                                                    @existAppointment.StartTime.ToString(@"hh\:mm") - @existAppointment.PatientName (@existAppointment.Status)
                                                 </button>
                                             }
                                             else

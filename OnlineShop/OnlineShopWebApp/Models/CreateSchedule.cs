@@ -16,6 +16,7 @@ namespace OnlineShopWebApp.Models
         public DateTime EndDate { get; set; }
         [Required]
         public List<Doctor> Doctors { get; set; }
+        [ValidateNever]
         public Shift shiftName { get; set; }
         [ValidateNever]
         public List<SelectListItem> ShiftSelectLists { get; set; }

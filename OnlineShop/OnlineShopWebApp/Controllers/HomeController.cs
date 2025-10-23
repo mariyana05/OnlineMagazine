@@ -20,6 +20,7 @@ namespace OnlineShopWebApp.Controllers
 
             var schedulesOnDate = _scheduleStorage.GetSchedulesByDate(selectedDate);
 
+
             return View(schedulesOnDate);
         }
         public ActionResult NextDay(DateTime currentDate)
