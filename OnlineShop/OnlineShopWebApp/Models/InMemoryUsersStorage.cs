@@ -7,8 +7,13 @@ namespace OnlineShopWebApp.Models
 {
     public class InMemoryUsersStorage : IUsersStorage
     {
-        private readonly List<UserAccount> _users = [];        
-
+        private readonly List<UserAccount> _users = [];
+        public void Add(UserAccount user)
+        {
+            user.Id = Guid.NewGuid();
+            user.RegistrationDateTime = DateTime.Now;
+            _users.Add(user);
+        }
         public void Add(Registration registration) 
         {
             var newUserAccount = new UserAccount()
@@ -66,9 +71,6 @@ namespace OnlineShopWebApp.Models
             var account = GetByName(login);
             _users.Remove(account);
         }
-        public void Add(UserAccount user)
-        {
-            throw new NotImplementedException();
-        }
+        
     }
 }
