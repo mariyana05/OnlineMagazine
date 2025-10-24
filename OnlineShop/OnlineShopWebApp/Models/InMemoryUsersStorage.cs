@@ -66,5 +66,9 @@ namespace OnlineShopWebApp.Models
             var account = GetByName(login);
             _users.Remove(account);
         }
+        public void Add(UserAccount user)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
