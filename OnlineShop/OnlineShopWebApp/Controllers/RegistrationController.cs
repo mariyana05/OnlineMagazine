@@ -34,19 +34,8 @@ namespace OnlineShopWebApp.Controllers
                 return View("Index");
             }
             if (ModelState.IsValid)
-            {                  
-                var newUserAccount = new UserAccount()
-                {
-                    Id = Guid.NewGuid(),
-                    Login = registration.Login,
-                    SurName = registration.SurName,
-                    Name = registration.Name,
-                    Password = registration.Password,
-                    Phone = registration.Phone,
-                    Role = "Пользователь",
-                    RegistrationDateTime = DateTime.Now
-                };
-                _usersStorage.Add(newUserAccount);
+            {                 
+                _usersStorage.Add(registration);
             }
             return RedirectToAction(nameof(Index), "Home");
         }

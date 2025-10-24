@@ -9,11 +9,20 @@ namespace OnlineShopWebApp.Models
     {
         private readonly List<UserAccount> _users = [];        
 
-        public void Add(UserAccount user) 
+        public void Add(Registration registration) 
         {
-            user.Id = Guid.NewGuid();
-            user.RegistrationDateTime = DateTime.Now;
-            _users.Add(user); 
+            var newUserAccount = new UserAccount()
+            {
+                Id = Guid.NewGuid(),
+                Login = registration.Login,
+                SurName = registration.SurName,
+                Name = registration.Name,
+                Password = registration.Password,
+                Phone = registration.Phone,
+                Role = "Пользователь",
+                RegistrationDateTime = DateTime.Now
+            };           
+            _users.Add(newUserAccount); 
         }
         public List<UserAccount> GetAll()
         {

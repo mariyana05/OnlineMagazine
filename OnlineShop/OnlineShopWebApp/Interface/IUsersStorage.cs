@@ -3,7 +3,7 @@
 namespace OnlineShopWebApp.Models;
 public interface IUsersStorage
 {
-    void Add(UserAccount user);
+    void Add(Registration user);
     void Delete(string login);
     List<UserAccount> GetAll();
     UserAccount GetByName(string name);
