@@ -109,18 +109,16 @@
 
 @section Scripts {
     <script>
-        $(function() {
+                       $(function() {
             $("#datepicker").datepicker({
                 dateFormat: "dd.mm.yy",
                 showOtherMonths: true,
                 selectOtherMonths: true,
                 changeMonth: true,
-                changeYear: true,
-                onSelect: function(dateText) {
-                    $(this).val('');
-                }
+                changeYear: true
             });
         });
+       
     </script>
 
 }
