@@ -1,7 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using OnlineShop.Db;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
+
 
 
 namespace OnlineShopWebApp
@@ -10,16 +13,17 @@ namespace OnlineShopWebApp
     {
         public static void Main(string[] args)
         {
-            
-            var builder = WebApplication.CreateBuilder(args);
 
+            var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddDbContext<DatabaseContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
             builder.Host.UseSerilog((context, services, configuration) =>
             {
                 configuration
                     .ReadFrom.Configuration(context.Configuration)
                     .Enrich.WithProperty("ApplicationName", "OnlineShopWebApp");
             });
-            
+
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSingleton<IProductsStorage, InMemoryProductsStorage>();
@@ -38,7 +42,7 @@ namespace OnlineShopWebApp
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "MyArea",
-                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"); 
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
             app.MapControllerRoute(
                 name: "default",
@@ -47,6 +51,6 @@ namespace OnlineShopWebApp
 
             app.Run();
         }
-       
+
     }
 }
