@@ -4,7 +4,7 @@ namespace OnlineShopWebApp.Interface
 {
     public interface ICartsStorage
     {
-        void Add(Product product, string userId);
+        void Add(ProductViewModel product, string userId);
         void Clear(string userId);
         Cart? GetById(string userId);
         void Reduce(int productId, string userId);

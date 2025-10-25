@@ -1,13 +1,15 @@
-﻿using OnlineShopWebApp.Models;
+﻿using OnlineShop.Db.Models;
+using System;
+using System.Collections.Generic;
 
-namespace OnlineShopWebApp.Interface
+namespace OnlineShop.Db
 {
     public interface IProductsStorage
     {
-        Product? GetById(int id);
+        Product GetById(Guid id);
         List<Product> GetAll();
         void Add (Product product);
-        void Delete(int id);
+        void Delete(Guid id);
         void Update(Product product);
         List<Product> Search(string text);
     }

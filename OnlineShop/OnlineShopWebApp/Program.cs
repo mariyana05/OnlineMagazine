@@ -15,6 +15,7 @@ namespace OnlineShopWebApp
         {
 
             var builder = WebApplication.CreateBuilder(args);
+            // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
             builder.Host.UseSerilog((context, services, configuration) =>
@@ -26,7 +27,7 @@ namespace OnlineShopWebApp
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddSingleton<IProductsStorage, InMemoryProductsStorage>();
+            builder.Services.AddSingleton<IProductsStorage, ProductsDbStorage>();
             builder.Services.AddSingleton<ICartsStorage, InMemoryCartsStorage>();
             builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
             builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();

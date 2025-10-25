@@ -9,7 +9,7 @@ namespace OnlineShopWebApp.Models
         {
             return _favorites.FirstOrDefault(x => x.UserId == userId);
         }
-        public void Add(Product product, string userId)
+        public void Add(ProductViewModel product, string userId)
         {
             var favoriteExists = GetById(userId);
             if (favoriteExists == null)
@@ -18,7 +18,7 @@ namespace OnlineShopWebApp.Models
                 {
                     Id = Guid.NewGuid(),
                     UserId = userId,
-                    Items = new List<Product> { product }
+                    Items = new List<ProductViewModel> { product }
                 };
                 _favorites.Add(favorite);
             }

@@ -10,7 +10,7 @@ namespace OnlineShopWebApp.Models
         {
             return _carts.FirstOrDefault(cart => cart.UserId == userId);
         }
-        public void Add(Product product, string userId)
+        public void Add(ProductViewModel product, string userId)
         {
             var cartExists = GetById(userId);
             if (cartExists == null)

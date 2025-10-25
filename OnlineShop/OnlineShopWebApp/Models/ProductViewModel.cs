@@ -2,9 +2,9 @@
 
 namespace OnlineShopWebApp.Models
 {
-    public class Product
+    public class ProductViewModel
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         [Display(Name = "Наименование товара", Prompt = "Наименование товара")]
         [Required(ErrorMessage = "Не указано наименование товара")]
         [StringLength(200, MinimumLength = 2, ErrorMessage = "Длина строки от {2} до {1} символов")]
@@ -16,14 +16,7 @@ namespace OnlineShopWebApp.Models
         [MaxLength(4096, ErrorMessage = "Максимальная длина описания товара {1} символов")]
         public string? Description { get; set; }
         public string? PhotoPath { get; init; } = "/img/imgDoctor.jpg";
-        public Product() { }
-        public Product ( int id, string name, decimal cost, string description)
-        {
-            Id = id;
-            Name = name;
-            Cost = cost;
-            Description = description;
-        }         
+       
     }
 
 }
