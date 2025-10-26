@@ -1,9 +1,8 @@
-﻿using OnlineShop.Db.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 
 {
     public class ProductsDbStorage : IProductsStorage
@@ -13,13 +12,6 @@ namespace OnlineShop.Db
         {
             _databaseContext = databaseContext;
         }
-
-        //private readonly List<Product> _products =
-        //[
-        //    new Product(Guid.NewGuid(), "Name1", 10, "Description1"),
-        //    new Product(Guid.NewGuid(), "Name2", 20, "Description2"),
-        //    new Product(Guid.NewGuid(), "Name3", 30, "Description3")
-        //];
         public Product GetById(Guid productId)
         {
             return _databaseContext.Products.FirstOrDefault(x => x.Id == productId);
@@ -45,12 +37,13 @@ namespace OnlineShop.Db
         }
         public void Update(Product product)
         {
-            var upDatingProduct = GetById(product.Id);
-            if (upDatingProduct != null)
+            var updatingProduct = GetById(product.Id);
+            if (updatingProduct != null)
             {
-                upDatingProduct.Name = product.Name;
-                upDatingProduct.Cost = product.Cost;
-                upDatingProduct.Description = product.Description;
+
+                updatingProduct.Name = product.Name;
+                updatingProduct.Cost = product.Cost;
+                updatingProduct.Description = product.Description;
                 _databaseContext.SaveChanges();
             }
         }

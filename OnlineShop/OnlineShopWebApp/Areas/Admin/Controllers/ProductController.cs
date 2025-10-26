@@ -62,20 +62,29 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Update(Guid id)
         {
             var product = _productsStorage.GetById(id);
-            return View(product);
-        }
-        [HttpPost]
-        public IActionResult Update(ProductViewModel product)
-        {
-            if (!ModelState.IsValid)
+            var productViewModel = new ProductViewModel
             {
-                return View(product);
-            }
-            var productDb = new Product
-            {
+                Id = product.Id,
                 Name = product.Name,
                 Cost = product.Cost,
                 Description = product.Description,
+                PhotoPath = product.PhotoPath,
+            };
+            return View(productViewModel);
+        }
+        [HttpPost]
+        public IActionResult Update(ProductViewModel productViewModel)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(productViewModel);
+            }
+            var productDb = new Product
+            {
+                Id = productViewModel.Id,
+                Name = productViewModel.Name,
+                Cost = productViewModel.Cost,
+                Description = productViewModel.Description,
             };
             _productsStorage.Update(productDb);
             return RedirectToAction(nameof(Index));

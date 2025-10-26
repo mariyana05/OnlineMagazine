@@ -2,6 +2,7 @@
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShop.Db;
+using OnlineShop.Db.Models;
 
 
 namespace OnlineShopWebApp.Controllers
@@ -9,10 +10,10 @@ namespace OnlineShopWebApp.Controllers
     public class CartController : Controller
     {
         private readonly IProductsStorage _productsStorage;
-        private readonly ICartsStorage _cartsStorage;
+        private readonly OnlineShop.Db.Models.ICartsStorage _cartsStorage;
         private readonly IUsersStorage _usersStorage;
 
-        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage, IUsersStorage usersStorage)
+        public CartController(IProductsStorage productsStorage, OnlineShop.Db.Models.ICartsStorage cartsStorage, IUsersStorage usersStorage)
         {
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;

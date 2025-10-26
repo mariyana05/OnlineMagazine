@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db;
+using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
@@ -28,7 +29,7 @@ namespace OnlineShopWebApp
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddTransient<IProductsStorage, ProductsDbStorage>();
-            builder.Services.AddSingleton<ICartsStorage, InMemoryCartsStorage>();
+            builder.Services.AddSingleton<OnlineShop.Db.Models.ICartsStorage, OnlineShop.Db.Models.InMemoryCartsStorage>();
             builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
             builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();
             builder.Services.AddSingleton<IFavoritesStorage, InMemoryFavoritesStorage>();
