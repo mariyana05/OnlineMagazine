@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShop.Db;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
@@ -22,16 +23,16 @@ namespace OnlineShopWebApp.Controllers
             var favorite = _favoritesStorage.GetById(Constants.UserId);
             return View(favorite);
         }
-        public IActionResult Add(int productId)
+        public IActionResult Add(Guid productId)
         {
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                _favoritesStorage.Add(product, Constants.UserId);
+                //_favoritesStorage.Add(product, Constants.UserId);
             }
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult Delete(int productId)
+        public IActionResult Delete(Guid productId)
         {
             _favoritesStorage.Delete(productId, Constants.UserId);
             return RedirectToAction(nameof(Index));

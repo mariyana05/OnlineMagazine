@@ -1,6 +1,4 @@
-﻿
-
-using OnlineShop.Db.Models;
+﻿using OnlineShop.Db.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,12 +14,12 @@ namespace OnlineShop.Db
             _databaseContext = databaseContext;
         }
 
-        private readonly List<Product> _products =
-        [
-            new Product(Guid.NewGuid(), "Name1", 10, "Description1"),
-            new Product(Guid.NewGuid(), "Name2", 20, "Description2"),
-            new Product(Guid.NewGuid(), "Name3", 30, "Description3")
-        ];
+        //private readonly List<Product> _products =
+        //[
+        //    new Product(Guid.NewGuid(), "Name1", 10, "Description1"),
+        //    new Product(Guid.NewGuid(), "Name2", 20, "Description2"),
+        //    new Product(Guid.NewGuid(), "Name3", 30, "Description3")
+        //];
         public Product GetById(Guid productId)
         {
             return _databaseContext.Products.FirstOrDefault(x => x.Id == productId);
@@ -41,7 +39,8 @@ namespace OnlineShop.Db
             var product = GetById(id);
             if (product != null)
             {
-                _products.Remove(product);
+                _databaseContext.Products.Remove(product);
+                _databaseContext.SaveChanges();
             }
         }
         public void Update(Product product)

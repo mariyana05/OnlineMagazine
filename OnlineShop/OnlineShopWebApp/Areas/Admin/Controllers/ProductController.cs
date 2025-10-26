@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShopWebApp.Models;
+using OnlineShop.Db.Models;
+
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
@@ -15,7 +17,21 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Index()
         {
             var products = _productsStorage.GetAll();
-            return View(products);
+            var productsViewModel = new List<ProductViewModel>();
+            foreach (var product in products)
+            {
+                var productViewModel = new ProductViewModel
+                {
+                    Id = product.Id,
+                    Name = product.Name,
+                    Cost = product.Cost,
+                    Description = product.Description,
+                    PhotoPath = product.PhotoPath,
+                };
+                productsViewModel.Add(productViewModel);
+
+            }
+            return View(productsViewModel);            
         }
         public IActionResult Add()
         {
@@ -28,16 +44,22 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             {
                 return View(product);
             }
-            _productsStorage.Add(product);
+            var productDb = new Product
+            {
+                Name = product.Name,
+                Cost = product.Cost,
+                Description = product.Description,
+            };
+            _productsStorage.Add(productDb);
             return RedirectToAction(nameof(Index));
         }
         //[HttpPost] метод не помечен но данные принимает
-        public IActionResult Delete(int id)
+        public IActionResult Delete(Guid id)
         {
             _productsStorage.Delete(id);
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult Update(int id)
+        public IActionResult Update(Guid id)
         {
             var product = _productsStorage.GetById(id);
             return View(product);
@@ -49,7 +71,13 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             {
                 return View(product);
             }
-            _productsStorage.Update(product);
+            var productDb = new Product
+            {
+                Name = product.Name,
+                Cost = product.Cost,
+                Description = product.Description,
+            };
+            _productsStorage.Update(productDb);
             return RedirectToAction(nameof(Index));
         }
     }

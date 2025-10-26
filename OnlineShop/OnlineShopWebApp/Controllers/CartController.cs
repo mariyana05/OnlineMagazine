@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Interface;
+using OnlineShop.Db;
 
 
 namespace OnlineShopWebApp.Controllers
@@ -24,17 +25,17 @@ namespace OnlineShopWebApp.Controllers
             return View(cart);
         }
 
-        public IActionResult Add(int productId)
+        public IActionResult Add(Guid productId)
         {
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                _cartsStorage.Add(product, Constants.UserId);
+                //_cartsStorage.Add(product, Constants.UserId);
             }
             return RedirectToAction(nameof(Index));
         }
        
-        public IActionResult Reduce(int productId)
+        public IActionResult Reduce(Guid productId)
         {
             _cartsStorage.Reduce(productId, Constants.UserId);
 

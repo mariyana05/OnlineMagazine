@@ -40,7 +40,7 @@ namespace OnlineShopWebApp.Models
             }
         }
 
-        public void Delete(int productId, string userId)
+        public void Delete(Guid productId, string userId)
         {
             var existingFavorite = GetById(userId);
             var existingFavoriteItem = existingFavorite.Items.FirstOrDefault(x => x.Id == productId);

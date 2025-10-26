@@ -11,15 +11,15 @@ namespace OnlineShop.Db.Models
         public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";
         
 
-        public Product() { }
+        //public Product() { }
 
-        public Product(Guid id, string name, int cost, string description)
-        {
-            Id = id;
-            Name = name;
-            Cost = cost;
-            Description = description;
-        }
+        //public Product(Guid id, string name, int cost, string description)
+        //{
+        //    Id = id;
+        //    Name = name;
+        //    Cost = cost;
+        //    Description = description;
+        //}
     }
 
 }
