@@ -31,7 +31,7 @@ namespace OnlineShopWebApp.Controllers
             {
                 return View(nameof(Index), order);
             }
-            order.Items = cart.Items.Select(item => new CartItem
+            order.Items = cart.Items.Select(item => new CartItemViewModel
             {
                 Id = item.Id,
                 Product = item.Product,

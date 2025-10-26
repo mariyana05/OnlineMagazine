@@ -7,7 +7,6 @@ using OnlineShopWebApp.Models;
 using Serilog;
 
 
-
 namespace OnlineShopWebApp
 {
     public class Program
@@ -29,7 +28,7 @@ namespace OnlineShopWebApp
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddTransient<IProductsStorage, ProductsDbStorage>();
-            builder.Services.AddSingleton<OnlineShop.Db.Models.ICartsStorage, OnlineShop.Db.Models.InMemoryCartsStorage>();
+            builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
             builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
             builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();
             builder.Services.AddSingleton<IFavoritesStorage, InMemoryFavoritesStorage>();

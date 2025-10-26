@@ -1,35 +1,40 @@
-﻿using OnlineShopWebApp.Interface;
+﻿using OnlineShop.Db.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
-namespace OnlineShopWebApp.Models
+namespace OnlineShop.Db
 {    
-    public class InMemoryCartsStorage : ICartsStorage
+    public class CartsDbStorage : ICartsStorage
     {
-        private List<Cart> _carts = new List<Cart> { };
-
-        public Cart? GetById(string userId)
+        private readonly DatabaseContext _databaseContext;
+        public CartsDbStorage(DatabaseContext databaseContext)
         {
-            return _carts.FirstOrDefault(cart => cart.UserId == userId);
+            _databaseContext = databaseContext;
         }
-        public void Add(ProductViewModel product, string userId)
+
+        public Cart GetById(string userId)
+        {
+            return _databaseContext.Carts.FirstOrDefault(cart => cart.UserId == userId);
+        }
+        public void Add(Product product, string userId)
         {
             var cartExists = GetById(userId);
             if (cartExists == null)
             {
                 cartExists = new Cart()
                 {
-                    Id = Guid.NewGuid(),
                     UserId = userId,
                     Items = new List<CartItem>()
                     {
                         new CartItem()
                         {
-                            Id = Guid.NewGuid(),
                             Product = product,
                             Quantity = 1
                         }
                     }
                 };
-                _carts.Add(cartExists);
+                _databaseContext.Carts.Add(cartExists);
             }
             else
             {
@@ -42,14 +47,13 @@ namespace OnlineShopWebApp.Models
                 {
                     cartExists.Items.Add(new CartItem
                     {
-                        Id = Guid.NewGuid(),
                         Product = product,
                         Quantity = 1
                     });
                 }
-
+                
             }
-
+            _databaseContext.SaveChanges();
         }       
         public void Reduce(Guid productId, string userId)
         {
@@ -60,11 +64,13 @@ namespace OnlineShopWebApp.Models
             {
                 cartExists.Items.Remove(cartItem);
             }
+            _databaseContext.SaveChanges();
         }
         public void Clear(string userId)
         {
             var cartExists = GetById(userId);
-            cartExists.Items.Clear();
+            _databaseContext.Carts.Remove(cartExists);
+            _databaseContext.SaveChanges();
         }
 
     }
