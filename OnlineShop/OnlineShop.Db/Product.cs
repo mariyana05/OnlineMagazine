@@ -1,15 +1,16 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace OnlineShop.Db.Models
 {
     public class Product
     {
-        public Guid Id { get; set; }        
-        public string Name { get; set; }        
+        public Guid Id { get; set; }
+        public string Name { get; set; }
         public decimal Cost { get; set; }
         public string Description { get; set; }
-        public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";        
+        public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";
+        public List<CartItem> CartItems {get; set;}
 
     }
-
 }
