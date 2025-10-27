@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Models;
 
-namespace OnlineShopWebApp.Views.Shared.Components
+namespace OnlineShopWebApp.Views.Shared.Components.Cart
 {
     public class CartViewComponent : ViewComponent
     {
@@ -14,30 +15,13 @@ namespace OnlineShopWebApp.Views.Shared.Components
         public IViewComponentResult Invoke()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
-            var cartViewModel = new CartViewModel
-            {
-               
-
-            };
-            var productCount = cart.Quantity ?? 0;
+            var cartViewModel = Mapping.ToCartViewModel(cart);
+           
+            var productCount = cartViewModel?.Quantity ?? 0;
 
             return View("Cart", productCount);
 
         }
-        private static List<CartItemViewModel> ToViewModel(List<CartItem> cartDbItems)
-        {
-            var cartItems  = new List<CartItemViewModel>();
-            foreach (var cartDbItem in cartDbItems)
-            {
-                var cartItem = new CartItemViewModel
-                {
-                    Id = cartDbItem.Id,
-                    Quantity = cartDbItem.Quantity,
-                    Product = new List<CartItemViewModel>()
-                };               
-
-            }
-            return
-        }
+       
     }
 }

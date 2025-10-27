@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace OnlineShop.Db
-{    
+{
     public class CartsDbStorage : ICartsStorage
     {
         private readonly DatabaseContext _databaseContext;
@@ -12,7 +12,6 @@ namespace OnlineShop.Db
         {
             _databaseContext = databaseContext;
         }
-
         public Cart GetById(string userId)
         {
             return _databaseContext.Carts.FirstOrDefault(cart => cart.UserId == userId);
@@ -22,19 +21,20 @@ namespace OnlineShop.Db
             var cartExists = GetById(userId);
             if (cartExists == null)
             {
-                cartExists = new Cart()
+                var newCart = new Cart()
                 {
                     UserId = userId,
                     Items = new List<CartItem>()
                     {
                         new CartItem()
                         {
+                           
                             Product = product,
                             Quantity = 1
                         }
                     }
                 };
-                _databaseContext.Carts.Add(cartExists);
+                _databaseContext.Carts.Add(newCart);
             }
             else
             {
@@ -51,10 +51,10 @@ namespace OnlineShop.Db
                         Quantity = 1
                     });
                 }
-                
+
             }
             _databaseContext.SaveChanges();
-        }       
+        }
         public void Reduce(Guid productId, string userId)
         {
             var cartExists = GetById(userId);

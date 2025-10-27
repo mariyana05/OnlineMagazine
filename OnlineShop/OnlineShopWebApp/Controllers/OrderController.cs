@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Interface;
+using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -17,9 +19,10 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
+            var cartViewModel = Mapping.ToCartViewModel(cart);
             var order = new Order()
             {
-                Items = cart?.Items,
+                Items = cartViewModel?.Items,
             };
             return View(order);
         }
@@ -31,7 +34,8 @@ namespace OnlineShopWebApp.Controllers
             {
                 return View(nameof(Index), order);
             }
-            order.Items = cart.Items.Select(item => new CartItemViewModel
+            var cartViewModel = Mapping.ToCartViewModel(cart);
+            order.Items = cartViewModel.Items.Select(item => new CartItemViewModel
             {
                 Id = item.Id,
                 Product = item.Product,

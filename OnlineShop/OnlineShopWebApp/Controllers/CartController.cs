@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
-using OnlineShopWebApp.Interface;
-using OnlineShop.Db;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 
 
 namespace OnlineShopWebApp.Controllers
@@ -10,10 +9,10 @@ namespace OnlineShopWebApp.Controllers
     public class CartController : Controller
     {
         private readonly IProductsStorage _productsStorage;
-        private readonly OnlineShop.Db.Models.ICartsStorage _cartsStorage;
+        private readonly ICartsStorage _cartsStorage;
         private readonly IUsersStorage _usersStorage;
 
-        public CartController(IProductsStorage productsStorage, OnlineShop.Db.Models.ICartsStorage cartsStorage, IUsersStorage usersStorage)
+        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage, IUsersStorage usersStorage)
         {
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;
@@ -22,8 +21,9 @@ namespace OnlineShopWebApp.Controllers
          
         public IActionResult Index()
         {                      
-            var cart = _cartsStorage.GetById(Constants.UserId);           
-            return View(cart);
+            var cart = _cartsStorage.GetById(Constants.UserId);
+            var cartViewModel = Mapping.ToCartViewModel(cart);
+            return View(cartViewModel);
         }
 
         public IActionResult Add(Guid productId)
@@ -31,7 +31,7 @@ namespace OnlineShopWebApp.Controllers
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                //_cartsStorage.Add(product, Constants.UserId);
+                _cartsStorage.Add(product, Constants.UserId);
             }
             return RedirectToAction(nameof(Index));
         }

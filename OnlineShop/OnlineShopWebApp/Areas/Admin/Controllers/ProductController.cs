@@ -2,6 +2,7 @@
 using OnlineShop.Db;
 using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -16,10 +17,9 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Index()
         {
-            var products = _productsStorage.GetAll();
-            var productsViewModel = new List<ProductViewModel>();
+            var products = _productsStorage.GetAll();            
            
-            return View(productsViewModel);            
+            return View(Mapping.ToProductViewModels(products));            
         }
         public IActionResult Add()
         {
