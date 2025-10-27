@@ -15,7 +15,7 @@ namespace OnlineShopWebApp.Helpers
             return productsViewModel;
         }
         public static ProductViewModel ToProductViewModel(Product product)
-        {
+         {
             return new ProductViewModel
             {
                 Id = product.Id,
@@ -24,7 +24,8 @@ namespace OnlineShopWebApp.Helpers
                 Description = product.Description,
                 PhotoPath = product.PhotoPath,
             };
-        }       
+        }
+
         public static CartViewModel ToCartViewModel(Cart cart)
         {
             if (cart == null)
@@ -53,5 +54,16 @@ namespace OnlineShopWebApp.Helpers
             }
             return cartItems;
         }
+        public static Product ToProductDbModel(ProductViewModel productViewModel)
+        {
+            return new Product
+            {                
+                Name = productViewModel.Name,
+                Cost = productViewModel.Cost,
+                Description = productViewModel.Description,
+                PhotoPath = productViewModel.PhotoPath,
+            };
+        }
+      
     }
 }

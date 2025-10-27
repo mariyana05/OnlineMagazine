@@ -14,7 +14,8 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
         }
         public IViewComponentResult Invoke()
         {
-            var cart = _cartsStorage.GetById(Constants.UserId);
+            var cart = _cartsStorage.GetById(Constants.UserId);           
+            
             var cartViewModel = Mapping.ToCartViewModel(cart);
            
             var productCount = cartViewModel?.Quantity ?? 0;

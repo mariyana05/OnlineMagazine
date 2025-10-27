@@ -1,4 +1,5 @@
-﻿using OnlineShop.Db.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineShop.Db.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,8 +15,12 @@ namespace OnlineShop.Db
         }
         public Cart GetById(string userId)
         {
-            return _databaseContext.Carts.FirstOrDefault(cart => cart.UserId == userId);
+            return _databaseContext.Carts
+                 .Include(x => x.Items)
+                 .ThenInclude(x => x.Product)                 
+                 .FirstOrDefault(cart => cart.UserId == userId);
         }
+        
         public void Add(Product product, string userId)
         {
             var cartExists = GetById(userId);
@@ -27,8 +32,7 @@ namespace OnlineShop.Db
                     Items = new List<CartItem>()
                     {
                         new CartItem()
-                        {
-                           
+                        {                           
                             Product = product,
                             Quantity = 1
                         }
@@ -38,7 +42,7 @@ namespace OnlineShop.Db
             }
             else
             {
-                var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == product.Id);
+                var cartItem = _databaseContext.CartItems.FirstOrDefault(item => item.Product.Id == product.Id);
                 if (cartItem != null)
                 {
                     cartItem.Quantity += 1;

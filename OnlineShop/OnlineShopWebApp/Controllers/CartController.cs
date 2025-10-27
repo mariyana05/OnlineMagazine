@@ -21,7 +21,8 @@ namespace OnlineShopWebApp.Controllers
          
         public IActionResult Index()
         {                      
-            var cart = _cartsStorage.GetById(Constants.UserId);
+            var cart = _cartsStorage.GetById(Constants.UserId);         
+
             var cartViewModel = Mapping.ToCartViewModel(cart);
             return View(cartViewModel);
         }

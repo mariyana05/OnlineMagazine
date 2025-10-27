@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShop.Db;
 using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
@@ -26,22 +25,25 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult Add(ProductViewModel product)
+        public IActionResult Add(ProductViewModel productViewModel)
         {
             if (!ModelState.IsValid)
             {
-                return View(product);
+                return View(productViewModel);
             }
-            var productDb = new Product
-            {
-                Name = product.Name,
-                Cost = product.Cost,
-                Description = product.Description,
-            };
+            var productDb = Mapping.ToProductDbModel(productViewModel);
+            //var productDb = new Product
+            //{
+            //    Name = product.Name,
+            //    Cost = product.Cost,
+            //    Description = product.Description,
+            //};
             _productsStorage.Add(productDb);
             return RedirectToAction(nameof(Index));
         }
-        //[HttpPost] метод не помечен но данные принимает
+       
+
+        [HttpPost] 
         public IActionResult Delete(Guid id)
         {
             _productsStorage.Delete(id);

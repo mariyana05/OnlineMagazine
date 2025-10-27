@@ -30,7 +30,7 @@ namespace OnlineShop.Db.Models
         {
             var product = GetById(id);
             if (product != null)
-            {
+            {               
                 _databaseContext.Products.Remove(product);
                 _databaseContext.SaveChanges();
             }
@@ -40,7 +40,6 @@ namespace OnlineShop.Db.Models
             var updatingProduct = GetById(product.Id);
             if (updatingProduct != null)
             {
-
                 updatingProduct.Name = product.Name;
                 updatingProduct.Cost = product.Cost;
                 updatingProduct.Description = product.Description;
