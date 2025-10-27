@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -28,9 +29,16 @@ namespace OnlineShop.Db.Models
         }
         public void Delete(Guid id)
         {
-            var product = GetById(id);
+            var product = _databaseContext.Products
+                .Include(items => items.CartItems)
+                .FirstOrDefault(product => product.Id == id);
+
             if (product != null)
-            {               
+            {
+                foreach (var item in product.CartItems.ToList())
+                {
+                    _databaseContext.CartItems.Remove(item);
+                }
                 _databaseContext.Products.Remove(product);
                 _databaseContext.SaveChanges();
             }

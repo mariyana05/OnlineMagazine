@@ -31,13 +31,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             {
                 return View(productViewModel);
             }
-            var productDb = Mapping.ToProductDbModel(productViewModel);
-            //var productDb = new Product
-            //{
-            //    Name = product.Name,
-            //    Cost = product.Cost,
-            //    Description = product.Description,
-            //};
+            var productDb = Mapping.ToProductDbModel(productViewModel);           
             _productsStorage.Add(productDb);
             return RedirectToAction(nameof(Index));
         }

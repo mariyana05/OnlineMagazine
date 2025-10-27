@@ -20,7 +20,6 @@ namespace OnlineShop.Db
                  .ThenInclude(x => x.Product)                 
                  .FirstOrDefault(cart => cart.UserId == userId);
         }
-        
         public void Add(Product product, string userId)
         {
             var cartExists = GetById(userId);
