@@ -49,9 +49,10 @@ namespace OnlineShop.Db
 
         public void Delete(int productId, string userId)
         {
-            var existingFavorite = GetById(userId);
-            var existingFavoriteItem = existingFavorite.Product.Id == productId;
-            if (existingFavoriteItem != null)
+            var existingFavorite = _databaseContext.Favorites
+                .FirstOrDefault(x => x.UserId == userId && x.Product.Id == productId);
+            
+            if (existingFavorite != null)
             {
                 _databaseContext.Favorites.Remove(existingFavorite);
                 _databaseContext.SaveChanges();
