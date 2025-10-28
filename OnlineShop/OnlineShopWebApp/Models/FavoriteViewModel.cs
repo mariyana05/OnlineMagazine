@@ -1,6 +1,6 @@
 ﻿namespace OnlineShopWebApp.Models
 {
-    public class Favorite
+    public class FavoriteViewModel
     {
         public Guid Id { get; set; }
         public string UserId {  get; set; }

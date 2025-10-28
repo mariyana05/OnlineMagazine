@@ -1,11 +1,13 @@
-﻿using OnlineShopWebApp.Interface;
+﻿
 
-namespace OnlineShopWebApp.Models
+using OnlineShop.Db.Models;
+
+namespace OnlineShop.Db
 {
-    public class InMemoryFavoritesStorage : IFavoritesStorage
+    public class FavoriteDbStorage : IFavoritesStorage
     {
-        private static List<Favorite> _favorites = new List<Favorite>();
-        public Favorite? GetById(string userId)
+        private static List<FavoriteViewModel> _favorites = new List<FavoriteViewModel>();
+        public FavoriteViewModel? GetById(string userId)
         {
             return _favorites.FirstOrDefault(x => x.UserId == userId);
         }
@@ -14,7 +16,7 @@ namespace OnlineShopWebApp.Models
             var favoriteExists = GetById(userId);
             if (favoriteExists == null)
             {
-                var favorite = new Favorite()
+                var favorite = new FavoriteViewModel()
                 {
                     Id = Guid.NewGuid(),
                     UserId = userId,
@@ -49,6 +51,16 @@ namespace OnlineShopWebApp.Models
                 existingFavorite?.Items.Remove(existingFavoriteItem);
             }
            
+        }
+
+        Favorite IFavoritesStorage.GetById(string userId)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void Add(Product product, string userId)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }
