@@ -4,7 +4,7 @@ using OnlineShop.Db.Models;
 
 namespace OnlineShop.Db
 {
-    public interface IFavoritesStorage
+    public interface IFavoriteStorage
     {
         Favorite GetById(string userId);
         void Add(Product product, string userId);

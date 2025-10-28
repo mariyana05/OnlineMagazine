@@ -4,7 +4,7 @@ using OnlineShop.Db.Models;
 
 namespace OnlineShop.Db
 {
-    public class FavoriteDbStorage : IFavoritesStorage
+    public class FavoriteDbStorage : IFavoriteStorage
     {
         private static List<FavoriteViewModel> _favorites = new List<FavoriteViewModel>();
         public FavoriteViewModel? GetById(string userId)
@@ -18,7 +18,7 @@ namespace OnlineShop.Db
             {
                 var favorite = new FavoriteViewModel()
                 {
-                    Id = Guid.NewGuid(),
+                    
                     UserId = userId,
                     Items = new List<ProductViewModel> { product }
                 };
@@ -53,7 +53,7 @@ namespace OnlineShop.Db
            
         }
 
-        Favorite IFavoritesStorage.GetById(string userId)
+        Favorite IFavoriteStorage.GetById(string userId)
         {
             throw new System.NotImplementedException();
         }

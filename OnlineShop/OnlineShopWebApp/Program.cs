@@ -31,7 +31,7 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
             builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
             builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();
-            builder.Services.AddSingleton<IFavoritesStorage, InMemoryFavoritesStorage>();
+            builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
             builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
 
             var app = builder.Build();
