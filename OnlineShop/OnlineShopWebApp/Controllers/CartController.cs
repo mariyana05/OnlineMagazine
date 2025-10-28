@@ -27,7 +27,7 @@ namespace OnlineShopWebApp.Controllers
             return View(cartViewModel);
         }
 
-        public IActionResult Add(Guid productId)
+        public IActionResult Add(int productId)
         {
             var product = _productsStorage.GetById(productId);
             if (product != null)
@@ -37,7 +37,7 @@ namespace OnlineShopWebApp.Controllers
             return RedirectToAction(nameof(Index));
         }
        
-        public IActionResult Reduce(Guid productId)
+        public IActionResult Reduce(int productId)
         {
             _cartsStorage.Reduce(productId, Constants.UserId);
 

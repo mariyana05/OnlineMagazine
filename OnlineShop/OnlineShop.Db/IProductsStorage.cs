@@ -5,10 +5,10 @@ namespace OnlineShop.Db.Models
 {
     public interface IProductsStorage
     {
-        Product GetById(Guid id);
+        Product GetById(int id);
         List<Product> GetAll();
         void Add (Product product);
-        void Delete(Guid id);
+        void Delete(int id);
         void Update(Product product);
         List<Product> Search(string text);
     }

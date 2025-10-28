@@ -24,7 +24,7 @@ namespace OnlineShopWebApp.Controllers
             var favorite = _favoritesStorage.GetById(Constants.UserId);
             return View(favorite);
         }
-        public IActionResult Add(Guid productId)
+        public IActionResult Add(int productId)
         {
             var product = _productsStorage.GetById(productId);
             if (product != null)
@@ -33,7 +33,7 @@ namespace OnlineShopWebApp.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult Delete(Guid productId)
+        public IActionResult Delete(int productId)
         {
             _favoritesStorage.Delete(productId, Constants.UserId);
             return RedirectToAction(nameof(Index));

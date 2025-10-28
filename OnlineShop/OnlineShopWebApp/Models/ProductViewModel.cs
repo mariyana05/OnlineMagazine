@@ -4,7 +4,7 @@ namespace OnlineShopWebApp.Models
 {
     public class ProductViewModel
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
         [Display(Name = "Наименование товара", Prompt = "Наименование товара")]
         [Required(ErrorMessage = "Не указано наименование товара")]
         [StringLength(200, MinimumLength = 2, ErrorMessage = "Длина строки от {2} до {1} символов")]

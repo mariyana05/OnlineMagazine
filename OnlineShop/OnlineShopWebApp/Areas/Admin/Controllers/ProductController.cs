@@ -34,16 +34,15 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             var productDb = productViewModel.ToProductDbModel();           
             _productsStorage.Add(productDb);
             return RedirectToAction(nameof(Index));
-        }
-       
+        }       
 
         [HttpPost] 
-        public IActionResult Delete(Guid id)
+        public IActionResult Delete(int id)
         {
             _productsStorage.Delete(id);
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult Update(Guid id)
+        public IActionResult Update(int id)
         {
             var product = _productsStorage.GetById(id);
             var productViewModel = product.ToProductViewModel();            

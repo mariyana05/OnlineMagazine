@@ -7,6 +7,6 @@ namespace OnlineShopWebApp.Interface
         Favorite? GetById(string userId);
         void Add(ProductViewModel product, string userId);
         void Clear (string userId);
-        void Delete(Guid productId, string userId);
+        void Delete(int productId, string userId);
     }
 }

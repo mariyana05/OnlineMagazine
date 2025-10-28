@@ -8,12 +8,12 @@ namespace OnlineShop.Db.Models
 {
     public class ProductsDbStorage : IProductsStorage
     {
-        private readonly DatabaseContext _databaseContext;
+        private readonly DatabaseContext _databaseContext;        
         public ProductsDbStorage (DatabaseContext databaseContext)
         {
             _databaseContext = databaseContext;
         }
-        public Product GetById(Guid productId)
+        public Product GetById(int productId)
         {
             return _databaseContext.Products.FirstOrDefault(x => x.Id == productId);
         }
@@ -27,7 +27,7 @@ namespace OnlineShop.Db.Models
             _databaseContext.Products.Add(product);
             _databaseContext.SaveChanges();
         }
-        public void Delete(Guid id)
+        public void Delete(int id)
         {
             var product = _databaseContext.Products
                 .Include(items => items.CartItems)

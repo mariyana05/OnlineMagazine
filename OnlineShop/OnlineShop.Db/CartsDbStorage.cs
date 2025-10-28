@@ -58,7 +58,7 @@ namespace OnlineShop.Db
             }
             _databaseContext.SaveChanges();
         }
-        public void Reduce(Guid productId, string userId)
+        public void Reduce(int productId, string userId)
         {
             var cartExists = GetById(userId);
             var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == productId);
