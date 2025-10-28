@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -16,7 +17,7 @@ namespace OnlineShopWebApp.Controllers
         {
             var product = _productsStorage.GetById(id);
 
-            return View(product);
+            return View(product.ToProductViewModel());
         }
         
         
