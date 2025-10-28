@@ -24,9 +24,9 @@ namespace OnlineShop.Db
         }
         public void Add(Product product, string userId)
         {
-            var existsProduct = _databaseContext.Favorites
+            var favoriteExists = _databaseContext.Favorites
                 .FirstOrDefault(x => x.UserId == userId && x.Product.Id == product.Id);
-            if (existsProduct == null)
+            if (favoriteExists == null)
             {                
                 _databaseContext.Favorites.Add(new Favorite()
                 {
@@ -38,10 +38,11 @@ namespace OnlineShop.Db
         }
         public void Clear(string userId)
         {
-            var favoriteExists = GetById(userId);
+            var favoriteExists = _databaseContext.Favorites
+                .Where(x => x.UserId == userId).ToList();    
             if (favoriteExists != null)
             {
-                _databaseContext.Favorites.Remove(favoriteExists);
+                _databaseContext.Favorites.RemoveRange(favoriteExists);
                 _databaseContext.SaveChanges();
             }
         }
