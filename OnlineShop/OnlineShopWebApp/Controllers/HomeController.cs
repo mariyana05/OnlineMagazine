@@ -17,7 +17,7 @@ namespace OnlineShopWebApp.Controllers
         {
             var products = _productsStorage.GetAll();
             
-            return View(Mapping.ToProductViewModels(products));            
+            return View(products.ToProductViewModels());            
         }
         public IActionResult Search(string query)
         {

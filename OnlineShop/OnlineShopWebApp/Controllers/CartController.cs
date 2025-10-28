@@ -23,7 +23,7 @@ namespace OnlineShopWebApp.Controllers
         {                      
             var cart = _cartsStorage.GetById(Constants.UserId);         
 
-            var cartViewModel = Mapping.ToCartViewModel(cart);
+            var cartViewModel = cart.ToCartViewModel();
             return View(cartViewModel);
         }
 

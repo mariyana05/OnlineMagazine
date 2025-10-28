@@ -18,7 +18,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             var products = _productsStorage.GetAll();            
            
-            return View(Mapping.ToProductViewModels(products));            
+            return View(products.ToProductViewModels());            
         }
         public IActionResult Add()
         {
@@ -31,7 +31,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             {
                 return View(productViewModel);
             }
-            var productDb = Mapping.ToProductDbModel(productViewModel);           
+            var productDb = productViewModel.ToProductDbModel();           
             _productsStorage.Add(productDb);
             return RedirectToAction(nameof(Index));
         }
@@ -46,14 +46,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Update(Guid id)
         {
             var product = _productsStorage.GetById(id);
-            var productViewModel = new ProductViewModel
-            {
-                Id = product.Id,
-                Name = product.Name,
-                Cost = product.Cost,
-                Description = product.Description,
-                PhotoPath = product.PhotoPath,
-            };
+            var productViewModel = product.ToProductViewModel();            
             return View(productViewModel);
         }
         [HttpPost]
@@ -63,13 +56,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             {
                 return View(productViewModel);
             }
-            var productDb = new Product
-            {
-                Id = productViewModel.Id,
-                Name = productViewModel.Name,
-                Cost = productViewModel.Cost,
-                Description = productViewModel.Description,
-            };
+            var productDb = productViewModel.ToProductDbModel();            
             _productsStorage.Update(productDb);
             return RedirectToAction(nameof(Index));
         }
