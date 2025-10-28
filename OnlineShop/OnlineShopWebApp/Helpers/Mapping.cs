@@ -5,7 +5,7 @@ namespace OnlineShopWebApp.Helpers
 {
     public static class Mapping
     {
-        public static List<ProductViewModel> ToProductViewModels(List<Product> products)
+        public static List<ProductViewModel> ToProductViewModels(this List<Product> products)
         {
             var productsViewModel = new List<ProductViewModel>();
             foreach (var product in products)
@@ -14,7 +14,7 @@ namespace OnlineShopWebApp.Helpers
             }
             return productsViewModel;
         }
-        public static ProductViewModel ToProductViewModel(Product product)
+        public static ProductViewModel ToProductViewModel(this Product product)
          {
             return new ProductViewModel
             {
@@ -26,7 +26,7 @@ namespace OnlineShopWebApp.Helpers
             };
         }
 
-        public static CartViewModel ToCartViewModel(Cart cart)
+        public static CartViewModel ToCartViewModel(this Cart cart)
         {
             if (cart == null)
             {
@@ -39,7 +39,7 @@ namespace OnlineShopWebApp.Helpers
                 Items = ToCartItemViewModels(cart.Items)
             };
         }
-        private static List<CartItemViewModel> ToCartItemViewModels(List<CartItem> cartDbItems)
+        private static List<CartItemViewModel> ToCartItemViewModels(this List<CartItem> cartDbItems)
         {
             var cartItems = new List<CartItemViewModel>();
             foreach (var cartDbItem in cartDbItems)
@@ -54,7 +54,7 @@ namespace OnlineShopWebApp.Helpers
             }
             return cartItems;
         }
-        public static Product ToProductDbModel(ProductViewModel productViewModel)
+        public static Product ToProductDbModel(this ProductViewModel productViewModel)
         {
             return new Product
             {                
