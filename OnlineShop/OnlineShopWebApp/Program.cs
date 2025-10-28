@@ -6,7 +6,6 @@ using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
 
-
 namespace OnlineShopWebApp
 {
     public class Program

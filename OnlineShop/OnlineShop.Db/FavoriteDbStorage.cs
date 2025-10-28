@@ -1,66 +1,60 @@
 ﻿
 
+using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db.Models;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace OnlineShop.Db
 {
     public class FavoriteDbStorage : IFavoriteStorage
     {
-        private static List<FavoriteViewModel> _favorites = new List<FavoriteViewModel>();
-        public FavoriteViewModel? GetById(string userId)
+        private readonly DatabaseContext _databaseContext;
+        public FavoriteDbStorage(DatabaseContext databaseContext)
         {
-            return _favorites.FirstOrDefault(x => x.UserId == userId);
+            _databaseContext = databaseContext;
         }
-        public void Add(ProductViewModel product, string userId)
+        public List<Product> GetById(string userId)
         {
-            var favoriteExists = GetById(userId);
-            if (favoriteExists == null)
-            {
-                var favorite = new FavoriteViewModel()
+            return _databaseContext.Favorites
+                .Where(x => x.UserId == userId)
+                .Include(x => x.Product)
+                .Select(x => x.Product)
+                .ToList();                
+        }
+        public void Add(Product product, string userId)
+        {
+            var existsProduct = _databaseContext.Favorites
+                .FirstOrDefault(x => x.UserId == userId && x.Product.Id == product.Id);
+            if (existsProduct == null)
+            {                
+                _databaseContext.Favorites.Add(new Favorite()
                 {
-                    
                     UserId = userId,
-                    Items = new List<ProductViewModel> { product }
-                };
-                _favorites.Add(favorite);
-            }
-            else
-            {
-                var existinigFavoriteItem = favoriteExists.Items.FirstOrDefault(x => x.Id == product.Id);
-                if (existinigFavoriteItem == null)
-                {
-                    favoriteExists.Items.Add(product);
-                }
-            }
+                    Product = product
+                });
+                _databaseContext.SaveChanges();
+            }           
         }
         public void Clear(string userId)
         {
             var favoriteExists = GetById(userId);
             if (favoriteExists != null)
             {
-                _favorites.Remove(favoriteExists);
+                _databaseContext.Favorites.Remove(favoriteExists);
+                _databaseContext.SaveChanges();
             }
         }
 
         public void Delete(int productId, string userId)
         {
             var existingFavorite = GetById(userId);
-            var existingFavoriteItem = existingFavorite.Items.FirstOrDefault(x => x.Id == productId);
+            var existingFavoriteItem = existingFavorite.Product.Id == productId;
             if (existingFavoriteItem != null)
             {
-                existingFavorite?.Items.Remove(existingFavoriteItem);
-            }
-           
-        }
-
-        Favorite IFavoriteStorage.GetById(string userId)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void Add(Product product, string userId)
-        {
-            throw new System.NotImplementedException();
-        }
+                _databaseContext.Favorites.Remove(existingFavorite);
+                _databaseContext.SaveChanges();
+            }           
+        }        
     }
 }
