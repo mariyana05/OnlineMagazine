@@ -28,7 +28,7 @@ namespace OnlineShopWebApp.Controllers
 
             var products = _productsStorage.Search(query);
 
-            return View(products);
+            return View(products.ToProductViewModels());
         }
     }
 }
