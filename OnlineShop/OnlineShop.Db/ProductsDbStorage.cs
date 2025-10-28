@@ -61,7 +61,7 @@ namespace OnlineShop.Db.Models
             {
                 return new List<Product>();
             }
-            var filtered = products.Where(product => product.Name != null && product.Name.Contains(text, StringComparison.OrdinalIgnoreCase));
+            var filtered = products.Where(product => product.Name.Contains(text, StringComparison.OrdinalIgnoreCase));
             return filtered.ToList();
         }
     }
