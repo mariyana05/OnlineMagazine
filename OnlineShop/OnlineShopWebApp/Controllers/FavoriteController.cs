@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShop.Db;
 using OnlineShop.Db.Models;
-using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
@@ -11,31 +10,37 @@ namespace OnlineShopWebApp.Controllers
         
         private readonly IProductsStorage _productsStorage;
         private readonly IUsersStorage _usersStorage;
-        private readonly IFavoritesStorage _favoritesStorage;
-        public FavoriteController (IProductsStorage productsStorage, IUsersStorage usersStorage, IFavoritesStorage favoritesStorage)
+        private readonly IFavoriteStorage _favoriteStorage;
+        public FavoriteController (IProductsStorage productsStorage, IUsersStorage usersStorage, IFavoriteStorage favoriteStorage)
         {
             _productsStorage = productsStorage;
             _usersStorage = usersStorage;
-            _favoritesStorage = favoritesStorage;
+            _favoriteStorage = favoriteStorage;
         }
-
         public IActionResult Index()
         {
-            var favorite = _favoritesStorage.GetById(Constants.UserId);
-            return View(favorite);
+            var products = _favoriteStorage.GetById(Constants.UserId);
+            return View(products.ToProductViewModels());
         }
+           
         public IActionResult Add(int productId)
         {
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                //_favoritesStorage.Add(product, Constants.UserId);
+                _favoriteStorage.Add(product, Constants.UserId);
             }
             return RedirectToAction(nameof(Index));
         }
         public IActionResult Delete(int productId)
         {
-            _favoritesStorage.Delete(productId, Constants.UserId);
+            _favoriteStorage.Delete(productId, Constants.UserId);
+            return RedirectToAction(nameof(Index));
+        }
+
+        public IActionResult Clear(string userId)
+        {
+            _favoriteStorage.Clear(Constants.UserId);
             return RedirectToAction(nameof(Index));
         }
     }

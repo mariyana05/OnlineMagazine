@@ -1,12 +1,10 @@
-﻿
+﻿using System.Collections.Generic;
 
-using OnlineShop.Db.Models;
-
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public interface IFavoriteStorage
     {
-        Favorite GetById(string userId);
+        List<Product> GetById(string userId);
         void Add(Product product, string userId);
         void Clear (string userId);
         void Delete(int productId, string userId);

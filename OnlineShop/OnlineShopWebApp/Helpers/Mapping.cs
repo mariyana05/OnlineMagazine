@@ -1,6 +1,5 @@
 ﻿using OnlineShop.Db.Models;
 using OnlineShopWebApp.Models;
-
 namespace OnlineShopWebApp.Helpers
 {
     public static class Mapping
