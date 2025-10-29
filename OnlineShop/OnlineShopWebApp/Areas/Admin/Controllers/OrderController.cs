@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db.Models;
 
-
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
     [Area("Admin")]
@@ -16,7 +15,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Index()
         {
             var orders = _ordersStorage.GetAll();
-            return View(orders);
+            return View(orders.ToOrderDbModels());
         }
         public IActionResult Details(Guid id)
         {

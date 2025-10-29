@@ -98,6 +98,34 @@ namespace OnlineShopWebApp.Helpers
                 Items = orderViewModel.Items.ToCartItemDbModels()               
             };
         }
+        public static List<Order> ToOrderDbModels(this List<OrderViewModel> orderViewModels)
+        {
+            var orderDbModels = new List<Order>();
+            foreach (var orderViewModel in orderViewModels)
+            {
+                var orderDb = new Order
+                {
+                    UserId = orderViewModel.UserId,
+                    Items = orderViewModel.Items.ToCartItemDbModels()
+                };
+                orderDbModels.Add(orderDb);
+            }
+            return orderDbModels;
+        }
+        public static List<OrderViewModel> ToOrderViewModels(this List<Order> orderDbModels)
+        {
+            var orderViewModels = new List<OrderViewModel>();
+            foreach (var orderDbModel in orderDbModels)
+            {
+                var orderViewModel = new OrderViewModel
+                {
+                    UserId = orderDbModel.UserId,
+                    Items = orderDbModel.Items.ToCartItemViewModels()
+                };
+                orderViewModels.Add(orderViewModel);
+            }
+            return orderViewModels;
+        }
         public static OrderViewModel ToOrderViewModelModel(this Order orderDbModel)
         {
             return new OrderViewModel
