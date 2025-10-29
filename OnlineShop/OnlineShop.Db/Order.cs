@@ -17,5 +17,10 @@ namespace OnlineShop.Db.Models
         public DateTime CreationDateTime { get; set; } 
         
         public OrderStatus Status { get; set; }
+        public Order()
+        {
+            Status = OrderStatus.Created;
+            CreationDateTime = DateTime.Now;
+        }
     }
 }

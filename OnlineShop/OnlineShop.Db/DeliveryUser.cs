@@ -10,7 +10,7 @@ namespace OnlineShop.Db.Models
         public string Address {  get; set; }
         public string Phone { get; set; }        
         //[DateRange]
-        public DateTime Date {  get; set; }        
+        public DateTime Date {  get; set; } = DateTime.Now;       
         public string? Comment { get; set; }
     }
 }
