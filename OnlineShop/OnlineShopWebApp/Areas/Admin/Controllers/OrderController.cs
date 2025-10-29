@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Interface;
-using OnlineShopWebApp.Models;
+using OnlineShop.Db.Models;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -25,7 +24,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             return View(order);
         }
         [HttpPost]
-        public IActionResult UpdateStatus(Guid id, OrderStatusViewModel status)
+        public IActionResult UpdateStatus(Guid id, OrderStatus status)
         {
             _ordersStorage.UpdateStatus(id, status);
             return RedirectToAction(nameof(Index));

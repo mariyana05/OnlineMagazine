@@ -19,36 +19,32 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
-            var cartViewModel = Mapping.ToCartViewModel(cart);
-            var order = new OrderViewModel()
+            var cartViewModel = cart.ToCartViewModel();
+            var orderViewModel = new OrderViewModel()
             {
                 Items = cartViewModel?.Items,
             };
-            return View(order);
+            return View(orderViewModel);
         }
         [HttpPost]
-        public IActionResult Buy(OrderViewModel order)
+        public IActionResult Buy(OrderViewModel orderViewModel)
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
             if (cart == null)
             {
-                return View(nameof(Index), order);
+                return View(nameof(Index), orderViewModel);
             }
-            var cartViewModel = Mapping.ToCartViewModel(cart);
-            order.Items = cartViewModel.Items.Select(item => new CartItemViewModel
-            {
-                Id = item.Id,
-                Product = item.Product,
-                Quantity = item.Quantity,
-            }).ToList();
-            order.UserId = Constants.UserId;
+            var cartViewModel = cart.ToCartViewModel();
+            orderViewModel.Items = cartViewModel.Items;
+            orderViewModel.UserId = Constants.UserId;
 
             if (!ModelState.IsValid)
             {
-                return View(nameof(Index), order);
+                return View(nameof(Index), orderViewModel);
             }
 
-            _ordersStorage.Buy(order);
+            _ordersStorage.Buy(orderViewModel.ToOrderDbModel());
+
             _cartsStorage.Clear(Constants.UserId);
 
             return RedirectToAction(nameof(OrderEnd));

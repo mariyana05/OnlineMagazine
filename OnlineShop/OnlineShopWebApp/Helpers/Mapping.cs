@@ -14,7 +14,7 @@ namespace OnlineShopWebApp.Helpers
             return productsViewModel;
         }
         public static ProductViewModel ToProductViewModel(this Product product)
-         {
+        {
             return new ProductViewModel
             {
                 Id = product.Id,
@@ -24,7 +24,6 @@ namespace OnlineShopWebApp.Helpers
                 PhotoPath = product.PhotoPath,
             };
         }
-
         public static CartViewModel ToCartViewModel(this Cart cart)
         {
             if (cart == null)
@@ -53,16 +52,61 @@ namespace OnlineShopWebApp.Helpers
             }
             return cartItems;
         }
+        public static Cart ToCartDbModel(this CartViewModel cartViewModel)
+        {
+            if (cartViewModel == null)
+            {
+                return null;
+            }
+            return new Cart
+            {
+                Id = cartViewModel.Id,
+                UserId = cartViewModel.UserId,
+                Items = ToCartItemDbModels(cartViewModel.Items)
+            };
+        }
+        private static List<CartItem> ToCartItemDbModels(this List<CartItemViewModel> cartViewModelItems)
+        {
+            var cartDbItems = new List<CartItem>();
+            foreach (var cartViewModelItem in cartViewModelItems)
+            {
+                var cartDbItem = new CartItem
+                {
+                    Id = cartViewModelItem.Id,
+                    Quantity = cartViewModelItem.Quantity,
+                    Product = ToProductDbModel(cartViewModelItem.Product)
+                };
+                cartDbItems.Add(cartDbItem);
+            }
+            return cartDbItems;
+        }
         public static Product ToProductDbModel(this ProductViewModel productViewModel)
         {
             return new Product
-            {                
+            {
                 Name = productViewModel.Name,
                 Cost = productViewModel.Cost,
                 Description = productViewModel.Description,
                 PhotoPath = productViewModel.PhotoPath,
             };
         }
-      
+        public static Order ToOrderDbModel(this OrderViewModel orderViewModel)
+        {
+            return new Order
+            {
+                UserId = orderViewModel.UserId,
+                Items = orderViewModel.Items.ToCartItemDbModels()               
+            };
+        }
+        public static OrderViewModel ToOrderViewModelModel(this Order orderDbModel)
+        {
+            return new OrderViewModel
+            {
+                UserId = orderDbModel.UserId,
+                Items = orderDbModel.Items.ToCartItemViewModels()
+            };
+        }
     }
+
+
 }
