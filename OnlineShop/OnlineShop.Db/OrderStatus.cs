@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public enum OrderStatus
     {

@@ -1,5 +1,8 @@
 ﻿
-namespace OnlineShop.Db
+using System;
+using System.Collections.Generic;
+
+namespace OnlineShop.Db.Models
 {
     public interface IOrdersStorage
     {       

@@ -3,7 +3,7 @@ using OnlineShopWebApp.Helpers;
 
 namespace OnlineShopWebApp.Models
 {
-    public class DeliveryUser
+    public class DeliveryUserViewModel
     {        
         public Guid Id { get; set; }
         [Required(ErrorMessage =("Не указана фамилия покупателя"))]

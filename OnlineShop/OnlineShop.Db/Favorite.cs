@@ -1,7 +1,6 @@
-﻿using OnlineShop.Db.Models;
-using System;
+﻿using System;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public class Favorite
     {

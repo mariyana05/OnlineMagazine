@@ -15,7 +15,7 @@ namespace OnlineShopWebApp.Models
         public List<CartItemViewModel> Items { get; set; }
 
         [Required]
-        public DeliveryUser DeliveryUser { get; set; }
+        public DeliveryUserViewModel DeliveryUser { get; set; }
 
         [ValidateNever]
         public DateTime CreationDateTime { get; set; }

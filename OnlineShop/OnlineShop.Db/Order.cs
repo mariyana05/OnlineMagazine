@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 
 {
     public class Order
