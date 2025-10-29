@@ -20,14 +20,14 @@ namespace OnlineShopWebApp.Controllers
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
             var cartViewModel = Mapping.ToCartViewModel(cart);
-            var order = new Order()
+            var order = new OrderViewModel()
             {
                 Items = cartViewModel?.Items,
             };
             return View(order);
         }
         [HttpPost]
-        public IActionResult Buy(Order order)
+        public IActionResult Buy(OrderViewModel order)
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
             if (cart == null)

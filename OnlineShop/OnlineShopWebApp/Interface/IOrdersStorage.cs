@@ -5,9 +5,9 @@ namespace OnlineShopWebApp.Interface
 {
     public interface IOrdersStorage
     {       
-        void Buy(Order order);
-        Order? GetById(Guid orderId);
-        List<Order> GetAll();
-        void UpdateStatus(Guid orderId, OrderStatus status);
+        void Buy(OrderViewModel order);
+        OrderViewModel? GetById(Guid orderId);
+        List<OrderViewModel> GetAll();
+        void UpdateStatus(Guid orderId, OrderStatusViewModel status);
     }
 }

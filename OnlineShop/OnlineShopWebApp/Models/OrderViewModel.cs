@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 namespace OnlineShopWebApp.Models
 
 {
-    public class Order
+    public class OrderViewModel
     {
         public Guid Id { get; set; }
 
@@ -24,6 +24,6 @@ namespace OnlineShopWebApp.Models
 
         public int? ItemsQuantity => Items?.Sum(item => item.Quantity);
 
-        public OrderStatus Status { get; set; }
+        public OrderStatusViewModel Status { get; set; }
     }
 }

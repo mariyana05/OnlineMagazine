@@ -25,7 +25,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             return View(order);
         }
         [HttpPost]
-        public IActionResult UpdateStatus(Guid id, OrderStatus status)
+        public IActionResult UpdateStatus(Guid id, OrderStatusViewModel status)
         {
             _ordersStorage.UpdateStatus(id, status);
             return RedirectToAction(nameof(Index));
