@@ -22,7 +22,7 @@ namespace OnlineShopWebApp.Controllers
             var products = _favoriteStorage.GetById(Constants.UserId);
             return View(products.ToProductViewModels());
         }
-           
+
         public IActionResult Add(int productId)
         {
             var product = _productsStorage.GetById(productId);

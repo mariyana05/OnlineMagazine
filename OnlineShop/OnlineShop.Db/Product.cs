@@ -10,6 +10,7 @@ namespace OnlineShop.Db.Models
         public string Description { get; set; }
         public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";
         public List<CartItem> CartItems {get; set;}
+       
         public Product() 
         { 
             CartItems = new List<CartItem>();
