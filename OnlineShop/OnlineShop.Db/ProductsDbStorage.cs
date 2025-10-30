@@ -48,6 +48,7 @@ namespace OnlineShop.Db.Models
             var updatingProduct = GetById(product.Id);
             if (updatingProduct != null)
             {
+                updatingProduct.Id = product.Id;
                 updatingProduct.Name = product.Name;
                 updatingProduct.Cost = product.Cost;
                 updatingProduct.Description = product.Description;

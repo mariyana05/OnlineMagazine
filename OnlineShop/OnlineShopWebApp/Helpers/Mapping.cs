@@ -84,11 +84,13 @@ namespace OnlineShopWebApp.Helpers
         {
             return new Product
             {
+                Id = productViewModel.Id,
                 Name = productViewModel.Name,
                 Cost = productViewModel.Cost,
                 Description = productViewModel.Description,
                 PhotoPath = productViewModel.PhotoPath,
-            };        }
+            };        
+        }
         public static Order ToOrderDbModel(this OrderViewModel orderViewModel)
         {
             return new Order
@@ -130,7 +132,8 @@ namespace OnlineShopWebApp.Helpers
                 UserId = orderDbModel.UserId,
                 Items = orderDbModel.Items.ToCartItemViewModels(),
                 DeliveryUser = orderDbModel.DeliveryUser.ToDeliveryUserViewModelModel(),
-                CreationDateTime = orderDbModel.CreationDateTime
+                CreationDateTime = orderDbModel.CreationDateTime,
+                Status = (OrderStatusViewModel)(int)orderDbModel.Status
             };
         }
         public static DeliveryUser ToDeliveryUserDbModel(this DeliveryUserViewModel deliveryUserViewModel)
@@ -160,6 +163,5 @@ namespace OnlineShopWebApp.Helpers
             };
         }
     }
-
 
 }

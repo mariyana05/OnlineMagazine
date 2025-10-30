@@ -43,7 +43,9 @@ namespace OnlineShopWebApp.Models
             if (existingOrder != null)
             {
                 existingOrder.Status = status;
-            }
+                _databaseContext.SaveChanges();
+            }          
+            
         }        
 
     }
