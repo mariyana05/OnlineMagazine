@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
@@ -15,12 +16,12 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Index()
         {
             var orders = _ordersStorage.GetAll();
-            return View(orders.ToOrderDbModels());
+            return View(orders.ToOrderViewModels());
         }
         public IActionResult Details(Guid id)
         {
             var order = _ordersStorage.GetById(id);
-            return View(order);
+            return View(order.ToOrderViewModel());
         }
         [HttpPost]
         public IActionResult UpdateStatus(Guid id, OrderStatus status)

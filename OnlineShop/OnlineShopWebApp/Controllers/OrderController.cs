@@ -23,6 +23,7 @@ namespace OnlineShopWebApp.Controllers
             var orderViewModel = new OrderViewModel()
             {
                 Items = cartViewModel?.Items,
+                
             };
             return View(orderViewModel);
         }
@@ -30,20 +31,23 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Buy(OrderViewModel orderViewModel)
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
+            
             if (cart == null)
             {
                 return View(nameof(Index), orderViewModel);
             }
-            var cartViewModel = cart.ToCartViewModel();
-            orderViewModel.Items = cartViewModel.Items;
-            orderViewModel.UserId = Constants.UserId;
-
+           
             if (!ModelState.IsValid)
             {
                 return View(nameof(Index), orderViewModel);
             }
-
-            _ordersStorage.Buy(orderViewModel.ToOrderDbModel());
+            var order = new Order
+            {
+                DeliveryUser = orderViewModel.DeliveryUser.ToDeliveryUserDbModel(),
+                Items = cart.Items,
+                UserId = Constants.UserId
+            };
+            _ordersStorage.Buy(order);
 
             _cartsStorage.Clear(Constants.UserId);
 

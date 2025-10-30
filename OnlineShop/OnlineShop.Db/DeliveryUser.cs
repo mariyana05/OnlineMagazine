@@ -8,8 +8,7 @@ namespace OnlineShop.Db.Models
         public string SurName { get; set; }        
         public string Name { get; set; }
         public string Address {  get; set; }
-        public string Phone { get; set; }        
-        //[DateRange]
+        public string Phone { get; set; }             
         public DateTime Date {  get; set; } = DateTime.Now;       
         public string? Comment { get; set; }
     }

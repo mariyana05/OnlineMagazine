@@ -88,14 +88,14 @@ namespace OnlineShopWebApp.Helpers
                 Cost = productViewModel.Cost,
                 Description = productViewModel.Description,
                 PhotoPath = productViewModel.PhotoPath,
-            };
-        }
+            };        }
         public static Order ToOrderDbModel(this OrderViewModel orderViewModel)
         {
             return new Order
             {
                 UserId = orderViewModel.UserId,
-                Items = orderViewModel.Items.ToCartItemDbModels()               
+                Items = orderViewModel.Items.ToCartItemDbModels(),
+                DeliveryUser = orderViewModel.DeliveryUser.ToDeliveryUserDbModel()
             };
         }
         public static List<Order> ToOrderDbModels(this List<OrderViewModel> orderViewModels)
@@ -117,21 +117,46 @@ namespace OnlineShopWebApp.Helpers
             var orderViewModels = new List<OrderViewModel>();
             foreach (var orderDbModel in orderDbModels)
             {
-                var orderViewModel = new OrderViewModel
-                {
-                    UserId = orderDbModel.UserId,
-                    Items = orderDbModel.Items.ToCartItemViewModels()
-                };
+                var orderViewModel = orderDbModel.ToOrderViewModel();               
                 orderViewModels.Add(orderViewModel);
             }
             return orderViewModels;
         }
-        public static OrderViewModel ToOrderViewModelModel(this Order orderDbModel)
+        public static OrderViewModel ToOrderViewModel(this Order orderDbModel)
         {
             return new OrderViewModel
             {
+                Id = orderDbModel.Id,
                 UserId = orderDbModel.UserId,
-                Items = orderDbModel.Items.ToCartItemViewModels()
+                Items = orderDbModel.Items.ToCartItemViewModels(),
+                DeliveryUser = orderDbModel.DeliveryUser.ToDeliveryUserViewModelModel(),
+                CreationDateTime = orderDbModel.CreationDateTime
+            };
+        }
+        public static DeliveryUser ToDeliveryUserDbModel(this DeliveryUserViewModel deliveryUserViewModel)
+        {
+            return new DeliveryUser
+            {
+                Id = deliveryUserViewModel.Id,
+                Name = deliveryUserViewModel.Name,
+                SurName = deliveryUserViewModel.SurName,
+                Address = deliveryUserViewModel.Address,
+                Phone = deliveryUserViewModel.Phone,
+                Comment = deliveryUserViewModel.Comment,
+                Date = deliveryUserViewModel.Date
+            };            
+        }
+        public static DeliveryUserViewModel ToDeliveryUserViewModelModel(this DeliveryUser deliveryUserDbModel)
+        {
+            return new DeliveryUserViewModel
+            {
+                Id = deliveryUserDbModel.Id,
+                Name = deliveryUserDbModel.Name,
+                SurName = deliveryUserDbModel.SurName,
+                Address = deliveryUserDbModel.Address,
+                Phone = deliveryUserDbModel.Phone,
+                Comment = deliveryUserDbModel.Comment,
+                Date = deliveryUserDbModel.Date
             };
         }
     }
