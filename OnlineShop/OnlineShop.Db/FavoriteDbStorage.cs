@@ -17,7 +17,6 @@ namespace OnlineShop.Db
             return _databaseContext.Favorites
                 .Include(x => x.Products)
                 .FirstOrDefault(x => x.UserId == userId);
-
         }
         public void Add(Product product, string userId)
         {
@@ -46,10 +45,11 @@ namespace OnlineShop.Db
         public void Clear(string userId)
         {
             var favoriteExists = _databaseContext.Favorites
+                .Include (f => f.Products)
                 .FirstOrDefault(x => x.UserId == userId);
             if (favoriteExists != null)
             {
-                _databaseContext.Favorites.Remove(favoriteExists);
+                _databaseContext.Favorites.RemoveRange(favoriteExists);
                 _databaseContext.SaveChanges();
             }
         }
