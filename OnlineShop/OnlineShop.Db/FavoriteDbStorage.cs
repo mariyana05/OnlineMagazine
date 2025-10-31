@@ -46,10 +46,10 @@ namespace OnlineShop.Db
         public void Clear(string userId)
         {
             var favoriteExists = _databaseContext.Favorites
-                .Where(x => x.UserId == userId).ToList();    
+                .FirstOrDefault(x => x.UserId == userId);    
             if (favoriteExists != null)
             {
-                _databaseContext.Favorites.RemoveRange(favoriteExists);
+                _databaseContext.Favorites.Remove(favoriteExists);
                 _databaseContext.SaveChanges();
             }
         }
