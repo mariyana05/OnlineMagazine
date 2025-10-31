@@ -12,7 +12,7 @@ namespace OnlineShop.Db
         {
             _databaseContext = databaseContext;
         }
-        public Favorite GetById(string userId)
+        public Favorite? GetById(string userId)
         {
             return _databaseContext.Favorites
                 .Include(x => x.Products)
@@ -45,7 +45,7 @@ namespace OnlineShop.Db
         public void Clear(string userId)
         {
             var favoriteExists = _databaseContext.Favorites
-                .Include (f => f.Products)
+                .Include(f => f.Products)
                 .FirstOrDefault(x => x.UserId == userId);
             if (favoriteExists != null)
             {
