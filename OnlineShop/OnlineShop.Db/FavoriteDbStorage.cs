@@ -14,10 +14,10 @@ namespace OnlineShop.Db
         }
         public Favorite GetById(string userId)
         {
-            return _databaseContext.Favorites                
+            return _databaseContext.Favorites
                 .Include(x => x.Products)
-                .FirstOrDefault(x => x.UserId == userId);        
-                
+                .FirstOrDefault(x => x.UserId == userId);
+
         }
         public void Add(Product product, string userId)
         {
@@ -30,7 +30,7 @@ namespace OnlineShop.Db
                 {
                     UserId = userId,
                     Products = new List<Product>() { product }
-                });               
+                });
             }
             else
             {
@@ -46,22 +46,23 @@ namespace OnlineShop.Db
         public void Clear(string userId)
         {
             var favoriteExists = _databaseContext.Favorites
-                .FirstOrDefault(x => x.UserId == userId);    
+                .FirstOrDefault(x => x.UserId == userId);
             if (favoriteExists != null)
             {
                 _databaseContext.Favorites.Remove(favoriteExists);
                 _databaseContext.SaveChanges();
             }
         }
-
         public void Delete(int productId, string userId)
         {
             var existingFavorite = _databaseContext.Favorites
+                .Include(f => f.Products)
                 .FirstOrDefault(x => x.UserId == userId);
-
-            if (existingFavorite != null)
+            var productExists = existingFavorite.Products
+                 .FirstOrDefault(p => p.Id == productId);
+            if (productExists != null)
             {
-                _databaseContext.Favorites.Remove(existingFavorite);
+                existingFavorite.Products.Remove(productExists);
                 _databaseContext.SaveChanges();
             }
         }
