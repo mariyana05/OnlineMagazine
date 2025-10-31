@@ -22,16 +22,26 @@ namespace OnlineShop.Db
         public void Add(Product product, string userId)
         {
             var favoriteExists = _databaseContext.Favorites
-                .FirstOrDefault(x => x.UserId == userId && x.Product.Id == product.Id);
+                .Include(f => f.Products)
+                .FirstOrDefault(x => x.UserId == userId);
             if (favoriteExists == null)
             {
                 _databaseContext.Favorites.Add(new Favorite()
                 {
                     UserId = userId,
-                    Product = product
-                });
-                _databaseContext.SaveChanges();
+                    Products = new List<Product>() { product }
+                });               
             }
+            else
+            {
+                bool productExists = favoriteExists.Products
+                    .Any(p => p.Id == product.Id);
+                if (!productExists)
+                {
+                    favoriteExists.Products.Add(product);
+                }
+            }
+            _databaseContext.SaveChanges();
         }
         public void Clear(string userId)
         {
@@ -47,7 +57,7 @@ namespace OnlineShop.Db
         public void Delete(int productId, string userId)
         {
             var existingFavorite = _databaseContext.Favorites
-                .FirstOrDefault(x => x.UserId == userId && x.Product.Id == productId);
+                .FirstOrDefault(x => x.UserId == userId);
 
             if (existingFavorite != null)
             {
