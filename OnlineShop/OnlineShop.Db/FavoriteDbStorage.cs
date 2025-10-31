@@ -20,9 +20,7 @@ namespace OnlineShop.Db
         }
         public void Add(Product product, string userId)
         {
-            var favoriteExists = _databaseContext.Favorites
-                .Include(f => f.Products)
-                .FirstOrDefault(x => x.UserId == userId);
+            var favoriteExists = GetById(userId);
             if (favoriteExists == null)
             {
                 _databaseContext.Favorites.Add(new Favorite()
@@ -44,9 +42,7 @@ namespace OnlineShop.Db
         }
         public void Clear(string userId)
         {
-            var favoriteExists = _databaseContext.Favorites
-                .Include(f => f.Products)
-                .FirstOrDefault(x => x.UserId == userId);
+            var favoriteExists = GetById(userId);
             if (favoriteExists != null)
             {
                 _databaseContext.Favorites.RemoveRange(favoriteExists);
@@ -55,9 +51,7 @@ namespace OnlineShop.Db
         }
         public void Delete(int productId, string userId)
         {
-            var existingFavorite = _databaseContext.Favorites
-                .Include(f => f.Products)
-                .FirstOrDefault(x => x.UserId == userId);
+            var existingFavorite = GetById(userId);
             var productExists = existingFavorite.Products
                  .FirstOrDefault(p => p.Id == productId);
             if (productExists != null)
