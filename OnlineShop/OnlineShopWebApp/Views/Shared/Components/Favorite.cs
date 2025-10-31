@@ -7,20 +7,20 @@ namespace OnlineShopWebApp.Views.Shared.Components
     public class FavoriteViewComponent : ViewComponent
     {
         private readonly IFavoriteStorage _favoriteStorage;
+        private readonly IProductsStorage _productsStorage;
 
-        public FavoriteViewComponent(IFavoriteStorage favoriteStorage)
+        public FavoriteViewComponent(IFavoriteStorage favoriteStorage, IProductsStorage productsStorage)
         {
             _favoriteStorage = favoriteStorage;
+            _productsStorage = productsStorage;
         }
         public IViewComponentResult Invoke()
         {
             var favorite = _favoriteStorage.GetById(Constants.UserId);
 
-            //var favoriteViewModelProducts = favorite.Products.T;
+            var productCount = favorite?.Products.Count ?? 0;
 
-            //var productCount = cartViewModel?.Quantity ?? 0;
-
-            return View("Favorite", 4);
+            return View("Favorite", productCount);
 
         }
     }
