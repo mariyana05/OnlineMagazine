@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace OnlineShop.Db.Models
-
 {
     public class ProductsDbStorage : IProductsStorage
     {
