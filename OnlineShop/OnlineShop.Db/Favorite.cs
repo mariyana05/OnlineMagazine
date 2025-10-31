@@ -12,7 +12,6 @@ namespace OnlineShop.Db
         public Favorite()
         {
             Products = new List<Product>();
-        }
-        
+        }        
     }
 }
