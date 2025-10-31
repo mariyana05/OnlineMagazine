@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
-using OnlineShopWebApp.Interface;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
 
