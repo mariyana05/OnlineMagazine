@@ -16,12 +16,11 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
         {
             var cart = _cartsStorage.GetById(Constants.UserId);           
             
-            var cartViewModel = Mapping.ToCartViewModel(cart);
+            var cartViewModel = cart.ToCartViewModel();
            
             var productCount = cartViewModel?.Quantity ?? 0;
 
             return View("Cart", productCount);
-
         }
        
     }

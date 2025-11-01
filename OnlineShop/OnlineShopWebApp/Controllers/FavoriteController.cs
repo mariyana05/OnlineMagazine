@@ -19,10 +19,10 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Index()
         {
-            var products = _favoriteStorage.GetById(Constants.UserId);
-            return View(products.ToProductViewModels());
+            var favorite = _favoriteStorage.GetById(Constants.UserId);
+            return View(favorite?.Products.ToProductViewModels() ?? new List<ProductViewModel>());
         }
-           
+
         public IActionResult Add(int productId)
         {
             var product = _productsStorage.GetById(productId);

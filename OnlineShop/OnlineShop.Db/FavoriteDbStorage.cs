@@ -12,49 +12,53 @@ namespace OnlineShop.Db
         {
             _databaseContext = databaseContext;
         }
-        public List<Product> GetById(string userId)
+        public Favorite? GetById(string userId)
         {
             return _databaseContext.Favorites
-                .Where(x => x.UserId == userId)
-                .Include(x => x.Product)
-                .Select(x => x.Product)
-                .ToList();                
+                .Include(x => x.Products)
+                .FirstOrDefault(x => x.UserId == userId);
         }
         public void Add(Product product, string userId)
         {
-            var favoriteExists = _databaseContext.Favorites
-                .FirstOrDefault(x => x.UserId == userId && x.Product.Id == product.Id);
+            var favoriteExists = GetById(userId);
             if (favoriteExists == null)
-            {                
+            {
                 _databaseContext.Favorites.Add(new Favorite()
                 {
                     UserId = userId,
-                    Product = product
+                    Products = new List<Product>() { product }
                 });
-                _databaseContext.SaveChanges();
-            }           
+            }
+            else
+            {
+                bool productExists = favoriteExists.Products
+                    .Any(p => p.Id == product.Id);
+                if (!productExists)
+                {
+                    favoriteExists.Products.Add(product);
+                }
+            }
+            _databaseContext.SaveChanges();
         }
         public void Clear(string userId)
         {
-            var favoriteExists = _databaseContext.Favorites
-                .Where(x => x.UserId == userId).ToList();    
+            var favoriteExists = GetById(userId);
             if (favoriteExists != null)
             {
                 _databaseContext.Favorites.RemoveRange(favoriteExists);
                 _databaseContext.SaveChanges();
             }
         }
-
         public void Delete(int productId, string userId)
         {
-            var existingFavorite = _databaseContext.Favorites
-                .FirstOrDefault(x => x.UserId == userId && x.Product.Id == productId);
-            
-            if (existingFavorite != null)
+            var existingFavorite = GetById(userId);
+            var productExists = existingFavorite.Products
+                 .FirstOrDefault(p => p.Id == productId);
+            if (productExists != null)
             {
-                _databaseContext.Favorites.Remove(existingFavorite);
+                existingFavorite.Products.Remove(productExists);
                 _databaseContext.SaveChanges();
-            }           
-        }        
+            }
+        }
     }
 }
