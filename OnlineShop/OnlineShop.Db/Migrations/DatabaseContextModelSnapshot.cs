@@ -166,7 +166,7 @@ namespace OnlineShop.Db.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 2,
+                            Id = 1,
                             Cost = 100m,
                             Description = "Description1",
                             Name = "Product1",
@@ -174,7 +174,7 @@ namespace OnlineShop.Db.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 2,
                             Cost = 200m,
                             Description = "Description2",
                             Name = "Product2",
@@ -182,7 +182,7 @@ namespace OnlineShop.Db.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 3,
                             Cost = 300m,
                             Description = "Description3",
                             Name = "Product3",
