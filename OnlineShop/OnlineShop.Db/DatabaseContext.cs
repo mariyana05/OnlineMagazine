@@ -15,7 +15,14 @@ namespace OnlineShop.Db.Models
             : base(options)
         {
             Database.Migrate(); //создаем БД при первом обращении
-        }       
-
+        }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Product>().HasData(
+                new Product { Id = 1, Name = "Product1", Cost = 100, Description = "Description1" },
+                new Product { Id = 2, Name = "Product2", Cost = 200, Description = "Description2" },
+                new Product { Id = 3, Name = "Product3", Cost = 300, Description = "Description3" }
+            );
+        }
     }
 }
