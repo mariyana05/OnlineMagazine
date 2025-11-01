@@ -162,6 +162,32 @@ namespace OnlineShop.Db.Migrations
                     b.HasIndex("FavoriteId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 2,
+                            Cost = 100m,
+                            Description = "Description1",
+                            Name = "Product1",
+                            PhotoPath = "/img/imgDoctor.jpg"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Cost = 200m,
+                            Description = "Description2",
+                            Name = "Product2",
+                            PhotoPath = "/img/imgDoctor.jpg"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Cost = 300m,
+                            Description = "Description3",
+                            Name = "Product3",
+                            PhotoPath = "/img/imgDoctor.jpg"
+                        });
                 });
 
             modelBuilder.Entity("OnlineShop.Db.Models.CartItem", b =>

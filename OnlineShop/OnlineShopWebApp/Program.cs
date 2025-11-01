@@ -48,6 +48,15 @@ namespace OnlineShopWebApp
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+            //app = builder.Build();
+
+            // Применяем миграции
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+                db.Database.Migrate();
+            }
+
 
             app.Run();
         }
