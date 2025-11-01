@@ -55,11 +55,7 @@ namespace OnlineShop.Db.Models
         }
         public List<Product> Search(string searchText)
         {
-            var products = GetAll();
-            if (products == null)
-            {
-                return new List<Product>();
-            }            
+            var products = GetAll();                      
             var filtered = _databaseContext.Products
                 .Where(p => EF.Functions.Like(p.Name, $"%{searchText}%"))
                 .ToList();
