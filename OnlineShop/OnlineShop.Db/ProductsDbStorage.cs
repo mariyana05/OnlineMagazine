@@ -55,15 +55,13 @@ namespace OnlineShop.Db.Models
                 _databaseContext.SaveChanges();
             }
         }
-        public List<Product> Search(string text)
+        public List<Product> Search(string searchText)
         {
             var products = GetAll();
-            if (products == null)
-            {
-                return new List<Product>();
-            }
-            var filtered = products.Where(product => product.Name.Contains(text, StringComparison.OrdinalIgnoreCase));
-            return filtered.ToList();
+            var filtered = _databaseContext.Products
+                .Where(p => EF.Functions.Like(p.Name, $"%{searchText}%"))
+                .ToList();
+            return filtered;
         }
     }
 }
