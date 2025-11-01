@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 
 namespace OnlineShop.Db.Models
 {
@@ -6,6 +7,7 @@ namespace OnlineShop.Db.Models
     {
         public int Id { get; set; }
         public string Name { get; set; }
+        [Precision(18, 2)]
         public decimal Cost { get; set; }
         public string Description { get; set; }
         public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";

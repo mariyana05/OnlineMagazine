@@ -14,7 +14,7 @@ namespace OnlineShop.Db.Models
         public DatabaseContext(DbContextOptions <DatabaseContext> options)
             : base(options)
         {
-            Database.EnsureCreated(); //создаем БД при первом обращении
+            Database.Migrate(); //создаем БД при первом обращении
         }       
 
     }
