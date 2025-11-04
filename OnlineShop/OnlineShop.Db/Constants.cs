@@ -1,4 +1,4 @@
-﻿namespace OnlineShop.Db.Models
+﻿namespace OnlineShop.Db
 {
     public static class Constants
     {

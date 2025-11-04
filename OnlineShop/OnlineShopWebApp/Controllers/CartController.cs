@@ -2,6 +2,7 @@
 using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
+using OnlineShop.Db;
 
 
 namespace OnlineShopWebApp.Controllers
