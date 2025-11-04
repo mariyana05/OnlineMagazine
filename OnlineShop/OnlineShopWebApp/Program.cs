@@ -85,6 +85,14 @@ namespace OnlineShopWebApp
                 var identityDb = scope.ServiceProvider.GetRequiredService<IdentityContext>();
                 identityDb.Database.Migrate();
             }
+            // Здесь добавляем инициализацию Identity
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                var userManager = services.GetRequiredService<UserManager<User>>();
+                var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+                IdentityInitializer.Initialize(userManager, roleManager);
+            }
 
             app.Run();
 
