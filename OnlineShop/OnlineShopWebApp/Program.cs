@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
@@ -17,10 +18,11 @@ namespace OnlineShopWebApp
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
-
+            // добавляем IdentityContext в качестве сервиса в приложении
             builder.Services.AddDbContext<IdentityContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
-
+            builder.Services.AddIdentity<User, IdentityRole>() //указываем тип пользователя
+               .AddEntityFrameworkStores<IdentityContext>(); // устанавливаем тип хранения
 
             builder.Host.UseSerilog((context, services, configuration) =>
             {
@@ -43,6 +45,9 @@ namespace OnlineShopWebApp
 
             app.UseHttpsRedirection();
             app.UseRouting();
+
+            app.UseAuthentication(); // подключение аутентификации
+            app.UseAuthorization(); // подключение авторизации
 
             app.MapStaticAssets();
             app.MapControllerRoute(
