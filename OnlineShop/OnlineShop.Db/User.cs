@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public class User : IdentityUser
     {

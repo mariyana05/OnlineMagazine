@@ -17,6 +17,11 @@ namespace OnlineShopWebApp
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
+
+            builder.Services.AddDbContext<IdentityContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
+
+
             builder.Host.UseSerilog((context, services, configuration) =>
             {
                 configuration
