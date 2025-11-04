@@ -24,6 +24,19 @@ namespace OnlineShopWebApp
             builder.Services.AddIdentity<User, IdentityRole>() //указываем тип пользовател€
                .AddEntityFrameworkStores<IdentityContext>(); // устанавливаем тип хранени€
 
+            // настройки кук
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.ExpireTimeSpan = TimeSpan.FromHours(8);
+                options.LoginPath = "/Account/Login";
+                options.LogoutPath = "/Account/Logout";
+                options.Cookie = new CookieBuilder
+                {
+                    IsEssential = true,
+                };
+
+            });
+
             builder.Host.UseSerilog((context, services, configuration) =>
             {
                 configuration
@@ -58,7 +71,7 @@ namespace OnlineShopWebApp
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
-            //app = builder.Build();
+            
 
             // ѕримен€ем миграции
             using (var scope = app.Services.CreateScope())
@@ -66,9 +79,16 @@ namespace OnlineShopWebApp
                 var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
                 db.Database.Migrate();
             }
-
+            // ѕримен€ем миграции дл€ IdentityContext
+            using (var scope = app.Services.CreateScope())
+            {
+                var identityDb = scope.ServiceProvider.GetRequiredService<IdentityContext>();
+                identityDb.Database.Migrate();
+            }
 
             app.Run();
+
+
         }
 
     }
