@@ -1,12 +1,13 @@
-﻿using OnlineShopWebApp.Models;
+﻿using System;
+using System.Collections.Generic;
 
-namespace OnlineShopWebApp.Interface
+namespace OnlineShop.Db.Models
 {
     public interface ICartsStorage
     {
         void Add(Product product, string userId);
         void Clear(string userId);
-        Cart? GetById(string userId);
+        Cart GetById(string userId);
         void Reduce(int productId, string userId);
     }
 

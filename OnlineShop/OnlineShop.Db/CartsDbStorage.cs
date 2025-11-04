@@ -1,39 +1,47 @@
-﻿using OnlineShopWebApp.Interface;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineShop.Db.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
-namespace OnlineShopWebApp.Models
-{    
-    public class InMemoryCartsStorage : ICartsStorage
+namespace OnlineShop.Db
+{
+    public class CartsDbStorage : ICartsStorage
     {
-        private List<Cart> _carts = new List<Cart> { };
-
-        public Cart? GetById(string userId)
+        private readonly DatabaseContext _databaseContext;
+        public CartsDbStorage(DatabaseContext databaseContext)
         {
-            return _carts.FirstOrDefault(cart => cart.UserId == userId);
+            _databaseContext = databaseContext;
+        }
+        public Cart GetById(string userId)
+        {
+            return _databaseContext.Carts
+                 .Include(x => x.Items)
+                 .ThenInclude(x => x.Product)                 
+                 .FirstOrDefault(cart => cart.UserId == userId);
         }
         public void Add(Product product, string userId)
         {
             var cartExists = GetById(userId);
             if (cartExists == null)
             {
-                cartExists = new Cart()
+                var newCart = new Cart()
                 {
-                    Id = Guid.NewGuid(),
                     UserId = userId,
                     Items = new List<CartItem>()
                     {
                         new CartItem()
-                        {
-                            Id = Guid.NewGuid(),
+                        {                           
                             Product = product,
                             Quantity = 1
                         }
                     }
                 };
-                _carts.Add(cartExists);
+                _databaseContext.Carts.Add(newCart);
             }
             else
             {
-                var cartItem = cartExists.Items.FirstOrDefault(item => item.Product.Id == product.Id);
+                var cartItem = _databaseContext.CartItems.FirstOrDefault(item => item.Product.Id == product.Id);
                 if (cartItem != null)
                 {
                     cartItem.Quantity += 1;
@@ -42,15 +50,14 @@ namespace OnlineShopWebApp.Models
                 {
                     cartExists.Items.Add(new CartItem
                     {
-                        Id = Guid.NewGuid(),
                         Product = product,
                         Quantity = 1
                     });
                 }
 
             }
-
-        }       
+            _databaseContext.SaveChanges();
+        }
         public void Reduce(int productId, string userId)
         {
             var cartExists = GetById(userId);
@@ -60,11 +67,13 @@ namespace OnlineShopWebApp.Models
             {
                 cartExists.Items.Remove(cartItem);
             }
+            _databaseContext.SaveChanges();
         }
         public void Clear(string userId)
         {
             var cartExists = GetById(userId);
-            cartExists.Items.Clear();
+            _databaseContext.Carts.Remove(cartExists);
+            _databaseContext.SaveChanges();
         }
 
     }

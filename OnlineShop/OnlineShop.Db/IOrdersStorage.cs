@@ -1,7 +1,8 @@
-﻿using OnlineShopWebApp.Areas.Admin.Models;
-using OnlineShopWebApp.Models;
+﻿
+using System;
+using System.Collections.Generic;
 
-namespace OnlineShopWebApp.Interface
+namespace OnlineShop.Db.Models
 {
     public interface IOrdersStorage
     {       

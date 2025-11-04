@@ -1,7 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using OnlineShop.Db;
+using OnlineShop.Db.Models;
+using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
-
 
 namespace OnlineShopWebApp
 {
@@ -9,23 +12,25 @@ namespace OnlineShopWebApp
     {
         public static void Main(string[] args)
         {
-            
-            var builder = WebApplication.CreateBuilder(args);
 
+            var builder = WebApplication.CreateBuilder(args);
+            // добавляем DatabaseContext в качестве сервиса в приложении
+            builder.Services.AddDbContext<DatabaseContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
             builder.Host.UseSerilog((context, services, configuration) =>
             {
                 configuration
                     .ReadFrom.Configuration(context.Configuration)
                     .Enrich.WithProperty("ApplicationName", "OnlineShopWebApp");
             });
-            
+
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddSingleton<IProductsStorage, InMemoryProductsStorage>();
-            builder.Services.AddSingleton<ICartsStorage, InMemoryCartsStorage>();
-            builder.Services.AddSingleton<IOrdersStorage, InMemoryOrdersStorage>();
+            builder.Services.AddTransient<IProductsStorage, ProductsDbStorage>();
+            builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
+            builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();
             builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();
-            builder.Services.AddSingleton<IFavoritesStorage, InMemoryFavoritesStorage>();
+            builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
             builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
 
             var app = builder.Build();
@@ -37,15 +42,24 @@ namespace OnlineShopWebApp
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "MyArea",
-                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"); 
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+            //app = builder.Build();
+
+            // Применяем миграции
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+                db.Database.Migrate();
+            }
+
 
             app.Run();
         }
-       
+
     }
 }

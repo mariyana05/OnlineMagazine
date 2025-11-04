@@ -1,4 +1,4 @@
-﻿@model Order
+﻿@model OrderViewModel
 @{
     ViewData["Title"] = "Детали заказа";
 }
@@ -14,9 +14,7 @@
         <form method="post">
 
             @if (Model != null)
-            {
-                <input type="hidden" name="Id" value="@Model.Id" />
-
+            {               
                 <table class="table table-responsive mb-5 caption-top">
                     <tr>
                         <td class="fw-bold border-end border-bottom border-dark">Заказ</td>
@@ -45,7 +43,7 @@
                                         <p>
                                             <select asp-for="@Model.Status"
                                                     class="form-select list-group-item-success w-50"
-                                                    asp-items="@Html.GetEnumSelectList<OrderStatus>()">
+                                                    asp-items="@Html.GetEnumSelectList<OrderStatusViewModel>()">
                                             </select>
                                         </p>
 

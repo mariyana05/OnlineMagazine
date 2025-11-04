@@ -1,0 +1,167 @@
+﻿using OnlineShop.Db.Models;
+using OnlineShopWebApp.Models;
+namespace OnlineShopWebApp.Helpers
+{
+    public static class Mapping
+    {
+        public static List<ProductViewModel> ToProductViewModels(this List<Product> products)
+        {
+            var productsViewModel = new List<ProductViewModel>();
+            foreach (var product in products)
+            {
+                productsViewModel.Add(ToProductViewModel(product));
+            }
+            return productsViewModel;
+        }
+        public static ProductViewModel ToProductViewModel(this Product product)
+        {
+            return new ProductViewModel
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Cost = product.Cost,
+                Description = product.Description,
+                PhotoPath = product.PhotoPath,
+            };
+        }
+        public static CartViewModel ToCartViewModel(this Cart cart)
+        {
+            if (cart == null)
+            {
+                return null;
+            }
+            return new CartViewModel
+            {
+                Id = cart.Id,
+                UserId = cart.UserId,
+                Items = ToCartItemViewModels(cart.Items)
+            };
+        }
+        private static List<CartItemViewModel> ToCartItemViewModels(this List<CartItem> cartDbItems)
+        {
+            var cartItems = new List<CartItemViewModel>();
+            foreach (var cartDbItem in cartDbItems)
+            {
+                var cartItem = new CartItemViewModel
+                {
+                    Id = cartDbItem.Id,
+                    Quantity = cartDbItem.Quantity,
+                    Product = ToProductViewModel(cartDbItem.Product)
+                };
+                cartItems.Add(cartItem);
+            }
+            return cartItems;
+        }
+        public static Cart ToCartDbModel(this CartViewModel cartViewModel)
+        {
+            if (cartViewModel == null)
+            {
+                return null;
+            }
+            return new Cart
+            {
+                Id = cartViewModel.Id,
+                UserId = cartViewModel.UserId,
+                Items = ToCartItemDbModels(cartViewModel.Items)
+            };
+        }
+        private static List<CartItem> ToCartItemDbModels(this List<CartItemViewModel> cartViewModelItems)
+        {
+            var cartDbItems = new List<CartItem>();
+            foreach (var cartViewModelItem in cartViewModelItems)
+            {
+                var cartDbItem = new CartItem
+                {
+                    Id = cartViewModelItem.Id,
+                    Quantity = cartViewModelItem.Quantity,
+                    Product = ToProductDbModel(cartViewModelItem.Product)
+                };
+                cartDbItems.Add(cartDbItem);
+            }
+            return cartDbItems;
+        }
+        public static Product ToProductDbModel(this ProductViewModel productViewModel)
+        {
+            return new Product
+            {
+                Id = productViewModel.Id,
+                Name = productViewModel.Name,
+                Cost = productViewModel.Cost,
+                Description = productViewModel.Description,
+                PhotoPath = productViewModel.PhotoPath,
+            };        
+        }
+        public static Order ToOrderDbModel(this OrderViewModel orderViewModel)
+        {
+            return new Order
+            {
+                UserId = orderViewModel.UserId,
+                Items = orderViewModel.Items.ToCartItemDbModels(),
+                DeliveryUser = orderViewModel.DeliveryUser.ToDeliveryUserDbModel()
+            };
+        }
+        public static List<Order> ToOrderDbModels(this List<OrderViewModel> orderViewModels)
+        {
+            var orderDbModels = new List<Order>();
+            foreach (var orderViewModel in orderViewModels)
+            {
+                var orderDb = new Order
+                {
+                    UserId = orderViewModel.UserId,
+                    Items = orderViewModel.Items.ToCartItemDbModels()
+                };
+                orderDbModels.Add(orderDb);
+            }
+            return orderDbModels;
+        }
+        public static List<OrderViewModel> ToOrderViewModels(this List<Order> orderDbModels)
+        {
+            var orderViewModels = new List<OrderViewModel>();
+            foreach (var orderDbModel in orderDbModels)
+            {
+                var orderViewModel = orderDbModel.ToOrderViewModel();               
+                orderViewModels.Add(orderViewModel);
+            }
+            return orderViewModels;
+        }
+        public static OrderViewModel ToOrderViewModel(this Order orderDbModel)
+        {
+            return new OrderViewModel
+            {
+                Id = orderDbModel.Id,
+                UserId = orderDbModel.UserId,
+                Items = orderDbModel.Items.ToCartItemViewModels(),
+                DeliveryUser = orderDbModel.DeliveryUser.ToDeliveryUserViewModelModel(),
+                CreationDateTime = orderDbModel.CreationDateTime,
+                Status = (OrderStatusViewModel)(int)orderDbModel.Status
+            };
+        }
+        public static DeliveryUser ToDeliveryUserDbModel(this DeliveryUserViewModel deliveryUserViewModel)
+        {
+            return new DeliveryUser
+            {
+                Id = deliveryUserViewModel.Id,
+                Name = deliveryUserViewModel.Name,
+                SurName = deliveryUserViewModel.SurName,
+                Address = deliveryUserViewModel.Address,
+                Phone = deliveryUserViewModel.Phone,
+                Comment = deliveryUserViewModel.Comment,
+                Date = deliveryUserViewModel.Date
+            };            
+        }
+        public static DeliveryUserViewModel ToDeliveryUserViewModelModel(this DeliveryUser deliveryUserDbModel)
+        {
+            return new DeliveryUserViewModel
+            {
+                Id = deliveryUserDbModel.Id,
+                Name = deliveryUserDbModel.Name,
+                SurName = deliveryUserDbModel.SurName,
+                Address = deliveryUserDbModel.Address,
+                Phone = deliveryUserDbModel.Phone,
+                Comment = deliveryUserDbModel.Comment,
+                Date = deliveryUserDbModel.Date
+            };
+        }
+    }
+
+}

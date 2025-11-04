@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
+
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
 {
@@ -12,45 +14,49 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             _productsStorage = productsStorage;
         }
-
         public IActionResult Index()
         {
-            var products = _productsStorage.GetAll();
-            return View(products);
+            var products = _productsStorage.GetAll();            
+           
+            return View(products.ToProductViewModels());            
         }
-
         public IActionResult Add()
         {
             return View();
         }
         [HttpPost]
-        public IActionResult Add(Product product)
+        public IActionResult Add(ProductViewModel productViewModel)
         {
             if (!ModelState.IsValid)
             {
-                return View(product);
+                return View(productViewModel);
             }
-            _productsStorage.Add(product);
+            var productDb = productViewModel.ToProductDbModel();           
+            _productsStorage.Add(productDb);
             return RedirectToAction(nameof(Index));
-        }
+        }       
+
+        [HttpPost] 
         public IActionResult Delete(int id)
         {
             _productsStorage.Delete(id);
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult UpDate(int id)
+        public IActionResult Update(int id)
         {
             var product = _productsStorage.GetById(id);
-            return View(product);
+            var productViewModel = product.ToProductViewModel();            
+            return View(productViewModel);
         }
         [HttpPost]
-        public IActionResult UpDate(Product product)
+        public IActionResult Update(ProductViewModel productViewModel)
         {
             if (!ModelState.IsValid)
             {
-                return View(product);
+                return View(productViewModel);
             }
-            _productsStorage.UpDate(product);
+            var productDb = productViewModel.ToProductDbModel();            
+            _productsStorage.Update(productDb);
             return RedirectToAction(nameof(Index));
         }
     }

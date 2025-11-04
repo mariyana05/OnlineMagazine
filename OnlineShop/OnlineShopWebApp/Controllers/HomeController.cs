@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Interface;
+using OnlineShop.Db;
+using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -13,7 +16,8 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var products = _productsStorage.GetAll();
-            return View(products);            
+            
+            return View(products.ToProductViewModels());            
         }
         public IActionResult Search(string query)
         {
@@ -24,7 +28,7 @@ namespace OnlineShopWebApp.Controllers
 
             var products = _productsStorage.Search(query);
 
-            return View(products);
+            return View(products.ToProductViewModels());
         }
     }
 }

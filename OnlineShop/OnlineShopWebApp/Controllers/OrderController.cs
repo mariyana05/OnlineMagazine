@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
-using OnlineShopWebApp.Interface;
+using OnlineShop.Db.Models;
+using OnlineShopWebApp.Helpers;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -17,34 +18,36 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
-            var order = new Order()
+            var cartViewModel = cart.ToCartViewModel();
+            var orderViewModel = new OrderViewModel()
             {
-                Items = cart?.Items,
+                Items = cartViewModel?.Items,
+                
             };
-            return View(order);
+            return View(orderViewModel);
         }
         [HttpPost]
-        public IActionResult Buy(Order order)
+        public IActionResult Buy(OrderViewModel orderViewModel)
         {
             var cart = _cartsStorage.GetById(Constants.UserId);
+            
             if (cart == null)
             {
-                return View(nameof(Index), order);
+                return View(nameof(Index), orderViewModel);
             }
-            order.Items = cart.Items.Select(item => new CartItem
-            {
-                Id = item.Id,
-                Product = item.Product,
-                Quantity = item.Quantity,
-            }).ToList();
-            order.UserId = Constants.UserId;
-
+           
             if (!ModelState.IsValid)
             {
-                return View(nameof(Index), order);
+                return View(nameof(Index), orderViewModel);
             }
-
+            var order = new Order
+            {
+                DeliveryUser = orderViewModel.DeliveryUser.ToDeliveryUserDbModel(),
+                Items = cart.Items,
+                UserId = Constants.UserId
+            };
             _ordersStorage.Buy(order);
+
             _cartsStorage.Clear(Constants.UserId);
 
             return RedirectToAction(nameof(OrderEnd));

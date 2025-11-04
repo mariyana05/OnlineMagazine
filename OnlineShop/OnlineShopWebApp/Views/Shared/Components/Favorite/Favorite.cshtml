@@ -1,0 +1,8 @@
+﻿@model int
+<a class="nav-link text-dark"
+   asp-area=""
+   asp-controller="Favorite"
+   asp-action="Index">
+    Избранное
+    <span class="badge translate-middle rounded-pull bg-success">@(Model != 0 ? @Model : "")</span>
+</a>
