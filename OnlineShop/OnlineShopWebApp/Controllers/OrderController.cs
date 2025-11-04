@@ -3,9 +3,12 @@ using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
 using OnlineShop.Db;
+using Microsoft.AspNetCore.Authorization;
 
 namespace OnlineShopWebApp.Controllers
 {
+    [Area(Constants.AdminRoleName)]
+    [Authorize(Roles = Constants.AdminRoleName)]
     public class OrderController : Controller
     {
         private readonly ICartsStorage _cartsStorage;

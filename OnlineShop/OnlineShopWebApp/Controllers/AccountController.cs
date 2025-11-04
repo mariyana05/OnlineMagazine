@@ -27,11 +27,7 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
         {
-            if (authorization.Login == authorization.Password)
-            {
-                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
-                return View("Index");
-            }            
+                   
             if (ModelState.IsValid)
             {
                 var result = _signInManager.PasswordSignInAsync(authorization.Login,
@@ -42,7 +38,7 @@ namespace OnlineShopWebApp.Controllers
                 }
                 else
                 {
-                    ModelState.AddModelError("", "Неверный пароль");
+                    ModelState.AddModelError("", "Неверный логин или пароль");
                 }
             }
             return View("Index");
