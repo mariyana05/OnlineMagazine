@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
+using OnlineShop.Db.Models;
+
 
 
 namespace OnlineShopWebApp.Controllers
@@ -7,9 +10,15 @@ namespace OnlineShopWebApp.Controllers
     public class AccountController : Controller
     {
         private readonly IUsersStorage _usersStorage;
-        public AccountController(IUsersStorage usersStorage)
+        private readonly UserManager<User> _userManager;
+        private readonly SignInManager<User> _signInManager;
+
+        public AccountController(IUsersStorage usersStorage, UserManager<User> userManager,
+            SignInManager<User> signInManager)
         {
             _usersStorage = usersStorage;
+            _userManager = userManager;
+            _signInManager = signInManager;
         }
         public IActionResult Index()
         {
@@ -22,22 +31,22 @@ namespace OnlineShopWebApp.Controllers
             {
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
                 return View("Index");
+            }            
+            if (ModelState.IsValid)
+            {
+                var result = _signInManager.PasswordSignInAsync(authorization.Login,
+                    authorization.Password, authorization.IsRememberMe, false).Result;
+                if (result.Succeeded)
+                {
+                    return RedirectToAction(nameof(Index), "Home");
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Неверный пароль");
+                }
             }
+            return View("Index");
             
-            var userAccount = _usersStorage.GetByName(authorization.Login);
-            if (userAccount == null)
-            {
-                ModelState.AddModelError("", "Такого пользователя не существует");
-                return View("Index");
-            }
-
-            if(authorization.Password != userAccount.Password)
-            {
-                ModelState.AddModelError("", "Неверный пароль");
-                return View("Index");
-            }           
-
-            return RedirectToAction (nameof(Index), "Home");
         }
 
     }

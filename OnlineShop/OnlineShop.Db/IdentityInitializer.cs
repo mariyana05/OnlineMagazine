@@ -1,10 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using OnlineShop.Db.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OnlineShop.Db
 {
@@ -14,16 +9,16 @@ namespace OnlineShop.Db
             RoleManager<IdentityRole> roleManager)
         {
             var adminEmail = "admin@gmail.com";
-            var password = "Aa123456";
-            if (roleManager.FindByIdAsync(Constants.AdminRoleName).Result == null)
+            var password = "_Aa123456";
+            if (roleManager.FindByNameAsync(Constants.AdminRoleName).Result == null)
             {
                 roleManager.CreateAsync(new IdentityRole(Constants.AdminRoleName)).Wait();
             }
-            if (roleManager.FindByIdAsync(Constants.UserRoleName).Result == null)
+            if (roleManager.FindByNameAsync(Constants.UserRoleName).Result == null)
             {
                 roleManager.CreateAsync(new IdentityRole(Constants.UserRoleName)).Wait();
             }
-            if (userManager.FindByIdAsync(adminEmail).Result == null)
+            if (userManager.FindByNameAsync(adminEmail).Result == null)
             {
                 var admin = new User { Email = adminEmail, UserName = adminEmail };
                 var result = userManager.CreateAsync(admin, password).Result;
