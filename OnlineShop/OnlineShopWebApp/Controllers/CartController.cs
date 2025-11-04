@@ -3,10 +3,12 @@ using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
 using OnlineShop.Db;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace OnlineShopWebApp.Controllers
 {
+    [Authorize]
     public class CartController : Controller
     {
         private readonly IProductsStorage _productsStorage;
