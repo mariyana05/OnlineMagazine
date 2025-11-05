@@ -28,7 +28,7 @@ namespace OnlineShopWebApp
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.ExpireTimeSpan = TimeSpan.FromHours(8);
-                options.LoginPath = "/Account/Login";
+                options.LoginPath = "/Account/Index";
                 options.LogoutPath = "/Account/Logout";
                 options.Cookie = new CookieBuilder
                 {

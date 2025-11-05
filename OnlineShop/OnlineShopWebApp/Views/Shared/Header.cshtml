@@ -19,17 +19,45 @@
                     <li class="nav-item">
                         @await Component.InvokeAsync("Cart")
                     </li>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item text-dark">
+                            @User.Identity.Name
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-controller="Account"
+                               asp-action="Logout">
+                                Выход
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-controller="Account"
+                               asp-action="Index">
+                                Вход
+                            </a>
+                        </li>
+                    }
+                    @if (User.IsInRole(Constants.AdminRoleName))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-area="Admin"
+                               asp-controller="Order"
+                               asp-action="Index">
+                               Администратор
+                            </a>
+                        </li>
+                    }
                     <li class="nav-item">
                         @await Component.InvokeAsync("Favorite")
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark"
-                           asp-area=""
-                           asp-controller="Account"
-                           asp-action="Index">
-                            Авторизация
-                        </a>
-                    </li>
+                    </li>                   
                     <li class="nav-item">
                         <a class="nav-link text-dark"
                            asp-area=""

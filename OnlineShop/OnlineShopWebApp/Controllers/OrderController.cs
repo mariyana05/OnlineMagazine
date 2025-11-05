@@ -7,8 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace OnlineShopWebApp.Controllers
 {
-    [Area(Constants.AdminRoleName)]
-    [Authorize(Roles = Constants.AdminRoleName)]
+   [Authorize]
     public class OrderController : Controller
     {
         private readonly ICartsStorage _cartsStorage;
