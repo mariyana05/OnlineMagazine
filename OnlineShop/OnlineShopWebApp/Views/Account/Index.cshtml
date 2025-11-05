@@ -40,7 +40,8 @@
     <div class="text-center m-3">
         <a class="btn text-decoration-underline"
            asp-controller="Registration"
-           asp-action="Registration">
+           asp-action="Registration"
+           asp-route-registration=@Model.ReturnUrl>            
             Регистрация нового пользователя
         </a>
     </div>
