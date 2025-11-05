@@ -57,10 +57,7 @@ namespace OnlineShopWebApp.Controllers
             }
             else
             {
-                foreach (var error in result.Errors)
-                {
-                    ModelState.AddModelError("", error.Description);
-                }
+                ModelState.AddModelError("", "Пароль должен быть сложнее");
                 return View("Index", registration);
             }
         }
