@@ -22,7 +22,7 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Index(string? returnUrl)
         {
-            return View(new Authorization() { ReturnUrl = returnUrl ?? "/"});
+            return View(new Authorization() { ReturnUrl = returnUrl ?? "/" });
         }
         public IActionResult Logout()
         {
@@ -32,24 +32,36 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
         {
-
-                   
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                var result = _signInManager.PasswordSignInAsync(authorization.Login,
-                    authorization.Password, authorization.IsRememberMe, false).Result;
-                if (result.Succeeded)
-                {
-                    return Redirect(authorization.ReturnUrl);
-                }
-                else
-                {
-                    ModelState.AddModelError("", "Неверный логин или пароль");
-                }
+                return View("Index", authorization);
             }
-            return View("Index");
-            
-        }
 
+            var user = _userManager.FindByNameAsync(authorization.Login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", "Такого пользователя не существует");
+                return View("Index", authorization);
+            }
+
+            if (!_userManager.CheckPasswordAsync(user, authorization.Password).Result)
+            {
+                ModelState.AddModelError("", "Неверный пароль");
+                return View("Index", authorization);
+            }
+
+            var result = _signInManager.PasswordSignInAsync(authorization.Login,
+                authorization.Password, authorization.IsRememberMe, false).Result;
+            if (result.Succeeded)
+            {
+                return Redirect(authorization.ReturnUrl);
+            }
+            else
+            {
+                ModelState.AddModelError("", "Неверный логин или пароль");
+                return View("Index", authorization);
+            }
+
+        }
     }
 }

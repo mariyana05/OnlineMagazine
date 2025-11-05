@@ -29,6 +29,10 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Registration(Registration registration)
         {
+            if (!ModelState.IsValid)
+            {
+                return View("Index", registration);
+            }
             if (registration.Login == registration.Password)
             {
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
