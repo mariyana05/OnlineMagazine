@@ -10,6 +10,8 @@ namespace OnlineShop.Db
         {
             var adminEmail = "admin@gmail.com";
             var password = "_Aa123456";
+            var userEmail = "user@gmail.com";
+            var userpassword = "_Aa123456";
             if (roleManager.FindByNameAsync(Constants.AdminRoleName).Result == null)
             {
                 roleManager.CreateAsync(new IdentityRole(Constants.AdminRoleName)).Wait();
@@ -25,6 +27,15 @@ namespace OnlineShop.Db
                 if (result.Succeeded)
                 {
                     userManager.AddToRoleAsync(admin, Constants.AdminRoleName).Wait();  
+                }
+            }
+            if (userManager.FindByNameAsync(userEmail).Result == null)
+            {
+                var user = new User { Email = userEmail, UserName = userEmail };
+                var result = userManager.CreateAsync(user, userpassword).Result;
+                if (result.Succeeded)
+                {
+                    userManager.AddToRoleAsync(user, Constants.UserRoleName).Wait();
                 }
             }
         }
