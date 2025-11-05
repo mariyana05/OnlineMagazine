@@ -33,27 +33,36 @@ namespace OnlineShopWebApp.Controllers
             {
                 return View("Index", registration);
             }
+
             if (registration.Login == registration.Password)
             {
-                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
-                return View("Index");
+                ModelState.AddModelError("Password", "Имя и пароль не должны совпадать");
+                return View("Index", registration);
             }
+
             if (_userManager.FindByNameAsync(registration.Login).Result != null)
             {
-                ModelState.AddModelError("", "Пользователь с таким именем уже существует");
-                return View("Index");
-            }           
-            if (ModelState.IsValid)
-            {
-                User user = new User() { Email = registration.Login, UserName = registration.Login };
-                var result = _userManager.CreateAsync(user, registration.Password).Result;
-                if (result.Succeeded)
-                {
-                    _userManager.AddToRoleAsync(user, Constants.UserRoleName).Wait();
-                    _signInManager.SignInAsync(user, false).Wait();
-                }                
+                ModelState.AddModelError("Login", "Пользователь с таким именем уже существует");
+                return View("Index", registration);
             }
-            return Redirect(registration.ReturnUrl);
+
+            User user = new User() { Email = registration.Login, UserName = registration.Login };
+            var result = _userManager.CreateAsync(user, registration.Password).Result;
+
+            if (result.Succeeded)
+            {
+                _userManager.AddToRoleAsync(user, Constants.UserRoleName).Wait();
+                _signInManager.SignInAsync(user, false).Wait();
+                return Redirect(registration.ReturnUrl);
+            }
+            else
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return View("Index", registration);
+            }
         }
     }
 }
