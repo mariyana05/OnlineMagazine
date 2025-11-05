@@ -24,6 +24,11 @@ namespace OnlineShopWebApp.Controllers
         {
             return View();
         }
+        public IActionResult Logout()
+        {
+            _signInManager.SignOutAsync().Wait();
+            return RedirectToAction(nameof(Index));
+        }
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
         {
