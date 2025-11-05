@@ -32,7 +32,19 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
         {
-                   
+            var user = _userManager.FindByNameAsync(authorization.Login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", "Такого пользователя не существует");
+                return View("Index");
+            }
+
+            if (!_userManager.CheckPasswordAsync(user, authorization.Password).Result)
+            {
+                ModelState.AddModelError("", "Неверный пароль");
+                return View("Index");
+            }
+
             if (ModelState.IsValid)
             {
                 var result = _signInManager.PasswordSignInAsync(authorization.Login,
