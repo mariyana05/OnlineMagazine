@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
@@ -23,7 +24,7 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Index(string? returnUrl)
         {
-            return View(new Registration(){ ReturnUrl = returnUrl ?? "/"});
+            return View(new Registration() { ReturnUrl = returnUrl ?? "/" });
         }
         [HttpPost]
         public IActionResult Registration(Registration registration)
@@ -33,18 +34,22 @@ namespace OnlineShopWebApp.Controllers
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
                 return View("Index");
             }
-            var userExist = _usersStorage.GetByName(registration.Login);
-            if (userExist != null)
+            if (_userManager.FindByNameAsync(registration.Login).Result != null)
             {
                 ModelState.AddModelError("", "Пользователь с таким именем уже существует");
                 return View("Index");
-            }
+            }           
             if (ModelState.IsValid)
             {
-                var result = _signInManager.PasswordSignInAsync(authorization.Login,
-                    authorization.Password, authorization.IsRememberMe, false).Result;
+                User user = new User() { Email = registration.Login, UserName = registration.Login };
+                var result = _userManager.CreateAsync(user, registration.Password).Result;
+                if (result.Succeeded)
+                {
+                    _userManager.AddToRoleAsync(user, Constants.UserRoleName).Wait();
+                    _signInManager.SignInAsync(user, false).Wait();
+                }                
             }
-            return Redirect(registration.ReturnUrl);            
+            return Redirect(registration.ReturnUrl);
         }
     }
 }
