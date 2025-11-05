@@ -36,13 +36,13 @@ namespace OnlineShopWebApp.Controllers
             if (user == null)
             {
                 ModelState.AddModelError("", "Такого пользователя не существует");
-                return View("Index");
+                return View("Index", authorization);
             }
 
             if (!_userManager.CheckPasswordAsync(user, authorization.Password).Result)
             {
                 ModelState.AddModelError("", "Неверный пароль");
-                return View("Index");
+                return View("Index", authorization);
             }
 
             if (ModelState.IsValid)
