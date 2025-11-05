@@ -32,6 +32,11 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
         {
+            if (!ModelState.IsValid)
+            {
+                return View("Index", authorization);
+            }
+
             var user = _userManager.FindByNameAsync(authorization.Login).Result;
             if (user == null)
             {
@@ -45,21 +50,18 @@ namespace OnlineShopWebApp.Controllers
                 return View("Index", authorization);
             }
 
-            if (ModelState.IsValid)
+            var result = _signInManager.PasswordSignInAsync(authorization.Login,
+                authorization.Password, authorization.IsRememberMe, false).Result;
+            if (result.Succeeded)
             {
-                var result = _signInManager.PasswordSignInAsync(authorization.Login,
-                    authorization.Password, authorization.IsRememberMe, false).Result;
-                if (result.Succeeded)
-                {
-                    return Redirect(authorization.ReturnUrl);
-                }
-                else
-                {
-                    ModelState.AddModelError("", "Неверный логин или пароль");
-                }
+                return Redirect(authorization.ReturnUrl);
             }
-            return View("Index");
-            
+            else
+            {
+                ModelState.AddModelError("", "Неверный логин или пароль");
+                return View("Index", authorization);
+            }
+
         }
 
     }
