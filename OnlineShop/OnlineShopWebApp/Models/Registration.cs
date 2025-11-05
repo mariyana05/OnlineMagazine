@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace OnlineShopWebApp.Models
 {
@@ -36,6 +37,8 @@ namespace OnlineShopWebApp.Models
         [Compare("Password", ErrorMessage = "Пароли не совпадают")]
         [Display(Name = "Подтвердите пароль", Prompt = "Подтвердите пароль")]
         public string СonfirmationPassword { get; set; }
+        [ValidateNever]
+        public string? ReturnUrl { get; set; }
         
      }
 }
