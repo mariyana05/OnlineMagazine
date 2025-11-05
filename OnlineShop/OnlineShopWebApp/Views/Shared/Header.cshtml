@@ -19,6 +19,17 @@
                     <li class="nav-item">
                         @await Component.InvokeAsync("Cart")
                     </li>
+                    <li class="nav-item">
+                        @await Component.InvokeAsync("Favorite")
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark"
+                           asp-area=""
+                           asp-controller="Registration"
+                           asp-action="Index">
+                            Регистрация
+                        </a>
+                    </li>
                     @if (User.Identity.IsAuthenticated)
                     {
                         <li class="nav-item text-dark">
@@ -51,30 +62,11 @@
                                asp-area="Admin"
                                asp-controller="Order"
                                asp-action="Index">
-                               Администратор
-                            </a>
+                                Панель аминистратора
+                            </a>                        
                         </li>
-                    }
-                    <li class="nav-item">
-                        @await Component.InvokeAsync("Favorite")
-                    </li>                   
-                    <li class="nav-item">
-                        <a class="nav-link text-dark"
-                           asp-area=""
-                           asp-controller="Registration"
-                           asp-action="Index">
-                            Регистрация
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark"
-                           asp-area="Admin"
-                           asp-controller="Order"
-                           asp-action="Index">
-                            Панель аминистратора
-                        </a>
-                    </li>
-
+                    }                   
+                    
                 </ul>
             </div>
         </div>

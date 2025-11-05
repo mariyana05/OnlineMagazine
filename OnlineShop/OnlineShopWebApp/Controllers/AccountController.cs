@@ -20,9 +20,9 @@ namespace OnlineShopWebApp.Controllers
             _userManager = userManager;
             _signInManager = signInManager;
         }
-        public IActionResult Index(string returnUrl)
+        public IActionResult Index(string? returnUrl)
         {
-            return View(new Authorization() { ReturnUrl = returnUrl });
+            return View(new Authorization() { ReturnUrl = returnUrl ?? "/"});
         }
         public IActionResult Logout()
         {
