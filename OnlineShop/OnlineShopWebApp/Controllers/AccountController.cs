@@ -20,9 +20,9 @@ namespace OnlineShopWebApp.Controllers
             _userManager = userManager;
             _signInManager = signInManager;
         }
-        public IActionResult Index()
+        public IActionResult Index(string returnUrl)
         {
-            return View();
+            return View(new Authorization() { ReturnUrl = returnUrl });
         }
         public IActionResult Logout()
         {
@@ -39,7 +39,7 @@ namespace OnlineShopWebApp.Controllers
                     authorization.Password, authorization.IsRememberMe, false).Result;
                 if (result.Succeeded)
                 {
-                    return RedirectToAction(nameof(Index), "Home");
+                    return Redirect(authorization.ReturnUrl);
                 }
                 else
                 {

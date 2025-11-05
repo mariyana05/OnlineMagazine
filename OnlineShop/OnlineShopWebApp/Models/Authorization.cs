@@ -16,6 +16,8 @@ namespace OnlineShopWebApp.Models
         [Display(Name = "Пароль", Prompt = "Введите ваш пароль")]
         public string Password { get; set; }
 
+        public string ReturnUrl { get; set; }
+
         [Required]
         [Display(Name = "Запомнить меня")]
         public bool IsRememberMe { get; set; }
