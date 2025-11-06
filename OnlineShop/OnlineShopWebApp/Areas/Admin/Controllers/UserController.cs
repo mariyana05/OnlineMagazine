@@ -33,7 +33,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             var rolesList = _rolesStorage.GetRolesDropdownItems();
             {
-                var newUserAccount = new UserAccount
+                var newUserAccount = new UserViewModel
                 {
                     RolesList = rolesList
                 };
@@ -41,31 +41,32 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
         }
         [HttpPost]
-        public IActionResult Add(UserAccount newUserAccount)
+        public IActionResult Add(UserViewModel userViewModel)
         {
             var rolesList = _rolesStorage.GetRolesDropdownItems();
-            newUserAccount.RolesList = rolesList;
-            if (newUserAccount.Login == newUserAccount.Password)
+            userViewModel.RolesList = rolesList;
+            if (userViewModel.Login == userViewModel.Password)
             {
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
-                return View(nameof(Add), newUserAccount);
+                return View(nameof(Add), userViewModel);
             }
-            var userExists = _usersStorage.GetByName(newUserAccount.Login);
-            if (userExists != null)
+            var user = _userManager.FindByNameAsync(userViewModel.Name).Result;
+            
+            if (userViewModel != null)
             {
                 ModelState.AddModelError("", "Пользователь с таким именем уже существует");
-                return View(nameof(Add), newUserAccount);
+                return View(nameof(Add), userViewModel);
             }
             if (ModelState.IsValid)
             {
-                _usersStorage.Add(newUserAccount);
+                _userManager.Add(userViewModel);
                 return RedirectToAction(nameof(Index));
             }
-            return RedirectToAction(nameof(Add), newUserAccount);
+            return RedirectToAction(nameof(Add), userViewModel);
         }
         public IActionResult Details(Guid id)
         {
-            var userAccount = _usersStorage.GetById(id);
+            var userAccount = _userManager.GetById(id);
             return View(nameof(Details), userAccount);
         }
         public IActionResult ChangePassword(string login)
@@ -86,14 +87,14 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             if (ModelState.IsValid)
             {
-                _usersStorage.ChangePassword(changePassword.Login, changePassword.Password);
+                _userManager.ChangePassword(changePassword.Login, changePassword.Password);
                 return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(ChangePassword));
         }
         public IActionResult Update(string login)
         {
-            var user = _usersStorage.GetByName(login);
+            var user = _userManager.GetByName(login);
             var updateUser = new UpdateUser
             {
                 Login = user.Login,
@@ -108,14 +109,14 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
-                _usersStorage.Update(updateUser);
+                _userManager.Update(updateUser);
                 return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(Update));
         }
         public IActionResult ChangeRole(string login)
         {
-            var userRole = _usersStorage.GetRole(login);
+            var userRole = _userManager.GetRole(login);
             var rolesList = _rolesStorage.GetRolesDropdownItems();
             var changeRole = new ChangeRole
             {
@@ -131,14 +132,14 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
-                _usersStorage.ChangeRole(сhangeRole.Login, сhangeRole.Role);
+                _userManager.ChangeRole(сhangeRole.Login, сhangeRole.Role);
                 return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(ChangeRole));
         }
         public IActionResult Delete(string login)
         {
-            _usersStorage.Delete(login);
+            _userManager.Delete(login);
             return RedirectToAction(nameof(Index));
         }
     }

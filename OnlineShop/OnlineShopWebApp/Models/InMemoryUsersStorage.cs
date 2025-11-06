@@ -7,8 +7,8 @@ namespace OnlineShopWebApp.Models
 {
     public class InMemoryUsersStorage : IUsersStorage
     {
-        private readonly List<UserAccount> _users = [];
-        public void Add(UserAccount user)
+        private readonly List<UserViewModel> _users = [];
+        public void Add(UserViewModel user)
         {
             user.Id = Guid.NewGuid();
             user.RegistrationDateTime = DateTime.Now;
@@ -16,7 +16,7 @@ namespace OnlineShopWebApp.Models
         }
         public void Add(Registration registration) 
         {
-            var newUserAccount = new UserAccount()
+            var newUserAccount = new UserViewModel()
             {
                 Id = Guid.NewGuid(),
                 Login = registration.Login,
@@ -29,15 +29,15 @@ namespace OnlineShopWebApp.Models
             };           
             _users.Add(newUserAccount); 
         }
-        public List<UserAccount> GetAll()
+        public List<UserViewModel> GetAll()
         {
             return _users;           
         }
-        public UserAccount GetByName(string login)
+        public UserViewModel GetByName(string login)
         {
             return _users.FirstOrDefault(user => user.Login == login);
         }
-        public UserAccount GetById(Guid id)
+        public UserViewModel GetById(Guid id)
         {
             return _users.FirstOrDefault(user => user.Id == id);
         }
