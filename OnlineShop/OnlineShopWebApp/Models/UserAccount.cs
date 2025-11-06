@@ -1,7 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using OnlineShopWebApp.Areas.Admin.Models;
 using System.ComponentModel.DataAnnotations;
 
 namespace OnlineShopWebApp.Models

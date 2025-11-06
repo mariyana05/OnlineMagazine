@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using OnlineShop.Db;
+using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
@@ -15,16 +17,16 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
     [Authorize(Roles = Constants.AdminRoleName)]
     public class UserController : Controller
     {
-        private readonly IUsersStorage _usersStorage;
+        private readonly UserManager<User> _userManager;
         private readonly IRolesStorage _rolesStorage;
-        public UserController(IUsersStorage usersStorage, IRolesStorage rolesStorage)
+        public UserController(UserManager<User> userManager, IRolesStorage rolesStorage)
         {
-            _usersStorage = usersStorage;
+            _userManager = userManager;
             _rolesStorage = rolesStorage;
         }
         public IActionResult Index()
         {
-            var users = _usersStorage.GetAll();
+            var users = _userManager.Users.ToList();
             return View(users);
         }
         public IActionResult Add()
