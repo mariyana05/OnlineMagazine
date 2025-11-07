@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Models;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
-using OnlineShop.Db;
-using Microsoft.AspNetCore.Authorization;
+using OnlineShopWebApp.Models;
 
 
 namespace OnlineShopWebApp.Controllers
@@ -13,42 +14,45 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IProductsStorage _productsStorage;
         private readonly ICartsStorage _cartsStorage;
-        private readonly IUsersStorage _usersStorage;
+        private readonly UserManager<User> _userManager;
 
-        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage, IUsersStorage usersStorage)
+        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage,
+            UserManager<User> userManager)
         {
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;
-            _usersStorage = usersStorage;
+            _userManager = userManager;
         }
          
         public IActionResult Index()
-        {                      
-            var cart = _cartsStorage.GetById(Constants.UserId);         
-
+        {
+            var userId = _userManager.GetUserId(User);
+            var cart = _cartsStorage.GetById(userId);   
             var cartViewModel = cart.ToCartViewModel();
             return View(cartViewModel);
         }
 
         public IActionResult Add(int productId)
         {
+            var userId = _userManager.GetUserId(User);
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                _cartsStorage.Add(product, Constants.UserId);
+                _cartsStorage.Add(product, userId);
             }
             return RedirectToAction(nameof(Index));
         }
        
         public IActionResult Reduce(int productId)
         {
-            _cartsStorage.Reduce(productId, Constants.UserId);
-
+            var userId = _userManager.GetUserId(User);
+            _cartsStorage.Reduce(productId, userId);
             return RedirectToAction(nameof(Index));
         }
         public IActionResult Clear()
         {
-            _cartsStorage.Clear(Constants.UserId);
+            var userId = _userManager.GetUserId(User);
+            _cartsStorage.Clear(userId);
             return RedirectToAction(nameof(Index));
         }
         
