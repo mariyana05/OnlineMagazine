@@ -89,7 +89,7 @@ namespace OnlineShopWebApp.Helpers
                 Cost = productViewModel.Cost,
                 Description = productViewModel.Description,
                 PhotoPath = productViewModel.PhotoPath,
-            };        
+            };
         }
         public static Order ToOrderDbModel(this OrderViewModel orderViewModel)
         {
@@ -119,7 +119,7 @@ namespace OnlineShopWebApp.Helpers
             var orderViewModels = new List<OrderViewModel>();
             foreach (var orderDbModel in orderDbModels)
             {
-                var orderViewModel = orderDbModel.ToOrderViewModel();               
+                var orderViewModel = orderDbModel.ToOrderViewModel();
                 orderViewModels.Add(orderViewModel);
             }
             return orderViewModels;
@@ -147,7 +147,7 @@ namespace OnlineShopWebApp.Helpers
                 Phone = deliveryUserViewModel.Phone,
                 Comment = deliveryUserViewModel.Comment,
                 Date = deliveryUserViewModel.Date
-            };            
+            };
         }
         public static DeliveryUserViewModel ToDeliveryUserViewModelModel(this DeliveryUser deliveryUserDbModel)
         {
@@ -162,6 +162,27 @@ namespace OnlineShopWebApp.Helpers
                 Date = deliveryUserDbModel.Date
             };
         }
+        //public static List<UserViewModel> ToUsersViewModels(this List<User> usersDb)
+        //{
+        //    var usersViewModel = new List<UserViewModel>();
+        //    foreach (var userDb in usersDb)
+        //    {
+        //        usersViewModel.Add(ToUserViewModel(userDb));
+        //    }
+        //    return usersViewModel;
+        //}
+        //public static UserViewModel ToUserViewModel(this User userDb)
+        //{
+        //    return new UserViewModel
+        //    {
+        //        SurName
+        //          Name = userDb.Name,
+
+        //        Cost = product.Cost,
+        //        Description = product.Description,
+        //        PhotoPath = product.PhotoPath,
+        //    };
+        //}
     }
 
 }

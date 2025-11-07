@@ -57,11 +57,11 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 ModelState.AddModelError("", "Пользователь с таким именем уже существует");
                 return View(nameof(Add), userViewModel);
             }
-            //if (ModelState.IsValid)
-            //{
-            //    _userManager.Add(userViewModel);
-            //    return RedirectToAction(nameof(Index));
-            //}
+            if (ModelState.IsValid)
+            {
+                //_userManager.Add(userViewModel);
+                return RedirectToAction(nameof(Index));
+            }
             return RedirectToAction(nameof(Add), userViewModel);
         }
         //public IActionResult Details(Guid id)

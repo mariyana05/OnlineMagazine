@@ -15,14 +15,15 @@ namespace OnlineShopWebApp
         {
 
             var builder = WebApplication.CreateBuilder(args);
+
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
             // добавляем IdentityContext в качестве сервиса в приложении
-            builder.Services.AddDbContext<IdentityContext>(options =>
-            options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
+            //builder.Services.AddDbContext<IdentityContext>(options =>
+            //options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
             builder.Services.AddIdentity<User, IdentityRole>() //указываем тип пользователя
-               .AddEntityFrameworkStores<IdentityContext>(); // устанавливаем тип хранения
+               .AddEntityFrameworkStores<DatabaseContext>(); // устанавливаем тип хранения
 
             // настройки кук
             builder.Services.ConfigureApplicationCookie(options =>
@@ -54,6 +55,11 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
 
             var app = builder.Build();
+            //using (var scope = app.Services.CreateScope())
+            //{
+            //    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+            //    db.Database.EnsureDeleted();
+            //}
             app.UseSerilogRequestLogging();
 
             app.UseHttpsRedirection();
@@ -80,11 +86,11 @@ namespace OnlineShopWebApp
                 db.Database.Migrate();
             }
             // Применяем миграции для IdentityContext
-            using (var scope = app.Services.CreateScope())
-            {
-                var identityDb = scope.ServiceProvider.GetRequiredService<IdentityContext>();
-                identityDb.Database.Migrate();
-            }
+            //using (var scope = app.Services.CreateScope())
+            //{
+            //    var identityDb = scope.ServiceProvider.GetRequiredService<IdentityContext>();
+            //    identityDb.Database.Migrate();
+            //}
             // Добавляем инициализацию Identity
             using (var scope = app.Services.CreateScope())
             {
