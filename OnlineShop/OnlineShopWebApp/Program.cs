@@ -19,9 +19,7 @@ namespace OnlineShopWebApp
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
-            // добавляем IdentityContext в качестве сервиса в приложении
-            //builder.Services.AddDbContext<IdentityContext>(options =>
-            //options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
+            
             builder.Services.AddIdentity<User, IdentityRole>() //указываем тип пользователя
                .AddEntityFrameworkStores<DatabaseContext>(); // устанавливаем тип хранения
 
@@ -49,8 +47,7 @@ namespace OnlineShopWebApp
             builder.Services.AddControllersWithViews();
             builder.Services.AddTransient<IProductsStorage, ProductsDbStorage>();
             builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
-            builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();
-            builder.Services.AddSingleton<IUsersStorage, InMemoryUsersStorage>();
+            builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();           
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
             builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
 
@@ -84,13 +81,7 @@ namespace OnlineShopWebApp
             {
                 var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
                 db.Database.Migrate();
-            }
-            // Применяем миграции для IdentityContext
-            //using (var scope = app.Services.CreateScope())
-            //{
-            //    var identityDb = scope.ServiceProvider.GetRequiredService<IdentityContext>();
-            //    identityDb.Database.Migrate();
-            //}
+            }            
             // Добавляем инициализацию Identity
             using (var scope = app.Services.CreateScope())
             {
@@ -99,9 +90,7 @@ namespace OnlineShopWebApp
                 var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
                 IdentityInitializer.Initialize(userManager, roleManager);
             }
-
             app.Run();
-
 
         }
 
