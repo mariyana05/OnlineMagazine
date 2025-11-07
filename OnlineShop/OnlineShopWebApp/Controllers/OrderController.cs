@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Models;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
-using OnlineShop.Db;
-using Microsoft.AspNetCore.Authorization;
+using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -12,15 +13,19 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly ICartsStorage _cartsStorage;
         private readonly IOrdersStorage _ordersStorage;
+        private readonly UserManager<User> _userManager;
 
-        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage)
+        public OrderController(ICartsStorage cartsStorage, IOrdersStorage ordersStorage, 
+            UserManager<User> userManager)
         {
             _cartsStorage = cartsStorage;
             _ordersStorage = ordersStorage;
+            _userManager = userManager;
         }
         public IActionResult Index()
         {
-            var cart = _cartsStorage.GetById(Constants.UserId);
+            var userId = _userManager.GetUserId(User);
+            var cart = _cartsStorage.GetById(userId);
             var cartViewModel = cart.ToCartViewModel();
             var orderViewModel = new OrderViewModel()
             {
@@ -32,7 +37,8 @@ namespace OnlineShopWebApp.Controllers
         [HttpPost]
         public IActionResult Buy(OrderViewModel orderViewModel)
         {
-            var cart = _cartsStorage.GetById(Constants.UserId);
+            var userId = _userManager.GetUserId(User);
+            var cart = _cartsStorage.GetById(userId);
             
             if (cart == null)
             {
@@ -43,15 +49,16 @@ namespace OnlineShopWebApp.Controllers
             {
                 return View(nameof(Index), orderViewModel);
             }
+
             var order = new Order
             {
                 DeliveryUser = orderViewModel.DeliveryUser.ToDeliveryUserDbModel(),
                 Items = cart.Items,
-                UserId = Constants.UserId
+                UserId = userId
             };
             _ordersStorage.Buy(order);
 
-            _cartsStorage.Clear(Constants.UserId);
+            _cartsStorage.Clear(userId);
 
             return RedirectToAction(nameof(OrderEnd));
         }
