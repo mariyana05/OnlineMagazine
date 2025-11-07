@@ -52,11 +52,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
 
             var app = builder.Build();
-            //using (var scope = app.Services.CreateScope())
-            //{
-            //    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-            //    db.Database.EnsureDeleted();
-            //}
+           
             app.UseSerilogRequestLogging();
 
             app.UseHttpsRedirection();

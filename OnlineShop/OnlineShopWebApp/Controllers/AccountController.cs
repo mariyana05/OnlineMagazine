@@ -9,14 +9,12 @@ namespace OnlineShopWebApp.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly IUsersStorage _usersStorage;
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
 
-        public AccountController(IUsersStorage usersStorage, UserManager<User> userManager,
+        public AccountController(UserManager<User> userManager,
             SignInManager<User> signInManager)
         {
-            _usersStorage = usersStorage;
             _userManager = userManager;
             _signInManager = signInManager;
         }
