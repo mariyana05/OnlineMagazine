@@ -7,7 +7,7 @@ namespace OnlineShopWebApp.Models
 {
     public class UserViewModel
     {
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         [Required(ErrorMessage = "Не указан логин")]
         [DataType(DataType.EmailAddress)]
