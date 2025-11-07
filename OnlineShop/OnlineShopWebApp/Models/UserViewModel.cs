@@ -29,7 +29,7 @@ namespace OnlineShopWebApp.Models
         [Required(ErrorMessage = "Не указан телефон покупателя")]
         [DataType(DataType.PhoneNumber)]
         [StringLength(16, MinimumLength = 5, ErrorMessage = "Телефон должен быть от 5 до 16 символов")]
-        public string Phone { get; set; }
+        public string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "Не указан пароль")]
         [DataType(DataType.Password)]

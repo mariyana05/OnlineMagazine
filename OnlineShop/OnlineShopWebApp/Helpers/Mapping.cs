@@ -162,27 +162,24 @@ namespace OnlineShopWebApp.Helpers
                 Date = deliveryUserDbModel.Date
             };
         }
-        //public static List<UserViewModel> ToUsersViewModels(this List<User> usersDb)
-        //{
-        //    var usersViewModel = new List<UserViewModel>();
-        //    foreach (var userDb in usersDb)
-        //    {
-        //        usersViewModel.Add(ToUserViewModel(userDb));
-        //    }
-        //    return usersViewModel;
-        //}
-        //public static UserViewModel ToUserViewModel(this User userDb)
-        //{
-        //    return new UserViewModel
-        //    {
-        //        SurName
-        //          Name = userDb.Name,
-
-        //        Cost = product.Cost,
-        //        Description = product.Description,
-        //        PhotoPath = product.PhotoPath,
-        //    };
-        //}
+        public static List<UserViewModel> ToUsersViewModels(this List<User> usersDb)
+        {
+            var usersViewModel = new List<UserViewModel>();
+            foreach (var userDb in usersDb)
+            {
+                usersViewModel.Add(ToUserViewModel(userDb));
+            }
+            return usersViewModel;
+        }
+        public static UserViewModel ToUserViewModel(this User userDb)
+        {
+            return new UserViewModel
+            {
+                SurName = userDb.SurName,
+                Name = userDb.Name,
+                PhoneNumber = userDb.PhoneNumber               
+            };
+        }
     }
 
 }
