@@ -121,7 +121,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             return View(updateUser);
         }
         [HttpPost]
-        public IActionResult Update(UpdateUser updateUser)
+        public IActionResult Update(UpdateUser updateUser) 
         {
             if (!ModelState.IsValid)
             {
