@@ -1,4 +1,5 @@
-﻿using OnlineShop.Db.Models;
+﻿using Microsoft.AspNetCore.Identity;
+using OnlineShop.Db.Models;
 using OnlineShopWebApp.Models;
 namespace OnlineShopWebApp.Helpers
 {
@@ -171,13 +172,18 @@ namespace OnlineShopWebApp.Helpers
             }
             return usersViewModel;
         }
-        public static UserViewModel ToUserViewModel(this User userDb)
-        {
+        public static UserViewModel ToUserViewModel(this User userDb, string role = null)
+        {            
             return new UserViewModel
             {
+                Id = userDb.Id,
+                Login = userDb.UserName,
                 SurName = userDb.SurName,
                 Name = userDb.Name,
-                PhoneNumber = userDb.PhoneNumber               
+                PhoneNumber = userDb.PhoneNumber,
+                RegistrationDateTime = userDb.RegistrationDateTime,
+                Role = role,
+                Password = userDb.PasswordHash
             };
         }
     }

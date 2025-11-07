@@ -10,7 +10,7 @@ namespace OnlineShopWebApp.Models
         private readonly List<UserViewModel> _users = [];
         public void Add(UserViewModel user)
         {
-            user.Id = Guid.NewGuid();
+            
             user.RegistrationDateTime = DateTime.Now;
             _users.Add(user);
         }
@@ -18,7 +18,7 @@ namespace OnlineShopWebApp.Models
         {
             var newUserAccount = new UserViewModel()
             {
-                Id = Guid.NewGuid(),
+                
                 Login = registration.Login,
                 SurName = registration.SurName,
                 Name = registration.Name,
@@ -37,10 +37,10 @@ namespace OnlineShopWebApp.Models
         {
             return _users.FirstOrDefault(user => user.Login == login);
         }
-        public UserViewModel GetById(Guid id)
-        {
-            return _users.FirstOrDefault(user => user.Id == id);
-        }
+        //public UserViewModel GetById(Guid id)
+        //{
+        //    return _users.FirstOrDefault(user => user.Id == id);
+        //}
         public void ChangePassword(string login, string newPassword)
         {
             var account = GetByName(login);
@@ -51,7 +51,7 @@ namespace OnlineShopWebApp.Models
             var account = GetByName(updateUser.Login);
             account.SurName = updateUser.SurName;
             account.Name = updateUser.Name;
-            account.PhoneNumber = updateUser.Phone;
+            account.PhoneNumber = updateUser.PhoneNumber;
         }
 
         public void ChangeRole(string login, string role)

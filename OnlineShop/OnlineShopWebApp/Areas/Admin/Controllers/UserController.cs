@@ -9,7 +9,7 @@ using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
-using System.Data;
+using System.Linq;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -60,24 +60,31 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             if (ModelState.IsValid)
             {
-                //_userManager.Add(userViewModel);
+                user = new User { Email = userViewModel.Login, UserName = userViewModel.Login };
+                var result = _userManager.CreateAsync(user, userViewModel.Password).Result;
+                if (result.Succeeded)
+                {
+                    _userManager.AddToRoleAsync(user, userViewModel.Role).Wait();
+                }
                 return RedirectToAction(nameof(Index));
             }
             return RedirectToAction(nameof(Add), userViewModel);
         }
-        //public IActionResult Details(Guid id)
-        //{
-        //    //var userAccount = _userManager.GetById(id);
-        //    //return View(nameof(Details), userAccount);
-        //}
-        public IActionResult ChangePassword(string login)
+        public IActionResult Details(string id)
         {
-            var changePassword = new ChangePassword
-            {
-                Login = login,
-            };
-            return View(nameof(ChangePassword), changePassword);
+            var user = _userManager.FindByIdAsync(id).Result;
+            var roles = _userManager.GetRolesAsync(user).Result;
+            string role = roles.FirstOrDefault() ?? "Нет роли";
+            return View(nameof(Details), user?.ToUserViewModel(role));
         }
+        //public IActionResult ChangePassword(string name)
+        //{
+        //    var changePassword = new ChangePassword
+        //    {
+        //        Login = login,
+        //    };
+        //    return View(nameof(ChangePassword), changePassword);
+        //}
         [HttpPost]
         public IActionResult ChangePassword(ChangePassword changePassword)
         {
@@ -93,18 +100,17 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             return RedirectToAction(nameof(ChangePassword));
         }
-        //public IActionResult Update(string login)
-        //{
-        //    //var user = _userManager.GetByName(login);
-        //    //var updateUser = new UpdateUser
-        //    //{
-        //    //    Login = user.Login,
-        //    //    SurName = user.SurName,
-        //    //    Name = user.Name,
-        //    //    Phone = user.Phone
-        //    //};
-        //    return View(updateUser);
-        //}
+        public IActionResult Update(string name)
+        {
+            var user = _userManager.FindByNameAsync(name).Result;
+            var updateUser = new UpdateUser
+            {                
+                SurName = user.SurName,
+                Name = user.Name,
+                PhoneNumber = user.PhoneNumber
+            };
+            return View(updateUser);
+        }
         [HttpPost]
         public IActionResult Update(UpdateUser updateUser)
         {
@@ -138,7 +144,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             return RedirectToAction(nameof(ChangeRole));
         }
-        public IActionResult Delete(string login)
+        public IActionResult Delete(string name)
         {
             //_userManager.Delete(login);
             return RedirectToAction(nameof(Index));
