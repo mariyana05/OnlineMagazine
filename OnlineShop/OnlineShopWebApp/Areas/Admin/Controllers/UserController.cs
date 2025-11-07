@@ -51,9 +51,9 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
                 return View(nameof(Add), userViewModel);
             }
-            var user = _userManager.FindByNameAsync(userViewModel.Name).Result;
+            var user = _userManager.FindByNameAsync(userViewModel.Login).Result;
             
-            if (userViewModel != null)
+            if (user != null)
             {
                 ModelState.AddModelError("", "Пользователь с таким именем уже существует");
                 return View(nameof(Add), userViewModel);
@@ -68,7 +68,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return RedirectToAction(nameof(Add), userViewModel);
+            return View(nameof(Add), userViewModel);
         }
         public IActionResult Details(string id)
         {

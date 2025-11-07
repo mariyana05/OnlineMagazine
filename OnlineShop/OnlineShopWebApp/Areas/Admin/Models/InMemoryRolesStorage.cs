@@ -9,8 +9,8 @@ namespace OnlineShopWebApp.Areas.Admin.Models
     {
         List<Role> _roles = new List<Role>
         {
-            new Role { Id = Guid.Parse("d290f1ee-6c54-4b01-90e6-d701748f0851"), Name = "Пользователь" },
-            new Role { Id = Guid.Parse("d290f1ee-6c54-4b01-90e6-d701748f0852"), Name = "Администратор" }
+            new Role { Id = Guid.Parse("8e6bf7f3-fac9-4f08-8d80-e5481a4864e3"), Name = "User" },
+            new Role { Id = Guid.Parse("d48a6f81-37b8-48b8-95f8-2fb8b284b1db"), Name = "Admin" }
         };      
 
         public List<Role> GetAll()
