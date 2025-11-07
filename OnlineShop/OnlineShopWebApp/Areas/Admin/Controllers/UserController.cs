@@ -52,7 +52,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 return View(nameof(Add), userViewModel);
             }
             var user = _userManager.FindByNameAsync(userViewModel.Login).Result;
-            
+
             if (user != null)
             {
                 ModelState.AddModelError("", "Пользователь с таким именем уже существует");
@@ -104,7 +104,8 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             var user = _userManager.FindByNameAsync(name).Result;
             var updateUser = new UpdateUser
-            {                
+            {
+                Login = user.UserName,
                 SurName = user.SurName,
                 Name = user.Name,
                 PhoneNumber = user.PhoneNumber
@@ -116,8 +117,22 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
-                //_userManager.Update(updateUser);
-                return RedirectToAction(nameof(Index));
+                var user = _userManager.FindByNameAsync(updateUser.Login).Result;
+                if (user != null)
+                {
+                    user.SurName = updateUser.SurName;
+                    user.Name = updateUser.Name;
+                    user.PhoneNumber = user.PhoneNumber;
+                }
+                var result = _userManager.UpdateAsync(user).Result;
+                if (result.Succeeded)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
             }
             return RedirectToAction(nameof(Update));
         }

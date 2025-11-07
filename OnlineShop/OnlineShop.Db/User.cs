@@ -9,6 +9,7 @@ namespace OnlineShop.Db.Models
 {
     public class User : IdentityUser
     {
+
         public string SurName { get; set; }
         public string Name { get; set; }
         public override string PhoneNumber { get; set; } 

@@ -17,9 +17,9 @@
                     Действия
                 </button>
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="ChangePassword" asp-route-login="@Model.Login">Смена пароля</a>
-                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="Update" asp-route-login="@Model.Login">Редактирование данных</a>
-                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="ChangeRole" asp-route-login="@Model.Login">Права доступа</a>
+                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="ChangePassword" asp-route-name="@Model.Login">Смена пароля</a>
+                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="Update" asp-route-name="@Model.Login">Редактирование данных</a>
+                    <a class="dropdown-item" asp-area="Admin" asp-controller="User" asp-action="ChangeRole" asp-route-name="@Model.Login">Права доступа</a>
 
                     <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#Returned">
                         Удалить пользователя
