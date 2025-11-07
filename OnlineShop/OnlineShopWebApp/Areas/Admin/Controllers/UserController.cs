@@ -60,13 +60,13 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             if (ModelState.IsValid)
             {
-                user = new User 
-                { 
-                    Email = userViewModel.Login, 
+                user = new User
+                {
+                    Email = userViewModel.Login,
                     UserName = userViewModel.Login,
                     SurName = userViewModel.SurName,
                     Name = userViewModel.Name,
-                    PhoneNumber = userViewModel.PhoneNumber                    
+                    PhoneNumber = userViewModel.PhoneNumber
                 };
                 var result = _userManager.CreateAsync(user, userViewModel.Password).Result;
                 if (result.Succeeded)
@@ -100,12 +100,26 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
                 return View(nameof(ChangePassword), changePassword);
             }
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                //_userManager.ChangePassword(changePassword.Login, changePassword.Password);
-                return RedirectToAction(nameof(Index));
+                return View(changePassword);
             }
-            return RedirectToAction(nameof(ChangePassword));
+            var user = _userManager.FindByNameAsync(changePassword.Login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", "Пользователь с таким именем не найден");
+                return View(changePassword);
+            }
+            var result = _userManager.ChangePasswordAsync(user, changePassword.CurrentPassword, changePassword.Password).Result;
+            if (result.Succeeded)
+            {
+                return RedirectToAction(nameof(Index)); // Перенаправление после успешной смены
+            }
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+            return View(changePassword);
         }
         public IActionResult Update(string login)
         {
@@ -117,12 +131,12 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 Name = user.Name,
                 PhoneNumber = user.PhoneNumber
             };
-            
+
             return View(updateUser);
         }
         [HttpPost]
-        public IActionResult Update(UpdateUser updateUser) 
-        {           
+        public IActionResult Update(UpdateUser updateUser)
+        {
 
             if (ModelState.IsValid)
             {
