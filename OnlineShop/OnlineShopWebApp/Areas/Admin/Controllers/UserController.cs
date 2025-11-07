@@ -84,14 +84,14 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             string role = roles.FirstOrDefault() ?? "Нет роли";
             return View(nameof(Details), user?.ToUserViewModel(role));
         }
-        //public IActionResult ChangePassword(string name)
-        //{
-        //    var changePassword = new ChangePassword
-        //    {
-        //        Login = login,
-        //    };
-        //    return View(nameof(ChangePassword), changePassword);
-        //}
+        public IActionResult ChangePassword(string login)
+        {
+            var changePassword = new ChangePassword
+            {
+                Login = login,
+            };
+            return View(nameof(ChangePassword), changePassword);
+        }
         [HttpPost]
         public IActionResult ChangePassword(ChangePassword changePassword)
         {
@@ -107,9 +107,9 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             return RedirectToAction(nameof(ChangePassword));
         }
-        public IActionResult Update(string name)
+        public IActionResult Update(string login)
         {
-            var user = _userManager.FindByNameAsync(name).Result;
+            var user = _userManager.FindByNameAsync(login).Result;
             var updateUser = new UpdateUser
             {
                 Login = user.UserName,
@@ -117,7 +117,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 Name = user.Name,
                 PhoneNumber = user.PhoneNumber
             };
-            ModelState.Clear();
+            
             return View(updateUser);
         }
         [HttpPost]
