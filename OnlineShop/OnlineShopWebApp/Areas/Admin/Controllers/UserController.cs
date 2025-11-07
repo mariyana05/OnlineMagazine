@@ -122,13 +122,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         [HttpPost]
         public IActionResult Update(UpdateUser updateUser) 
-        {
-            if (!ModelState.IsValid)
-            {
-                // Удаляем из ModelState свойство "Name", чтобы значение взялось из модели, а не из ModelState
-                ModelState.Remove("Name");
-                return View(updateUser);
-            }
+        {           
 
             if (ModelState.IsValid)
             {
