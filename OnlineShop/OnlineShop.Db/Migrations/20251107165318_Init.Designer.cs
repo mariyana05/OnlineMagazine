@@ -12,8 +12,8 @@ using OnlineShop.Db.Models;
 namespace OnlineShop.Db.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20251107104634_InitialMerge")]
-    partial class InitialMerge
+    [Migration("20251107165318_Init")]
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
