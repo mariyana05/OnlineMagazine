@@ -22,8 +22,7 @@ namespace OnlineShop.Db
             }
             if (userManager.FindByNameAsync(adminEmail).Result == null)
             {
-                var admin = new User { Email = adminEmail, UserName = adminEmail };
-                var result = userManager.CreateAsync(admin, password).Result;
+                var admin = new User { Email = adminEmail, UserName = adminEmail };               var result = userManager.CreateAsync(admin, password).Result;
                 if (result.Succeeded)
                 {
                     userManager.AddToRoleAsync(admin, Constants.AdminRoleName).Wait();  

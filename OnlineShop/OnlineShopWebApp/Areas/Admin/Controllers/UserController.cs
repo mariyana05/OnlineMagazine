@@ -60,7 +60,14 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             if (ModelState.IsValid)
             {
-                user = new User { Email = userViewModel.Login, UserName = userViewModel.Login };
+                user = new User 
+                { 
+                    Email = userViewModel.Login, 
+                    UserName = userViewModel.Login,
+                    SurName = userViewModel.SurName,
+                    Name = userViewModel.Name,
+                    PhoneNumber = userViewModel.PhoneNumber                    
+                };
                 var result = _userManager.CreateAsync(user, userViewModel.Password).Result;
                 if (result.Succeeded)
                 {
@@ -110,11 +117,19 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 Name = user.Name,
                 PhoneNumber = user.PhoneNumber
             };
+            ModelState.Clear();
             return View(updateUser);
         }
         [HttpPost]
         public IActionResult Update(UpdateUser updateUser)
         {
+            if (!ModelState.IsValid)
+            {
+                // Удаляем из ModelState свойство "Name", чтобы значение взялось из модели, а не из ModelState
+                ModelState.Remove("Name");
+                return View(updateUser);
+            }
+
             if (ModelState.IsValid)
             {
                 var user = _userManager.FindByNameAsync(updateUser.Login).Result;
@@ -122,7 +137,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
                 {
                     user.SurName = updateUser.SurName;
                     user.Name = updateUser.Name;
-                    user.PhoneNumber = user.PhoneNumber;
+                    user.PhoneNumber = updateUser.PhoneNumber;
                 }
                 var result = _userManager.UpdateAsync(user).Result;
                 if (result.Succeeded)
