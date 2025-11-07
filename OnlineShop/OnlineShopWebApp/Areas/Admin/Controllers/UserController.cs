@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
+using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
@@ -27,7 +28,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Index()
         {
             var users = _userManager.Users.ToList();
-            return View(users);
+            return View(users.ToUsersViewModels());
         }
         public IActionResult Add()
         {

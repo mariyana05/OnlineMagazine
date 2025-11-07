@@ -11,14 +11,12 @@ namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
     {
-        private readonly IUsersStorage _usersStorage;
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
 
-        public RegistrationController(IUsersStorage usersStorage, UserManager<User> userManager,
+        public RegistrationController(UserManager<User> userManager,
             SignInManager<User> signInManager)
-        {
-            _usersStorage = usersStorage;
+        {           
             _userManager = userManager;
             _signInManager = signInManager;
         }

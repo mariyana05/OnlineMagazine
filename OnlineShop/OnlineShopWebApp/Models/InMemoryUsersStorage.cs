@@ -5,7 +5,7 @@ using System.Security.Principal;
 
 namespace OnlineShopWebApp.Models
 {
-    public class InMemoryUsersStorage : IUsersStorage
+    public class InMemoryUsersStorage 
     {
         private readonly List<UserViewModel> _users = [];
         public void Add(UserViewModel user)
@@ -23,7 +23,7 @@ namespace OnlineShopWebApp.Models
                 SurName = registration.SurName,
                 Name = registration.Name,
                 Password = registration.Password,
-                Phone = registration.Phone,
+                PhoneNumber = registration.Phone,
                 Role = "Пользователь",
                 RegistrationDateTime = DateTime.Now
             };           
@@ -51,7 +51,7 @@ namespace OnlineShopWebApp.Models
             var account = GetByName(updateUser.Login);
             account.SurName = updateUser.SurName;
             account.Name = updateUser.Name;
-            account.Phone = updateUser.Phone;
+            account.PhoneNumber = updateUser.Phone;
         }
 
         public void ChangeRole(string login, string role)
