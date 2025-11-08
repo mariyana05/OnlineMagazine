@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShopWebApp.Areas.Admin.Models;
@@ -10,15 +11,14 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
     [Authorize(Roles = Constants.AdminRoleName)]
     public class RoleController : Controller
     {
-        private readonly IRolesStorage _rolesStorage;
-        public RoleController(IRolesStorage rolesStorage)
+        private readonly RoleManager<IdentityRole> _roleManager;
+        public RoleController(RoleManager<IdentityRole> roleManager)
         {
-            _rolesStorage = rolesStorage;
+            _roleManager = roleManager;
         }
-
         public IActionResult Index()
         {
-            var roles = _rolesStorage.GetAll();
+            var roles = _roleManager.Roles.ToList();
             return View(roles);
         }
         public IActionResult Add()
