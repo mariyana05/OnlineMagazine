@@ -9,6 +9,7 @@ using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
+using System.Data;
 using System.Linq;
 
 
@@ -137,40 +138,47 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Update(UpdateUser updateUser)
         {
-
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                var user = _userManager.FindByNameAsync(updateUser.Login).Result;
-                if (user != null)
-                {
-                    user.SurName = updateUser.SurName;
-                    user.Name = updateUser.Name;
-                    user.PhoneNumber = updateUser.PhoneNumber;
-                }
-                var result = _userManager.UpdateAsync(user).Result;
-                if (result.Succeeded)
-                {
-                    return RedirectToAction(nameof(Index));
-                }
-                foreach (var error in result.Errors)
-                {
-                    ModelState.AddModelError("", error.Description);
-                }
+                return View(updateUser);
             }
-            return RedirectToAction(nameof(Update));
+
+            var user = _userManager.FindByNameAsync(updateUser.Login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", "Пользователь не найден");
+                return View(updateUser);
+
+            }
+            user.SurName = updateUser.SurName;
+            user.Name = updateUser.Name;
+            user.PhoneNumber = updateUser.PhoneNumber;
+
+            var result = _userManager.UpdateAsync(user).Result;
+            if (result.Succeeded)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+            return View(updateUser);
         }
-        //public IActionResult ChangeRole(string login)
-        //{
-        //    //var userRole = _userManager.GetRole(login);
-        //    //var rolesList = _rolesStorage.GetRolesDropdownItems();
-        //    //var changeRole = new ChangeRole
-        //    //{
-        //    //    Login = login,
-        //    //    Role = userRole,
-        //    //    RolesList = rolesList
-        //    //};
-        //    return View(changeRole);
-        //}
+        public IActionResult ChangeRole(string login)
+        {
+            var user = _userManager.FindByNameAsync(login).Result;
+            var roles = _userManager.GetRolesAsync(user).Result;
+            var currentRole = roles.FirstOrDefault();
+            var rolesList = _rolesStorage.GetRolesDropdownItems();
+            var changeRole = new ChangeRole
+            {
+                Login = login,
+                Role = currentRole,
+                RolesList = rolesList
+            };
+            return View(changeRole);
+        }
 
         [HttpPost]
         public IActionResult ChangeRole(ChangeRole сhangeRole)
