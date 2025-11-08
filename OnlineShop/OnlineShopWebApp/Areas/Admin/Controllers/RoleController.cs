@@ -25,20 +25,29 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             return View();
         }
-
         [HttpPost]
         public IActionResult Add(Role role)
         {
-            var existingRole = _rolesStorage.GetByName(role.Name);
+            if (string.IsNullOrWhiteSpace(role.Name))
+            {
+                ModelState.AddModelError("", "Имя роли не может быть пустым");
+                return View();
+            }
+            var existingRole = _roleManager.FindByNameAsync(role.Name).Result;
             if (existingRole != null)
             {
                 ModelState.AddModelError("", "Такая роль уже существует");
+                return View();
             }
-            if (!ModelState.IsValid)
+            var result = _roleManager.CreateAsync(new IdentityRole(role.Name)).Result;
+            if (!result.Succeeded)
             {
-                return View(role);
-            }
-            _rolesStorage.Add(role);
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return View();
+            }           
 
             return RedirectToAction(nameof(Index));
         }
