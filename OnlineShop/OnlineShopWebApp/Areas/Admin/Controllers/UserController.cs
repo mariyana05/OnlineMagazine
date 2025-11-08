@@ -11,6 +11,7 @@ using OnlineShopWebApp.Models;
 using Serilog;
 using System.Data;
 using System.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -168,8 +169,13 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult ChangeRole(string login)
         {
             var user = _userManager.FindByNameAsync(login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", $"Пользователь с логином {login} не найден");
+                return View("Error");
+            }
             var roles = _userManager.GetRolesAsync(user).Result;
-            var currentRole = roles.FirstOrDefault();
+            var currentRole = roles.FirstOrDefault() ?? string.Empty;
             var rolesList = _rolesStorage.GetRolesDropdownItems();
             var changeRole = new ChangeRole
             {
@@ -181,14 +187,42 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
 
         [HttpPost]
-        public IActionResult ChangeRole(ChangeRole сhangeRole)
+        public IActionResult ChangeRole(ChangeRole changeRole)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                //_userManager.ChangeRole(сhangeRole.Login, сhangeRole.Role);
-                return RedirectToAction(nameof(Index));
+                var rolesList = _rolesStorage.GetRolesDropdownItems();
+                changeRole.RolesList = rolesList;
+                return View(changeRole);
             }
-            return RedirectToAction(nameof(ChangeRole));
+            var user = _userManager.FindByNameAsync(changeRole.Login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", $"Пользователь с логином {changeRole.Login} не найден");
+                var rolesList = _rolesStorage.GetRolesDropdownItems();
+                changeRole.RolesList = rolesList;
+                return View(changeRole);
+            }
+            var currentRoles = _userManager.GetRolesAsync(user).Result;
+            var removeResult = _userManager.RemoveFromRolesAsync(user, currentRoles).Result;
+            if (!removeResult.Succeeded)
+            {
+                foreach (var error in removeResult.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return View(changeRole);
+            }
+            var addResult = _userManager.AddToRoleAsync(user, changeRole.Role).Result;
+            if (!addResult.Succeeded)
+            {
+                foreach (var error in addResult.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return View(changeRole);
+            }
+            return RedirectToAction(nameof(Index));
         }
         public IActionResult Delete(string name)
         {
