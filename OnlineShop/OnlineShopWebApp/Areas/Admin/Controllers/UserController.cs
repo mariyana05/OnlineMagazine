@@ -34,11 +34,13 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Add()
         {
-            var rolesList = _rolesStorage.GetRolesDropdownItems();
+            var roles = _roleManager.Roles.ToList();
+            var rolesDropdown = roles.GetRolesDropdownItems();
+
             {
                 var newUserAccount = new UserViewModel
                 {
-                    RolesList = rolesList
+                    RolesList = rolesDropdown
                 };
                 return View(newUserAccount);
             }
@@ -46,8 +48,9 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Add(UserViewModel userViewModel)
         {
-            var rolesList = _rolesStorage.GetRolesDropdownItems();
-            userViewModel.RolesList = rolesList;
+            var roles = _roleManager.Roles.ToList();
+            var rolesDropdown = roles.GetRolesDropdownItems();
+            userViewModel.RolesList = rolesDropdown;
             if (userViewModel.Login == userViewModel.Password)
             {
                 ModelState.AddModelError("", "Имя и пароль не должны совпадать");
@@ -176,12 +179,13 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             var roles = _userManager.GetRolesAsync(user).Result;
             var currentRole = roles.FirstOrDefault() ?? string.Empty;
-            var rolesList = _rolesStorage.GetRolesDropdownItems();
+            var rolesList = _roleManager.Roles.ToList();
+            var rolesDropdown = rolesList.GetRolesDropdownItems();
             var changeRole = new ChangeRole
             {
                 Login = login,
                 Role = currentRole,
-                RolesList = rolesList
+                RolesList = rolesDropdown
             };
             return View(changeRole);
         }
@@ -191,16 +195,19 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
-                var rolesList = _rolesStorage.GetRolesDropdownItems();
-                changeRole.RolesList = rolesList;
+                var roles = _roleManager.Roles.ToList();
+                var rolesDropdown = roles.GetRolesDropdownItems();
+                
+                changeRole.RolesList = rolesDropdown;
                 return View(changeRole);
             }
             var user = _userManager.FindByNameAsync(changeRole.Login).Result;
             if (user == null)
             {
                 ModelState.AddModelError("", $"Пользователь с логином {changeRole.Login} не найден");
-                var rolesList = _rolesStorage.GetRolesDropdownItems();
-                changeRole.RolesList = rolesList;
+                var roles = _roleManager.Roles.ToList();
+                var rolesDropdown = roles.GetRolesDropdownItems();
+                changeRole.RolesList = rolesDropdown;
                 return View(changeRole);
             }
             var currentRoles = _userManager.GetRolesAsync(user).Result;

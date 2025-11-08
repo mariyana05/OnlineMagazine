@@ -49,7 +49,7 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
             builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();           
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
-            //builder.Services.AddSingleton<IRolesStorage, InMemoryRolesStorage>();
+           
 
             var app = builder.Build();
            

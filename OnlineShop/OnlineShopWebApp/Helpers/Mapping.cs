@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Models;
 namespace OnlineShopWebApp.Helpers
 {
@@ -185,6 +187,14 @@ namespace OnlineShopWebApp.Helpers
                 Role = role,
                 Password = userDb.PasswordHash
             };
+        }
+        public static List<SelectListItem> GetRolesDropdownItems(this IEnumerable<IdentityRole> roles)
+        {
+            return roles.Select(r => new SelectListItem
+            {
+                Value = r.Name,
+                Text = r.Name
+            }).ToList();
         }
     }
 

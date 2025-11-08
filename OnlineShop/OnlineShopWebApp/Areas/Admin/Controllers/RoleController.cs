@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShopWebApp.Areas.Admin.Models;
+using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Interface;
 
 namespace OnlineShopWebApp.Areas.Admin.Controllers
@@ -19,7 +20,8 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Index()
         {
             var roles = _roleManager.Roles.ToList();
-            return View(roles);
+            var rolesDropdown = roles.GetRolesDropdownItems();
+            return View(rolesDropdown);
         }
         public IActionResult Add()
         {
