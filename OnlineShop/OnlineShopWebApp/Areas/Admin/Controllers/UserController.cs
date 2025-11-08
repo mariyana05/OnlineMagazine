@@ -29,7 +29,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Index()
         {
-            var users = _userManager.Users.Where(u => !u.IsDeleted).ToList();
+            var users = _userManager.Users.Where(u => !u.IsDeleted).ToList(); 
             return View(users.ToUsersViewModels());
         }
         public IActionResult Add()
