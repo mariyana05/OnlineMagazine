@@ -19,8 +19,18 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
         }
         public IViewComponentResult Invoke()
         {
-            var userId = _userManager.GetUserId(UserClaimsPrincipal);
-            var cart = _cartsStorage.GetById(userId);           
+
+            string id;
+            if (User.Identity.IsAuthenticated)
+            {
+                id = _userManager.GetUserId(UserClaimsPrincipal);
+            }
+            else
+            {
+                id = GetOrCreateBasketId(); // вызов метода из контроллера или из сервиса, где реализована логика куки
+            }
+           
+            var cart = _cartsStorage.GetById(id);           
             
             var cartViewModel = cart.ToCartViewModel();
            

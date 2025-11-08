@@ -31,7 +31,10 @@ namespace OnlineShopWebApp.Controllers
         {
             if (Request.Cookies.ContainsKey(BasketIdCookieName))
             {
+
+                //Response.Cookies.Delete(BasketIdCookieName);
                 return Request.Cookies[BasketIdCookieName];
+
             }
             else
             {
@@ -49,6 +52,7 @@ namespace OnlineShopWebApp.Controllers
 
         public IActionResult Index()
         {
+
             var userId = _userManager.GetUserId(User);
             string idForCart = userId ?? GetOrCreateBasketId();
             

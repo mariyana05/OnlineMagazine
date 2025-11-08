@@ -17,7 +17,7 @@ namespace OnlineShop.Db
         {
             return _databaseContext.Carts
                  .Include(x => x.Items)
-                 .ThenInclude(x => x.Product)                 
+                 .ThenInclude(x => x.Product)
                  .FirstOrDefault(cart => cart.UserId == userId);
         }
         public void Add(Product product, string userId)
@@ -31,7 +31,7 @@ namespace OnlineShop.Db
                     Items = new List<CartItem>()
                     {
                         new CartItem()
-                        {                           
+                        {
                             Product = product,
                             Quantity = 1
                         }
@@ -71,13 +71,27 @@ namespace OnlineShop.Db
         }
         public void Clear(string userId)
         {
+            //var allCarts = _databaseContext.Carts.Include(c => c.Items).ToList();
+
+            //foreach (var cart in allCarts)
+            //{
+            //    // Удаляем все связанные элементы корзин
+            //    _databaseContext.CartItems.RemoveRange(cart.Items);
+
+            //    // Удаляем саму корзину
+            //    _databaseContext.Carts.Remove(cart);
+            //}
+
+            //_databaseContext.SaveChanges();
+
+
             var cartExists = GetById(userId);
             if (cartExists != null)
             {
                 _databaseContext.CartItems.RemoveRange(cartExists.Items);
                 _databaseContext.Carts.Remove(cartExists);
                 _databaseContext.SaveChanges();
-            }            
+            }
         }
 
     }
