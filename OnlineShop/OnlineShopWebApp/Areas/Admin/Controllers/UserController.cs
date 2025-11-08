@@ -29,7 +29,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Index()
         {
-            var users = _userManager.Users.ToList();
+            var users = _userManager.Users.Where(u => !u.IsDeleted).ToList();
             return View(users.ToUsersViewModels());
         }
         public IActionResult Add()
@@ -224,9 +224,21 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-        public IActionResult Delete(string name)
+        public IActionResult Delete(string login)
         {
-            //_userManager.Delete(login);
+            var user = _userManager.FindByNameAsync(login).Result;
+            if (user == null)
+            {
+                ModelState.AddModelError("", $"Пользователь с логином {login} не найден");
+                return View("Error");                
+            }
+            user.IsDeleted = true;
+            var result = _userManager.UpdateAsync(user).Result;
+            if (result.Succeeded)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }
