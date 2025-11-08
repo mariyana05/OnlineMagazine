@@ -21,11 +21,11 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
     public class UserController : Controller
     {
         private readonly UserManager<User> _userManager;
-        private readonly IRolesStorage _rolesStorage;
-        public UserController(UserManager<User> userManager, IRolesStorage rolesStorage)
+        private readonly RoleManager<IdentityRole> _roleManager;
+        public UserController(UserManager<User> userManager, RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
-            _rolesStorage = rolesStorage;
+            _roleManager = roleManager;
         }
         public IActionResult Index()
         {
