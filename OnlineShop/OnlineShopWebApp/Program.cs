@@ -49,7 +49,8 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
             builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();           
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
-           
+            builder.Services.AddScoped<IBasketService, BasketService>();
+
 
             var app = builder.Build();
            

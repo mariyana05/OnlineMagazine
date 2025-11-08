@@ -1,4 +1,6 @@
-﻿namespace OnlineShopWebApp.Models
+﻿using OnlineShopWebApp.Interface;
+
+namespace OnlineShopWebApp.Models
 {
     public class BasketService : IBasketService
     {
