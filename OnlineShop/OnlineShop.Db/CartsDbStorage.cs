@@ -72,8 +72,12 @@ namespace OnlineShop.Db
         public void Clear(string userId)
         {
             var cartExists = GetById(userId);
-            _databaseContext.Carts.Remove(cartExists);
-            _databaseContext.SaveChanges();
+            if (cartExists != null)
+            {
+                _databaseContext.CartItems.RemoveRange(cartExists.Items);
+                _databaseContext.Carts.Remove(cartExists);
+                _databaseContext.SaveChanges();
+            }            
         }
 
     }
