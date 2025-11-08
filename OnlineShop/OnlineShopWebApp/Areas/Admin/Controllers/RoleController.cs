@@ -52,9 +52,23 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
         [HttpPost]
-        public IActionResult Delete(Guid id)
+        public IActionResult Delete(string id)
         {
-            _rolesStorage.Delete(id);
+            var role = _roleManager.FindByIdAsync(id).Result;
+            if (role != null)
+            {
+                ModelState.AddModelError("", "Роль не найдена");
+                return RedirectToAction(nameof(Index));
+            }
+            var result = _roleManager.DeleteAsync(role).Result;
+            if(!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                return RedirectToAction(nameof(Index));
+            }
             return RedirectToAction(nameof(Index));
         }
     }
