@@ -27,7 +27,7 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
             string id;
             if (User.Identity.IsAuthenticated)
             {
-                id = _userManager.GetUserId(UserClaimsPrincipal);
+                id = _userManager.GetUserId(UserClaimsPrincipal); 
             }
             else
             {
