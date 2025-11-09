@@ -1,17 +1,20 @@
-﻿using OnlineShopWebApp.Interface;
+﻿using OnlineShop.Db.Models;
+using OnlineShopWebApp.Interface;
+
 
 namespace OnlineShopWebApp.Models
 {
     public class BasketService : IBasketService
     {
-        private const string BasketIdCookieName = "BasketId";
+        private readonly ICartsStorage _cartsStorage;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private const string BasketIdCookieName = "BasketId";
 
-        public BasketService(IHttpContextAccessor httpContextAccessor)
+        public BasketService(ICartsStorage cartsStorage, IHttpContextAccessor httpContextAccessor)
         {
+            _cartsStorage = cartsStorage;
             _httpContextAccessor = httpContextAccessor;
         }
-
         public string GetOrCreateBasketId()
         {
             var context = _httpContextAccessor.HttpContext;
@@ -30,6 +33,53 @@ namespace OnlineShopWebApp.Models
                 };
                 context.Response.Cookies.Append(BasketIdCookieName, newId, cookieOptions);
                 return newId;
+            }
+        }
+
+        /// <summary>
+        /// Объединяет корзину гостя с корзиной авторизованного пользователя,
+        /// обновляет cookie с новым идентификатором корзины пользователя
+        /// </summary>
+        public void MergeGuestBasketToUserBasket(string userId)
+        {
+            var context = _httpContextAccessor.HttpContext;
+
+            var guestBasketId = GetOrCreateBasketId();
+            var guestCart = _cartsStorage.GetById(guestBasketId);
+            var userCart = _cartsStorage.GetById(userId);
+
+            if (guestCart != null)
+            {
+                if (userCart == null)
+                {
+                    guestCart.UserId = userId;
+                    _cartsStorage.;
+                }
+                else
+                {
+                    foreach (var item in guestCart.Items)
+                    {
+                        var existingItem = userCart.Items.FirstOrDefault(i => i.ProductId == item.ProductId);
+                        if (existingItem != null)
+                        {
+                            existingItem.Quantity += item.Quantity;
+                        }
+                        else
+                        {
+                            userCart.Items.Add(item);
+                        }
+                    }
+                    _cartsStorage.Update(userCart);
+                    _cartsStorage.Delete(guestBasketId);
+                }
+
+                var cookieOptions = new CookieOptions
+                {
+                    Path = "/",
+                    HttpOnly = true,
+                    Expires = DateTimeOffset.UtcNow.AddDays(30)
+                };
+                context.Response.Cookies.Append(BasketIdCookieName, userId, cookieOptions);
             }
         }
     }

@@ -61,7 +61,7 @@ namespace OnlineShopWebApp.Controllers
             if (result.Succeeded)
             {
                 var userId = user.Id;
-                var guestBasketId = _basketService.GetOrCreateBasketId(HttpContext);
+                var guestBasketId = _basketService.GetOrCreateBasketId();
 
                 var guestCart = _cartsStorage.GetById(guestBasketId);               
 

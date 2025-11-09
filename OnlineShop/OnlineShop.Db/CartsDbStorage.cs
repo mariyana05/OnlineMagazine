@@ -106,7 +106,7 @@ namespace OnlineShop.Db
         public Cart MergeCart (Cart authorizedCart, Cart guestCart)
         {
             var mergeCart = new Cart();
-            var userCart = _cartsStorage.GetById(userId) ?? new Cart { Id = userId, Items = new List<CartItem>() };
+            var userCart = _databaseContext.GetById(userId) ?? new Cart { Id = userId, Items = new List<CartItem>() };
 
             if (guestCart != null && guestCart.Items.Any())
             {
@@ -123,13 +123,17 @@ namespace OnlineShop.Db
                     }
                 }
                 // Сохраняем обновленную корзину пользователя
-                _cartsStorage.Update(userCart);
+                _databaseContext.Update(userCart);
 
                 // Очищаем гостевую корзину
-                _cartsStorage.Clear(guestBasketId);
+                _databaseContext.Clear(guestBasketId);
             }
 
             return mergeCart;
+        }
+        public void Update(Cart cart)
+        {
+            _databaseContext.Update(cart);
         }
 
     }

@@ -9,6 +9,7 @@ namespace OnlineShop.Db.Models
         void Clear(string userId);
         Cart GetById(string userId);
         void Reduce(int productId, string userId);
+        void Update(Cart cart);
     }
 
 }
