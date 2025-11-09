@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 
 
 
@@ -11,12 +12,18 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
+        private readonly IBasketService _basketService;
+        private readonly ICartsStorage _cartsStorage;
 
         public AccountController(UserManager<User> userManager,
-            SignInManager<User> signInManager)
+            SignInManager<User> signInManager, IBasketService basketService,
+            ICartsStorage cartsStorage)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _basketService = basketService;
+            _cartsStorage = cartsStorage;
+
         }
         public IActionResult Index(string? returnUrl)
         {
@@ -29,6 +36,7 @@ namespace OnlineShopWebApp.Controllers
         }
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
+        
         {
             if (!ModelState.IsValid)
             {
@@ -52,6 +60,11 @@ namespace OnlineShopWebApp.Controllers
                 authorization.Password, authorization.IsRememberMe, false).Result;
             if (result.Succeeded)
             {
+                var userId = user.Id;
+                var guestBasketId = _basketService.GetOrCreateBasketId(HttpContext);
+
+                var guestCart = _cartsStorage.GetById(guestBasketId);               
+
                 return Redirect(authorization.ReturnUrl);
             }
             else

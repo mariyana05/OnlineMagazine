@@ -23,7 +23,6 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
         }
         public IViewComponentResult Invoke()
         {
-
             string id;
             if (User.Identity.IsAuthenticated)
             {
@@ -31,7 +30,7 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
             }
             else
             {
-                id = _basketService.GetOrCreateBasketId(HttpContext);// вызов метода из контроллера или из сервиса, где реализована логика куки
+                id = _basketService.GetOrCreateBasketId(HttpContext);
             }
            
             var cart = _cartsStorage.GetById(id);           

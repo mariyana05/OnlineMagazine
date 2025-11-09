@@ -8,7 +8,7 @@ using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
 {
-   [Authorize]
+   //[Authorize]
     public class OrderController : Controller
     {
         private readonly ICartsStorage _cartsStorage;
@@ -24,6 +24,11 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Index()
         {
+            if (!User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Index", "Account"); // Страница входа
+            }
+            
             var userId = _userManager.GetUserId(User);
             var cart = _cartsStorage.GetById(userId);
             var cartViewModel = cart.ToCartViewModel();
