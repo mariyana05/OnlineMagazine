@@ -52,6 +52,10 @@ namespace OnlineShopWebApp.Models
                 if (userCart == null)
                 {
                     guestCart.UserId = userId;
+                    foreach (var item in guestCart.Items)
+                    {
+                        item.Cart.Id = guestCart.Id;
+                    }
                     _cartsStorage.Update(guestCart);
                 }
                 else
