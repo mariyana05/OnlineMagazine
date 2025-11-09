@@ -39,7 +39,7 @@ namespace OnlineShopWebApp.Models
         /// Объединяет корзину гостя с корзиной авторизованного пользователя,
         /// обновляет cookie с новым идентификатором корзины пользователя
         /// </summary>
-        public void MergeGuestBasketToUserBasket(string userId)
+        public void MergeGuestBasketToUserBasket(string userId) 
         {
             var context = _httpContextAccessor.HttpContext;
 
