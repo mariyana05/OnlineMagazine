@@ -2,6 +2,6 @@
 {
     public interface IBasketService
     {
-        string GetOrCreateBasketId(HttpContext context);
+        string GetOrCreateBasketId();
     }
 }

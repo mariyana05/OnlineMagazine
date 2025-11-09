@@ -5,8 +5,16 @@ namespace OnlineShopWebApp.Models
     public class BasketService : IBasketService
     {
         private const string BasketIdCookieName = "BasketId";
-        public string GetOrCreateBasketId(HttpContext context)
+        private readonly IHttpContextAccessor _httpContextAccessor;
+
+        public BasketService(IHttpContextAccessor httpContextAccessor)
         {
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        public string GetOrCreateBasketId()
+        {
+            var context = _httpContextAccessor.HttpContext;
             if (context.Request.Cookies.ContainsKey(BasketIdCookieName))
             {
                 return context.Request.Cookies[BasketIdCookieName];
