@@ -31,6 +31,16 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Logout()
         {
+            foreach (var cookieKey in Request.Cookies.Keys)
+            {
+                Response.Cookies.Append(cookieKey, "", new CookieOptions
+                {
+                    Expires = DateTime.UtcNow.AddDays(-1),
+                    Secure = true,
+                    HttpOnly = true
+                });
+                Response.Cookies.Delete(cookieKey);
+            }
             _signInManager.SignOutAsync().Wait();
             return RedirectToAction(nameof(Index));
         }
@@ -59,8 +69,9 @@ namespace OnlineShopWebApp.Controllers
             var result = _signInManager.PasswordSignInAsync(authorization.Login,
                 authorization.Password, authorization.IsRememberMe, false).Result;
             if (result.Succeeded)
-            {
-                _basketService.MergeGuestBasketToUserBasket();
+            {   
+                var userId = user.Id;
+                _basketService.MergeGuestBasketToUserBasket(userId);
                 return Redirect(authorization.ReturnUrl);
             }
             else

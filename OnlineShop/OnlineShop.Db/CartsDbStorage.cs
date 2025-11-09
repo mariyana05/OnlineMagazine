@@ -71,7 +71,7 @@ namespace OnlineShop.Db
         }
         public void Update(Cart cart)
         {
-            _databaseContext.Update(cart);
+            _databaseContext.Carts.Update(cart);
             _databaseContext.SaveChanges();
         }
         public void Clear(string userId)
@@ -98,10 +98,10 @@ namespace OnlineShop.Db
 
             //foreach (var cart in allCarts)
             //{
-            //    Удаляем все связанные элементы корзин
+            //    //Удаляем все связанные элементы корзин
             //    _databaseContext.CartItems.RemoveRange(cart.Items);
 
-            //    Удаляем саму корзину
+            //    //Удаляем саму корзину
             //    _databaseContext.Carts.Remove(cart);
             //}
 
