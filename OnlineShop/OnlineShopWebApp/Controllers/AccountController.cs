@@ -60,11 +60,7 @@ namespace OnlineShopWebApp.Controllers
                 authorization.Password, authorization.IsRememberMe, false).Result;
             if (result.Succeeded)
             {
-                var userId = user.Id;
-                var guestBasketId = _basketService.GetOrCreateBasketId();
-
-                var guestCart = _cartsStorage.GetById(guestBasketId);               
-
+                _basketService.MergeGuestBasketToUserBasket();
                 return Redirect(authorization.ReturnUrl);
             }
             else

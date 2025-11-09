@@ -69,8 +69,20 @@ namespace OnlineShop.Db
             }
             _databaseContext.SaveChanges();
         }
+        public void Update(Cart cart)
+        {
+            _databaseContext.Update(cart);
+            _databaseContext.SaveChanges();
+        }
         public void Clear(string userId)
         {
+            var cartExists = GetById(userId);
+            if (cartExists != null)
+            {
+                _databaseContext.CartItems.RemoveRange(cartExists.Items);
+                _databaseContext.Carts.Remove(cartExists);
+                _databaseContext.SaveChanges();
+            }
             //            var idsToDelete = new List<Guid>
             //{
             //                Guid.Parse("ea9f401e-1d9e-4b1e-6ae1-08de1ee396a3")};
@@ -82,59 +94,21 @@ namespace OnlineShop.Db
             //            // Сохраняем изменения в базе данных
             //            _databaseContext.SaveChanges();
 
-            var allCarts = _databaseContext.Carts.Include(c => c.Items).ToList();
+            //var allCarts = _databaseContext.Carts.Include(c => c.Items).ToList();
 
-            foreach (var cart in allCarts)
-            {
-                // Удаляем все связанные элементы корзин
-                _databaseContext.CartItems.RemoveRange(cart.Items);
-
-                // Удаляем саму корзину
-                _databaseContext.Carts.Remove(cart);
-            }
-
-            _databaseContext.SaveChanges();
-
-            //var cartExists = GetById(userId);
-            //if (cartExists != null)
+            //foreach (var cart in allCarts)
             //{
-            //    _databaseContext.CartItems.RemoveRange(cartExists.Items);
-            //    _databaseContext.Carts.Remove(cartExists);
-            //    _databaseContext.SaveChanges();
+            //    Удаляем все связанные элементы корзин
+            //    _databaseContext.CartItems.RemoveRange(cart.Items);
+
+            //    Удаляем саму корзину
+            //    _databaseContext.Carts.Remove(cart);
             //}
-        }
-        public Cart MergeCart (Cart authorizedCart, Cart guestCart)
-        {
-            var mergeCart = new Cart();
-            var userCart = _databaseContext.GetById(userId) ?? new Cart { Id = userId, Items = new List<CartItem>() };
 
-            if (guestCart != null && guestCart.Items.Any())
-            {
-                foreach (var item in guestCart.Items)
-                {
-                    var existingItem = userCart.Items.FirstOrDefault(i => i.ProductId == item.ProductId);
-                    if (existingItem != null)
-                    {
-                        existingItem.Quantity += item.Quantity;
-                    }
-                    else
-                    {
-                        userCart.Items.Add(item);
-                    }
-                }
-                // Сохраняем обновленную корзину пользователя
-                _databaseContext.Update(userCart);
+            //_databaseContext.SaveChanges();
 
-                // Очищаем гостевую корзину
-                _databaseContext.Clear(guestBasketId);
-            }
-
-            return mergeCart;
-        }
-        public void Update(Cart cart)
-        {
-            _databaseContext.Update(cart);
-        }
+        }       
+        
 
     }
 }

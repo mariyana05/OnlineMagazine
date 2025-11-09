@@ -29,13 +29,10 @@ namespace OnlineShopWebApp.Controllers
             _userManager = userManager;
             _basketService = basketService;
         }
-        
-
         public IActionResult Index()
         {
-
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId(HttpContext);
+            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
             
             var cart = _cartsStorage.GetById(idForCart);   
             var cartViewModel = cart.ToCartViewModel();
@@ -45,7 +42,7 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Add(int productId)
         {
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId(HttpContext);
+            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
 
             var product = _productsStorage.GetById(productId);
             if (product != null)
@@ -58,7 +55,7 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Reduce(int productId)
         {
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId(HttpContext);
+            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
 
             _cartsStorage.Reduce(productId, idForCart);
             return RedirectToAction(nameof(Index));
@@ -66,7 +63,7 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Clear()
         {
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId(HttpContext);
+            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
 
             _cartsStorage.Clear(idForCart);
             return RedirectToAction(nameof(Index));

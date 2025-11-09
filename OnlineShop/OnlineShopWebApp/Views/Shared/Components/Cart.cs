@@ -30,7 +30,7 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
             }
             else
             {
-                id = _basketService.GetOrCreateBasketId(HttpContext);
+                id = _basketService.GetOrCreateBasketId();
             }
            
             var cart = _cartsStorage.GetById(id);           

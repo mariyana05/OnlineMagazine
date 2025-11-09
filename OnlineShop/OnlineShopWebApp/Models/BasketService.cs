@@ -35,7 +35,6 @@ namespace OnlineShopWebApp.Models
                 return newId;
             }
         }
-
         /// <summary>
         /// Объединяет корзину гостя с корзиной авторизованного пользователя,
         /// обновляет cookie с новым идентификатором корзины пользователя
@@ -53,13 +52,13 @@ namespace OnlineShopWebApp.Models
                 if (userCart == null)
                 {
                     guestCart.UserId = userId;
-                    _cartsStorage.;
+                    _cartsStorage.Update(guestCart);
                 }
                 else
                 {
                     foreach (var item in guestCart.Items)
                     {
-                        var existingItem = userCart.Items.FirstOrDefault(i => i.ProductId == item.ProductId);
+                        var existingItem = userCart.Items.FirstOrDefault(i => i.Product.Id == item.Product.Id);
                         if (existingItem != null)
                         {
                             existingItem.Quantity += item.Quantity;
@@ -70,9 +69,8 @@ namespace OnlineShopWebApp.Models
                         }
                     }
                     _cartsStorage.Update(userCart);
-                    _cartsStorage.Delete(guestBasketId);
+                    _cartsStorage.Clear(guestBasketId);
                 }
-
                 var cookieOptions = new CookieOptions
                 {
                     Path = "/",
