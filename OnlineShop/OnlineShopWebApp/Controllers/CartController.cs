@@ -25,8 +25,8 @@ namespace OnlineShopWebApp.Controllers
 
         public IActionResult Index()
         {
-            var userId = _userManager.FindByNameAsync(User);
-             var cart = _cartsStorage.GetById(Constants.UserId);
+            var userId = _userManager.GetUserId(User);
+             var cart = _cartsStorage.GetById(userId);
 
             var cartViewModel = cart.ToCartViewModel();
             return View(cartViewModel);
@@ -37,20 +37,23 @@ namespace OnlineShopWebApp.Controllers
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                _cartsStorage.Add(product, Constants.UserId);
+                var userId = _userManager.GetUserId(User);
+                _cartsStorage.Add(product, userId);
             }
             return RedirectToAction(nameof(Index));
         }
 
         public IActionResult Reduce(int productId)
         {
-            _cartsStorage.Reduce(productId, Constants.UserId);
+            var userId = _userManager.GetUserId(User);
+            _cartsStorage.Reduce(productId, userId);
 
             return RedirectToAction(nameof(Index));
         }
         public IActionResult Clear()
         {
-            _cartsStorage.Clear(Constants.UserId);
+            var userId = _userManager.GetUserId(User);
+            _cartsStorage.Clear(userId);
             return RedirectToAction(nameof(Index));
         }
 

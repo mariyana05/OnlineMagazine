@@ -1,28 +1,33 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
-using OnlineShopWebApp.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace OnlineShopWebApp.Views.Shared.Components.Cart
 {
     public class CartViewComponent : ViewComponent
     {
+        private readonly UserManager<User> _userManager;
         private readonly ICartsStorage _cartsStorage;
-        public CartViewComponent(ICartsStorage cartsStorage)
+        public CartViewComponent(ICartsStorage cartsStorage, UserManager<User> userManager)
         {
             _cartsStorage = cartsStorage;
+            _userManager = userManager;
         }
         public IViewComponentResult Invoke()
         {
-            var cart = _cartsStorage.GetById(Constants.UserId);           
-            
+            var userId = _userManager.GetUserId(User);
+
+            var cart = _cartsStorage.GetById(Constants.UserId);
+
             var cartViewModel = cart.ToCartViewModel();
-           
+
             var productCount = cartViewModel?.Quantity ?? 0;
 
             return View("Cart", productCount);
         }
-       
+
     }
 }
