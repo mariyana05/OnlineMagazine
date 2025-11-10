@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Models;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
-using OnlineShop.Db;
-using Microsoft.AspNetCore.Authorization;
+using OnlineShopWebApp.Models;
 
 
 namespace OnlineShopWebApp.Controllers
@@ -13,18 +14,19 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IProductsStorage _productsStorage;
         private readonly ICartsStorage _cartsStorage;
-        private readonly IUsersStorage _usersStorage;
+        private readonly UserManager<User> _userManager;
 
-        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage, IUsersStorage usersStorage)
+        public CartController(IProductsStorage productsStorage, ICartsStorage cartsStorage, UserManager<User> userManager)
         {
             _productsStorage = productsStorage;
             _cartsStorage = cartsStorage;
-            _usersStorage = usersStorage;
+            _userManager = userManager;
         }
-         
+
         public IActionResult Index()
-        {                      
-            var cart = _cartsStorage.GetById(Constants.UserId);         
+        {
+            var userId = _userManager.FindByNameAsync(User);
+             var cart = _cartsStorage.GetById(Constants.UserId);
 
             var cartViewModel = cart.ToCartViewModel();
             return View(cartViewModel);
@@ -39,7 +41,7 @@ namespace OnlineShopWebApp.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-       
+
         public IActionResult Reduce(int productId)
         {
             _cartsStorage.Reduce(productId, Constants.UserId);
@@ -51,6 +53,6 @@ namespace OnlineShopWebApp.Controllers
             _cartsStorage.Clear(Constants.UserId);
             return RedirectToAction(nameof(Index));
         }
-        
+
     }
 }
