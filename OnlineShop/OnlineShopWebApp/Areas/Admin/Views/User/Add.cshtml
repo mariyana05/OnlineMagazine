@@ -1,4 +1,4 @@
-﻿@model UserAccount
+﻿@model UserViewModel
 @{
     ViewData["Title"] = "Добавление пользователя";
 }
@@ -8,8 +8,7 @@
 <form method="post">
     <div class="row justify-content-center mt-2 mb-2" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
         <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All" style="margin-bottom: 0.25rem;"></div>
-        <div class="col-6 mb-2" style="margin-bottom: 0.5rem;">
-            <input type="hidden" name="id" value="@Model.Id" />
+        <div class="col-6 mb-2" style="margin-bottom: 0.5rem;">           
             <p style="margin-bottom: 0.5rem;">
                 <label class="form-label" asp-for="@Model.Login" style="margin-bottom: 0.1rem;"></label><br />
                 <input class="form-control" asp-for="@Model.Login" />
@@ -26,9 +25,9 @@
                 <span asp-validation-for="@Model.Name" class="text-danger"></span>
             </p>
             <p style="margin-bottom: 0.5rem;">
-                <label class="form-label" asp-for="@Model.Phone" style="margin-bottom: 0.1rem;"></label><br />
-                <input type="number" class="form-control" asp-for="@Model.Phone" />
-                <span asp-validation-for="@Model.Phone" class="text-danger"></span>
+                <label class="form-label" asp-for="@Model.PhoneNumber" style="margin-bottom: 0.1rem;"></label><br />
+                <input type="number" class="form-control" asp-for="@Model.PhoneNumber" />
+                <span asp-validation-for="@Model.PhoneNumber" class="text-danger"></span>
             </p>
             <p style="margin-bottom: 0.5rem;">
                 <label class="form-label" asp-for="@Model.Password" style="margin-bottom: 0.1rem;"></label><br />

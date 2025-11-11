@@ -1,14 +1,13 @@
 ﻿
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation; 
 using Microsoft.AspNetCore.Mvc.Rendering;
-using OnlineShopWebApp.Areas.Admin.Models;
 using System.ComponentModel.DataAnnotations;
 
 namespace OnlineShopWebApp.Models
 {
-    public class UserAccount
+    public class UserViewModel
     {
-        public Guid Id { get; set; }
+        public string? Id { get; set; }
 
         [Required(ErrorMessage = "Не указан логин")]
         [DataType(DataType.EmailAddress)]
@@ -30,7 +29,7 @@ namespace OnlineShopWebApp.Models
         [Required(ErrorMessage = "Не указан телефон покупателя")]
         [DataType(DataType.PhoneNumber)]
         [StringLength(16, MinimumLength = 5, ErrorMessage = "Телефон должен быть от 5 до 16 символов")]
-        public string Phone { get; set; }
+        public string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "Не указан пароль")]
         [DataType(DataType.Password)]

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace OnlineShopWebApp.Models
 {
@@ -15,6 +16,8 @@ namespace OnlineShopWebApp.Models
         [DataType(DataType.Password)]
         [Display(Name = "Пароль", Prompt = "Введите ваш пароль")]
         public string Password { get; set; }
+        [ValidateNever]
+        public string? ReturnUrl { get; set; } = "/";
 
         [Required]
         [Display(Name = "Запомнить меня")]

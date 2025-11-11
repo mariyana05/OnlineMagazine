@@ -1,11 +1,13 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace OnlineShopWebApp.Models
 {
     public class Registration
     {
         [Required(ErrorMessage = "Не указан логин")]
-        [DataType(DataType.EmailAddress)]
+        //[DataType(DataType.EmailAddress)]
+        [EmailAddress(ErrorMessage = "Некорректный формат email")]
         [StringLength(30,MinimumLength = 5, ErrorMessage = "Длина логина от 5 до 30 символов")]
         [Display(Name = "Логин (Email)", Prompt = "Введите ваш email")]
         public string Login { get; set; }
@@ -36,6 +38,8 @@ namespace OnlineShopWebApp.Models
         [Compare("Password", ErrorMessage = "Пароли не совпадают")]
         [Display(Name = "Подтвердите пароль", Prompt = "Подтвердите пароль")]
         public string СonfirmationPassword { get; set; }
+        [ValidateNever]
+        public string? ReturnUrl { get; set; }
         
      }
 }

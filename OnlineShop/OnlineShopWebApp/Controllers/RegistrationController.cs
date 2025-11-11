@@ -1,43 +1,63 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using OnlineShop.Db;
+using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using System.Net;
 
 namespace OnlineShopWebApp.Controllers
 {
     public class RegistrationController : Controller
     {
-        private readonly IUsersStorage _usersStorage;
-        private readonly IRolesStorage _rolesStorage;
+        private readonly UserManager<User> _userManager;
+        private readonly SignInManager<User> _signInManager;
 
-       public RegistrationController(IUsersStorage usersStorage, IRolesStorage rolesStorage)
-        {
-            _usersStorage = usersStorage;    
-            _rolesStorage = rolesStorage;
+        public RegistrationController(UserManager<User> userManager,
+            SignInManager<User> signInManager)
+        {           
+            _userManager = userManager;
+            _signInManager = signInManager;
         }
-        public IActionResult Index()
+        public IActionResult Index(string? returnUrl)
         {
-            return View();
+            return View(new Registration() { ReturnUrl = returnUrl ?? "/" });
         }
         [HttpPost]
         public IActionResult Registration(Registration registration)
         {
+            if (!ModelState.IsValid)
+            {
+                return View("Index", registration);
+            }
+
             if (registration.Login == registration.Password)
             {
-                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
-                return View("Index");
+                ModelState.AddModelError("Password", "Имя и пароль не должны совпадать");
+                return View("Index", registration);
             }
-            var userExist = _usersStorage.GetByName(registration.Login);
-            if (userExist != null)
+
+            if (_userManager.FindByNameAsync(registration.Login).Result != null)
             {
-                ModelState.AddModelError("", "Пользователь с таким именем уже существует");
-                return View("Index");
+                ModelState.AddModelError("Login", "Пользователь с таким именем уже существует");
+                return View("Index", registration);
             }
-            if (ModelState.IsValid)
-            {                 
-                _usersStorage.Add(registration);
+
+            User user = new User() { Email = registration.Login, UserName = registration.Login };
+            var result = _userManager.CreateAsync(user, registration.Password).Result;
+
+            if (result.Succeeded)
+            {
+                _userManager.AddToRoleAsync(user, Constants.UserRoleName).Wait();
+                _signInManager.SignInAsync(user, false).Wait();
+                return Redirect(registration.ReturnUrl);
             }
-            return RedirectToAction(nameof(Index), "Home");
+            else
+            {
+                ModelState.AddModelError("", "Пароль должен быть сложнее");
+                return View("Index", registration);
+            }
         }
     }
 }

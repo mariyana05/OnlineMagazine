@@ -1,44 +1,65 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using OnlineShopWebApp.Models;
+using OnlineShop.Db.Models;
+
 
 
 namespace OnlineShopWebApp.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly IUsersStorage _usersStorage;
-        public AccountController(IUsersStorage usersStorage)
+        private readonly UserManager<User> _userManager;
+        private readonly SignInManager<User> _signInManager;
+
+        public AccountController(UserManager<User> userManager,
+            SignInManager<User> signInManager)
         {
-            _usersStorage = usersStorage;
+            _userManager = userManager;
+            _signInManager = signInManager;
         }
-        public IActionResult Index()
+        public IActionResult Index(string? returnUrl)
         {
-            return View();
+            return View(new Authorization() { ReturnUrl = returnUrl ?? "/" });
+        }
+        public IActionResult Logout()
+        {
+            _signInManager.SignOutAsync().Wait();
+            return RedirectToAction(nameof(Index));
         }
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
         {
-            if (authorization.Login == authorization.Password)
+            if (!ModelState.IsValid)
             {
-                ModelState.AddModelError("", "Имя и пароль не должны совпадать");
-                return View("Index");
+                return View("Index", authorization);
             }
-            
-            var userAccount = _usersStorage.GetByName(authorization.Login);
-            if (userAccount == null)
+
+            var user = _userManager.FindByNameAsync(authorization.Login).Result;
+            if (user == null)
             {
                 ModelState.AddModelError("", "Такого пользователя не существует");
-                return View("Index");
+                return View("Index", authorization);
             }
 
-            if(authorization.Password != userAccount.Password)
+            if (!_userManager.CheckPasswordAsync(user, authorization.Password).Result)
             {
                 ModelState.AddModelError("", "Неверный пароль");
-                return View("Index");
-            }           
+                return View("Index", authorization);
+            }
 
-            return RedirectToAction (nameof(Index), "Home");
+            var result = _signInManager.PasswordSignInAsync(authorization.Login,
+                authorization.Password, authorization.IsRememberMe, false).Result;
+            if (result.Succeeded)
+            {
+                return Redirect(authorization.ReturnUrl);
+            }
+            else
+            {
+                ModelState.AddModelError("", "Неверный логин или пароль");
+                return View("Index", authorization);
+            }
+
         }
-
     }
 }

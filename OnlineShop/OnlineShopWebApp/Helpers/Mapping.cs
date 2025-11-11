@@ -1,4 +1,7 @@
-﻿using OnlineShop.Db.Models;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using OnlineShop.Db.Models;
+using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Models;
 namespace OnlineShopWebApp.Helpers
 {
@@ -89,7 +92,7 @@ namespace OnlineShopWebApp.Helpers
                 Cost = productViewModel.Cost,
                 Description = productViewModel.Description,
                 PhotoPath = productViewModel.PhotoPath,
-            };        
+            };
         }
         public static Order ToOrderDbModel(this OrderViewModel orderViewModel)
         {
@@ -119,7 +122,7 @@ namespace OnlineShopWebApp.Helpers
             var orderViewModels = new List<OrderViewModel>();
             foreach (var orderDbModel in orderDbModels)
             {
-                var orderViewModel = orderDbModel.ToOrderViewModel();               
+                var orderViewModel = orderDbModel.ToOrderViewModel();
                 orderViewModels.Add(orderViewModel);
             }
             return orderViewModels;
@@ -147,7 +150,7 @@ namespace OnlineShopWebApp.Helpers
                 Phone = deliveryUserViewModel.Phone,
                 Comment = deliveryUserViewModel.Comment,
                 Date = deliveryUserViewModel.Date
-            };            
+            };
         }
         public static DeliveryUserViewModel ToDeliveryUserViewModelModel(this DeliveryUser deliveryUserDbModel)
         {
@@ -161,6 +164,37 @@ namespace OnlineShopWebApp.Helpers
                 Comment = deliveryUserDbModel.Comment,
                 Date = deliveryUserDbModel.Date
             };
+        }
+        public static List<UserViewModel> ToUsersViewModels(this List<User> usersDb)
+        {
+            var usersViewModel = new List<UserViewModel>();
+            foreach (var userDb in usersDb)
+            {
+                usersViewModel.Add(ToUserViewModel(userDb));
+            }
+            return usersViewModel;
+        }
+        public static UserViewModel ToUserViewModel(this User userDb, string role = null)
+        {            
+            return new UserViewModel
+            {
+                Id = userDb.Id,
+                Login = userDb.UserName,
+                SurName = userDb.SurName,
+                Name = userDb.Name,
+                PhoneNumber = userDb.PhoneNumber,
+                RegistrationDateTime = userDb.RegistrationDateTime,
+                Role = role,
+                Password = userDb.PasswordHash
+            };
+        }
+        public static List<SelectListItem> GetRolesDropdownItems(this IEnumerable<IdentityRole> roles)
+        {
+            return roles.Select(r => new SelectListItem
+            {
+                Value = r.Name,
+                Text = r.Name
+            }).ToList();
         }
     }
 

@@ -1,4 +1,4 @@
-﻿@model List<UserAccount>
+﻿@model List<UserViewModel>
 @{
     ViewData["Title"] = "Пользователи";
 }
@@ -38,13 +38,13 @@
                             <td>@Model[i].Login</td>
                             <td>@Model[i].SurName</td>
                             <td>@Model[i].Name</td>
-                            <td>@Model[i].Phone</td>
+                            <td>@Model[i].PhoneNumber</td>
                             <td align="left">
                                 <a class="text-success"
                                    asp-area="Admin"
                                    asp-controller="User"
                                    asp-action="Details"
-                                   asp-route-Id="@Model[i].Id">
+                                   asp-route-id="@Model[i].Id">
                                     Подробнее
                                 </a>
                             </td>

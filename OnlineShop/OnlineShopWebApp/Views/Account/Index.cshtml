@@ -6,8 +6,11 @@
 <div class="text-center text-uppercase text-success mb-5 mt-5">
     <h2 class="row-title">Вход</h2>
 </div>
+
 <form method="post">
+    
     <div class="row justify-content-center mt-3">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
         <div class="text-danger fw-bold text-uppercase" asp-validation-summary="All"></div>
         <div class="col-6 mb-3">
             <p>
@@ -37,7 +40,8 @@
     <div class="text-center m-3">
         <a class="btn text-decoration-underline"
            asp-controller="Registration"
-           asp-action="Registration">
+           asp-action="Registration"
+           asp-route-registration=@Model.ReturnUrl>            
             Регистрация нового пользователя
         </a>
     </div>
