@@ -18,9 +18,9 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
         }
         public IViewComponentResult Invoke()
         {
-            var userId = _userManager.GetUserId(User);
+            var userId = _userManager.GetUserId(UserClaimsPrincipal);
 
-            var cart = _cartsStorage.GetById(Constants.UserId);
+            var cart = _cartsStorage.GetById(userId);
 
             var cartViewModel = cart.ToCartViewModel();
 
