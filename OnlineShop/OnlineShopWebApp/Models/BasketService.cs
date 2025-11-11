@@ -69,6 +69,7 @@ namespace OnlineShopWebApp.Models
                         }
                         else
                         {
+                            item.Cart.Id = userCart.Id;
                             userCart.Items.Add(item);
                         }
                     }

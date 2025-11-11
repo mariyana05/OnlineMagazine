@@ -48,7 +48,7 @@ namespace OnlineShop.Db
             }
             else
             {
-                var cartItem = _databaseContext.CartItems.FirstOrDefault(item => item.Product.Id == product.Id);
+                var cartItem = _databaseContext.CartItems.FirstOrDefault(item => item.Product.Id == product.Id && item.Cart.Id == cartExists.Id);
                 if (cartItem != null)
                 {
                     cartItem.Quantity += 1;
@@ -78,11 +78,11 @@ namespace OnlineShop.Db
         }
         public void Update(Cart cart)
         {
-            //var updatingCart = GetByCartId(cart.Id);
-            //if (updatingCart != null)
-            //{
-            //    updatingCart.UserId = cart.UserId;
-            //}
+            var updatingCart = GetByCartId(cart.Id);
+            if (updatingCart != null)
+            {
+                updatingCart.UserId = cart.UserId;
+            }
             _databaseContext.Carts.Update(cart);
             _databaseContext.SaveChanges();
         }
@@ -96,18 +96,18 @@ namespace OnlineShop.Db
                 _databaseContext.SaveChanges();
             }
 
-            //        var idsToDelete = new List<Guid>
-            //        {
-            //                        Guid.Parse("e34919ca-35cb-4960-06a5-08de1fbd8e7b")
-            //        /* Guid.Parse("63fd9e57-f746-4e79-6d47-08de1fba4ef9")*/};
+            ////var idsToDelete = new List<Guid>
+            ////        {
+            ////                        Guid.Parse("ed66c2c8-bcb1-410e-ee03-08de1fce69c3")
+            ////        /* Guid.Parse("63fd9e57-f746-4e79-6d47-08de1fba4ef9")*/};
 
-            //    var itemsToDelete = _databaseContext.CartItems.Where(ci => idsToDelete.Contains(ci.Id)).ToList();
+            ////var itemsToDelete = _databaseContext.CartItems.Where(ci => idsToDelete.Contains(ci.Id)).ToList();
 
-            //    // Удаляем их из контекста
-            //    _databaseContext.CartItems.RemoveRange(itemsToDelete);
+            ////// Удаляем их из контекста
+            ////_databaseContext.CartItems.RemoveRange(itemsToDelete);
 
-            //        // Сохраняем изменения в базе данных
-            //        _databaseContext.SaveChanges();
+            ////// Сохраняем изменения в базе данных
+            ////_databaseContext.SaveChanges();
 
             //var allCarts = _databaseContext.Carts.Include(c => c.Items).ToList();
 

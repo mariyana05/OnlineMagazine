@@ -42,12 +42,12 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Add(int productId)
         {
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
+            string cardId = userId ?? _basketService.GetOrCreateBasketId();
 
             var product = _productsStorage.GetById(productId);
             if (product != null)
             {
-                _cartsStorage.Add(product, idForCart);
+                _cartsStorage.Add(product, cardId);
             }
             return RedirectToAction(nameof(Index));
         }
