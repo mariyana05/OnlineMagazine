@@ -26,14 +26,16 @@ namespace OnlineShop.Db
                 _databaseContext.Favorites.Add(new Favorite()
                 {
                     UserId = userId,
-                    Products = new List<Product>() { product }
+                    Products = new List<Product>() 
+                    { 
+                        product 
+                    }
                 });
             }
             else
             {
-                bool productExists = favoriteExists.Products
-                    .Any(p => p.Id == product.Id);
-                if (!productExists)
+                var existingProduct = favoriteExists.Products.FirstOrDefault(p => p.Id == product.Id);
+                if (existingProduct == null)
                 {
                     favoriteExists.Products.Add(product);
                 }
