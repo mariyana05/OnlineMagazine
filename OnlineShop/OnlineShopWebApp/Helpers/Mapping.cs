@@ -34,7 +34,6 @@ namespace OnlineShopWebApp.Helpers
                 Products = ToProductsDb(favoriteViewModel.Products)
             };
         }
-
         
         public static List<ProductViewModel> ToProductViewModels(this List<Product> products)
         {
@@ -118,8 +117,9 @@ namespace OnlineShopWebApp.Helpers
             var productsDb = new List<Product>();
             foreach (var productViewModel in productViewModels)
             {
-                var productDbItem = productViewModel.ToProductDbModel();
-            }
+                var productDb = productViewModel.ToProductDbModel();
+                productsDb.Add(productDb);
+            }            
             return productsDb.ToList();
         }
         public static Product ToProductDbModel(this ProductViewModel productViewModel)
