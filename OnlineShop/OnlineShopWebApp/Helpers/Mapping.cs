@@ -7,6 +7,35 @@ namespace OnlineShopWebApp.Helpers
 {
     public static class Mapping
     {
+        public static FavoriteViewModel ToFavoriteViewModel(this Favorite favorite)
+        {
+            if (favorite == null)
+            {
+                return null;
+            }
+            return new FavoriteViewModel
+            {
+                Id = favorite.Id,
+                UserId = favorite.UserId,
+                Products = ToProductViewModels(favorite.Products)
+            };
+        }
+        
+        public static Favorite ToFavoriteDbModel(this FavoriteViewModel favoriteViewModel)
+        {
+            if (favoriteViewModel == null)
+            {
+                return null;
+            }
+            return new Favorite
+            {
+                Id = favoriteViewModel.Id,
+                UserId = favoriteViewModel.UserId,
+                Products = ToProductsDb(favoriteViewModel.Products)
+            };
+        }
+
+        
         public static List<ProductViewModel> ToProductViewModels(this List<Product> products)
         {
             var productsViewModel = new List<ProductViewModel>();
@@ -68,6 +97,7 @@ namespace OnlineShopWebApp.Helpers
                 Items = ToCartItemDbModels(cartViewModel.Items)
             };
         }
+
         private static List<CartItem> ToCartItemDbModels(this List<CartItemViewModel> cartViewModelItems)
         {
             var cartDbItems = new List<CartItem>();
@@ -82,6 +112,15 @@ namespace OnlineShopWebApp.Helpers
                 cartDbItems.Add(cartDbItem);
             }
             return cartDbItems;
+        }
+        public static List<Product> ToProductsDb (this List<ProductViewModel> productViewModels)
+        {
+            var productsDb = new List<Product>();
+            foreach (var productViewModel in productViewModels)
+            {
+                var productDbItem = productViewModel.ToProductDbModel();
+            }
+            return productsDb.ToList();
         }
         public static Product ToProductDbModel(this ProductViewModel productViewModel)
         {

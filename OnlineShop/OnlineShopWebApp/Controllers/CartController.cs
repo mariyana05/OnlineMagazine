@@ -13,8 +13,7 @@ namespace OnlineShopWebApp.Controllers
 {
     //[Authorize]
     public class CartController : Controller
-    {
-        
+    {       
 
         private readonly IProductsStorage _productsStorage;
         private readonly ICartsStorage _cartsStorage;
@@ -32,9 +31,9 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Index()
         {
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
+            string cardId = userId ?? _basketService.GetOrCreateBasketId();
             
-            var cart = _cartsStorage.GetById(idForCart);   
+            var cart = _cartsStorage.GetById(cardId);   
             var cartViewModel = cart.ToCartViewModel();
             return View(cartViewModel);
         }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
+using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Controllers
@@ -15,16 +16,25 @@ namespace OnlineShopWebApp.Controllers
         private readonly IProductsStorage _productsStorage;
         private readonly IFavoriteStorage _favoriteStorage;
         private readonly UserManager<User> _userManager;
-        public FavoriteController(IProductsStorage productsStorage, UserManager<User> userManager, IFavoriteStorage favoriteStorage)
+        private readonly IBasketService _basketService;
+        public FavoriteController(IProductsStorage productsStorage, UserManager<User> userManager, IFavoriteStorage favoriteStorage,
+            IBasketService basketService)
         {
             _productsStorage = productsStorage;
             _favoriteStorage = favoriteStorage;
             _userManager = userManager;
+            _basketService = basketService;
         }
         public IActionResult Index()
         {
             var userId = _userManager.GetUserId(User);
-            var favorite = _favoriteStorage.GetById(userId);
+            var favoriteId = userId ?? _basketService.GetOrCreateBasketId();
+            
+            var favorite = _favoriteStorage.GetById(favoriteId);
+            var favoriteViewModel = favorite.
+
+          
+
             return View(favorite?.Products.ToProductViewModels() ?? new List<ProductViewModel>());
         }
 
