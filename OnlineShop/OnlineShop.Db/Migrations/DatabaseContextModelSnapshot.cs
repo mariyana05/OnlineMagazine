@@ -22,6 +22,21 @@ namespace OnlineShop.Db.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("FavoriteProduct", b =>
+                {
+                    b.Property<Guid>("FavoritesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ProductsId")
+                        .HasColumnType("int");
+
+                    b.HasKey("FavoritesId", "ProductsId");
+
+                    b.HasIndex("ProductsId");
+
+                    b.ToTable("FavoriteProduct");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -281,9 +296,6 @@ namespace OnlineShop.Db.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("FavoriteId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
@@ -291,8 +303,6 @@ namespace OnlineShop.Db.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FavoriteId");
 
                     b.ToTable("Products");
 
@@ -400,6 +410,21 @@ namespace OnlineShop.Db.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("FavoriteProduct", b =>
+                {
+                    b.HasOne("OnlineShop.Db.Models.Favorite", null)
+                        .WithMany()
+                        .HasForeignKey("FavoritesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OnlineShop.Db.Models.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -479,21 +504,9 @@ namespace OnlineShop.Db.Migrations
                     b.Navigation("DeliveryUser");
                 });
 
-            modelBuilder.Entity("OnlineShop.Db.Models.Product", b =>
-                {
-                    b.HasOne("OnlineShop.Db.Models.Favorite", null)
-                        .WithMany("Products")
-                        .HasForeignKey("FavoriteId");
-                });
-
             modelBuilder.Entity("OnlineShop.Db.Models.Cart", b =>
                 {
                     b.Navigation("Items");
-                });
-
-            modelBuilder.Entity("OnlineShop.Db.Models.Favorite", b =>
-                {
-                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("OnlineShop.Db.Models.Order", b =>
