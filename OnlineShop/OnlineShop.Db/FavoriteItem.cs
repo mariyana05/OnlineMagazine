@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 
 namespace OnlineShop.Db
 {
-    public class FavoriteItem
-    {
-        public Guid Id { get; set; }
-        public Product Product { get; set; }
-        public Favorite Favorite { get; set; }
-    }
+    //public class FavoriteItem
+    //{
+    //    public Guid Id { get; set; }
+    //    public Product Product { get; set; }
+    //    public Favorite Favorite { get; set; }
+    //}
 }
