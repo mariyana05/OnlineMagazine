@@ -62,9 +62,9 @@ namespace OnlineShopWebApp.Controllers
         public IActionResult Clear()
         {
             var userId = _userManager.GetUserId(User);
-            string idForCart = userId ?? _basketService.GetOrCreateBasketId();
+            string cardId = userId ?? _basketService.GetOrCreateBasketId();
 
-            _cartsStorage.Clear(idForCart);
+            _cartsStorage.Clear(cardId);
             return RedirectToAction(nameof(Index));
         }
         

@@ -62,5 +62,11 @@ namespace OnlineShop.Db
                 _databaseContext.SaveChanges();
             }
         }
+
+        public void Update(Favorite favorite)
+        {
+            _databaseContext.Favorites.Update(favorite);
+            _databaseContext.SaveChanges();
+        }
     }
 }

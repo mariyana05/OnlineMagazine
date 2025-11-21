@@ -72,6 +72,7 @@ namespace OnlineShopWebApp.Controllers
             {   
                 var userId = user.Id;
                 _basketService.MergeGuestBasketToUserBasket(userId);
+                _basketService.MergeGuestFavoriteToUserFavorite(userId);
                 return Redirect(authorization.ReturnUrl);
             }
             else

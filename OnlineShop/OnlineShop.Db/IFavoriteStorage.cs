@@ -8,5 +8,6 @@ namespace OnlineShop.Db.Models
         void Add(Product product, string userId);
         void Clear(string userId);
         void Delete(int productId, string userId);
+        void Update(Favorite favorite);
     }
 }
