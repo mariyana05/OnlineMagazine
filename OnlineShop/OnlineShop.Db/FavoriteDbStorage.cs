@@ -15,7 +15,7 @@ namespace OnlineShop.Db
         public Favorite? GetById(string userId)
         {
             return _databaseContext.Favorites
-                .Include(x => x.Products)
+                .Include(x => x.FavoriteProducts)
                 .FirstOrDefault(x => x.UserId == userId);
         }
         public void Add(Product product, string userId)
@@ -26,18 +26,21 @@ namespace OnlineShop.Db
                 _databaseContext.Favorites.Add(new Favorite()
                 {
                     UserId = userId,
-                    Products = new List<Product>() 
-                    { 
-                        product 
+                    FavoriteProducts = new List<FavoriteProduct>()
+                    {
+                       new FavoriteProduct{ Product = product }                       
                     }
                 });
             }
             else
             {
-                var existingProduct = favoriteExists.Products.FirstOrDefault(p => p.Id == product.Id);
+                var existingProduct = favoriteExists.FavoriteProducts.FirstOrDefault(favoriteproduct => favoriteproduct.Product.Id == product.Id);
                 if (existingProduct == null)
                 {
-                    favoriteExists.Products.Add(product);
+                    favoriteExists.FavoriteProducts.Add(new FavoriteProduct
+                    { 
+                        Product = product 
+                    });
                 }
             }
             _databaseContext.SaveChanges();

@@ -10,9 +10,7 @@ namespace OnlineShop.Db
     public class FavoriteProduct
     {
         public Guid FavoriteId { get; set; }
-        public Favorite Favorite { get; set; }
-
-        public int ProductId { get; set; }
+        public Favorite Favorite { get; set; }        
         public Product Product { get; set; }
     }
 }
