@@ -78,12 +78,11 @@ namespace OnlineShop.Db
         }
         public void Update(Cart cart)
         {
-            //var updatingCart = GetByCartId(cart.Id);
-            //if (updatingCart != null)
-            //{
-            //    updatingCart.UserId = cart.UserId;
-            //}
-            _databaseContext.Carts.Update(cart);
+            var updatingCart = GetByCartId(cart.Id);
+            if (updatingCart != null)
+            {
+                updatingCart.UserId = cart.UserId;
+            }            
             _databaseContext.SaveChanges();
         }
         public void Clear(string userId)

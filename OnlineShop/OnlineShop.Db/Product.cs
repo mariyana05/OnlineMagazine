@@ -12,7 +12,7 @@ namespace OnlineShop.Db.Models
         public string Description { get; set; }
         public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";
         public List<CartItem> CartItems {get; set;} = new List<CartItem>();
-        public List<FavoriteProduct> Favorites { get; set; } = new List<FavoriteProduct>();
+        public List<FavoriteItem> FavoriteItems { get; set; } = new List<FavoriteItem>();
        
     }
 }

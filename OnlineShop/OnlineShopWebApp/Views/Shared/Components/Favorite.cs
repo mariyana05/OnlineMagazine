@@ -32,7 +32,7 @@ namespace OnlineShopWebApp.Views.Shared.Components
             }
             
             var favorite = _favoriteStorage.GetById(id);
-            var productCount = favorite?.Products.Count ?? 0;
+            var productCount = favorite?.Items.Count ?? 0;
 
             return View("Favorite", productCount);
 

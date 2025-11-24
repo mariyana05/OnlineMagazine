@@ -7,7 +7,7 @@ namespace OnlineShop.Db.Models
     {
         public Guid Id { get; set; }
         public string UserId {  get; set; }
-        public List<FavoriteProduct> FavoriteProducts { get; set; } = new List<FavoriteProduct>();
+        public List<FavoriteItem> Items { get; set; } = new List<FavoriteItem>();
               
     }
 }

@@ -13,16 +13,15 @@ namespace OnlineShopWebApp.Controllers
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
         private readonly IBasketService _basketService;
-        private readonly ICartsStorage _cartsStorage;
+        
 
         public AccountController(UserManager<User> userManager,
-            SignInManager<User> signInManager, IBasketService basketService,
-            ICartsStorage cartsStorage)
+            SignInManager<User> signInManager, IBasketService basketService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _basketService = basketService;
-            _cartsStorage = cartsStorage;
+           
 
         }
         public IActionResult Index(string? returnUrl)

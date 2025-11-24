@@ -13,12 +13,14 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
+        private readonly IBasketService _basketService;
 
         public RegistrationController(UserManager<User> userManager,
-            SignInManager<User> signInManager)
+            SignInManager<User> signInManager, IBasketService basketService)
         {           
             _userManager = userManager;
             _signInManager = signInManager;
+            _basketService = basketService;
         }
         public IActionResult Index(string? returnUrl)
         {
@@ -51,6 +53,9 @@ namespace OnlineShopWebApp.Controllers
             {
                 _userManager.AddToRoleAsync(user, Constants.UserRoleName).Wait();
                 _signInManager.SignInAsync(user, false).Wait();
+                var userId = user.Id;
+                _basketService.MergeGuestBasketToUserBasket(userId);
+                _basketService.MergeGuestFavoriteToUserFavorite(userId);                
                 return Redirect(registration.ReturnUrl);
             }
             else

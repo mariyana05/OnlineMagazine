@@ -30,8 +30,9 @@ namespace OnlineShopWebApp.Controllers
             var userId = _userManager.GetUserId(User);
             var favoriteId = userId ?? _basketService.GetOrCreateBasketId();
             
-            var favorite = _favoriteStorage.GetById(favoriteId);    
-            return View(favorite?.Products.ToProductViewModels() ?? new List<ProductViewModel>());
+            var favorite = _favoriteStorage.GetById(favoriteId);
+            var favoriteViewModel = favorite.ToFavoriteViewModel();
+            return View(favoriteViewModel);
         }
 
         public IActionResult Add(int productId)

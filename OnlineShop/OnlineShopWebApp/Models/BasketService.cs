@@ -71,7 +71,7 @@ namespace OnlineShopWebApp.Models
                         }
                         else
                         {
-                            item.Cart.Id = userCart.Id;
+                            item.Cart = userCart;
                             userCart.Items.Add(item);
                         }
                     }
@@ -100,17 +100,17 @@ namespace OnlineShopWebApp.Models
                 if (userFavorite == null)
                 {
                     guestFavorite.UserId = userId;
-                    guestFavorite.Products = guestFavorite.Products;
+                    guestFavorite.Items = guestFavorite.Items;
                     _favoriteStorage.Update(guestFavorite);
                 }
                 else
                 {
-                    foreach (var product in guestFavorite.Products)
+                    foreach (var item in guestFavorite.Items)
                     {
-                        var existingProduct = userFavorite.Products.FirstOrDefault(product => product.Id == product.Id);
-                        if (existingProduct == null)                        
+                        var existingItem = userFavorite.Items.FirstOrDefault(p => p.Product.Id == item.Product.Id);
+                        if (existingItem == null)                        
                         {
-                            userFavorite.Products.Add(product);                           
+                            userFavorite.Items.Add(item);                           
                         }
                     }
                     _favoriteStorage.Update(userFavorite);
