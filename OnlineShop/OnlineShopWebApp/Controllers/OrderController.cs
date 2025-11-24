@@ -23,7 +23,7 @@ namespace OnlineShopWebApp.Controllers
             _userManager = userManager;
         }
         public IActionResult Index()
-        {
+        {                
             var userId = _userManager.GetUserId(User);
             var cart = _cartsStorage.GetById(userId);
             var cartViewModel = cart.ToCartViewModel();

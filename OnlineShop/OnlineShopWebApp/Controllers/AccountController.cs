@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using OnlineShopWebApp.Models;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Interface;
+using OnlineShopWebApp.Models;
 
 
 
@@ -11,12 +12,18 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
+        private readonly IBasketService _basketService;
+        private readonly ICartsStorage _cartsStorage;
 
         public AccountController(UserManager<User> userManager,
-            SignInManager<User> signInManager)
+            SignInManager<User> signInManager, IBasketService basketService,
+            ICartsStorage cartsStorage)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _basketService = basketService;
+            _cartsStorage = cartsStorage;
+
         }
         public IActionResult Index(string? returnUrl)
         {
@@ -24,11 +31,22 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Logout()
         {
+            foreach (var cookieKey in Request.Cookies.Keys)
+            {
+                Response.Cookies.Append(cookieKey, "", new CookieOptions
+                {
+                    Expires = DateTime.UtcNow.AddDays(-1),
+                    Secure = true,
+                    HttpOnly = true
+                });
+                Response.Cookies.Delete(cookieKey);
+            }
             _signInManager.SignOutAsync().Wait();
             return RedirectToAction(nameof(Index));
         }
         [HttpPost]
         public IActionResult Authorization(Authorization authorization)
+        
         {
             if (!ModelState.IsValid)
             {
@@ -51,7 +69,9 @@ namespace OnlineShopWebApp.Controllers
             var result = _signInManager.PasswordSignInAsync(authorization.Login,
                 authorization.Password, authorization.IsRememberMe, false).Result;
             if (result.Succeeded)
-            {
+            {   
+                var userId = user.Id;
+                _basketService.MergeGuestBasketToUserBasket(userId);
                 return Redirect(authorization.ReturnUrl);
             }
             else

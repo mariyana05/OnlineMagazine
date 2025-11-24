@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Helpers;
+using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 
 namespace OnlineShopWebApp.Views.Shared.Components.Cart
@@ -11,16 +12,28 @@ namespace OnlineShopWebApp.Views.Shared.Components.Cart
     {
         private readonly ICartsStorage _cartsStorage;
         private readonly UserManager<User> _userManager;
+        private readonly IBasketService _basketService;
+
         public CartViewComponent(ICartsStorage cartsStorage,
-            UserManager<User> userManager)
+            UserManager<User> userManager, IBasketService basketService)
         {
             _cartsStorage = cartsStorage;
             _userManager = userManager;
+            _basketService = basketService;
         }
         public IViewComponentResult Invoke()
         {
-            var userId = _userManager.GetUserId(UserClaimsPrincipal);
-            var cart = _cartsStorage.GetById(userId);           
+            string id;
+            if (User.Identity.IsAuthenticated)
+            {
+                id = _userManager.GetUserId(UserClaimsPrincipal); 
+            }
+            else
+            {
+                id = _basketService.GetOrCreateBasketId();
+            }
+           
+            var cart = _cartsStorage.GetById(id);           
             
             var cartViewModel = cart.ToCartViewModel();
            
