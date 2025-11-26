@@ -82,8 +82,7 @@ namespace OnlineShop.Db
             if (updatingCart != null)
             {
                 updatingCart.UserId = cart.UserId;
-            }
-            _databaseContext.Carts.Update(cart);
+            }            
             _databaseContext.SaveChanges();
         }
         public void Clear(string userId)
@@ -94,33 +93,7 @@ namespace OnlineShop.Db
                 _databaseContext.CartItems.RemoveRange(cartExists.Items);
                 _databaseContext.Carts.Remove(cartExists);
                 _databaseContext.SaveChanges();
-            }
-
-            ////var idsToDelete = new List<Guid>
-            ////        {
-            ////                        Guid.Parse("ed66c2c8-bcb1-410e-ee03-08de1fce69c3")
-            ////        /* Guid.Parse("63fd9e57-f746-4e79-6d47-08de1fba4ef9")*/};
-
-            ////var itemsToDelete = _databaseContext.CartItems.Where(ci => idsToDelete.Contains(ci.Id)).ToList();
-
-            ////// Удаляем их из контекста
-            ////_databaseContext.CartItems.RemoveRange(itemsToDelete);
-
-            ////// Сохраняем изменения в базе данных
-            ////_databaseContext.SaveChanges();
-
-            //var allCarts = _databaseContext.Carts.Include(c => c.Items).ToList();
-
-            //foreach (var cart in allCarts)
-            //{
-            //    //Удаляем все связанные элементы корзин
-            //    _databaseContext.CartItems.RemoveRange(cart.Items);
-
-            //    //Удаляем саму корзину
-            //    _databaseContext.Carts.Remove(cart);
-            //}
-
-            //_databaseContext.SaveChanges();
+            }            
 
         }
 

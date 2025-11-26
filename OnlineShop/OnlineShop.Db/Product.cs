@@ -11,11 +11,8 @@ namespace OnlineShop.Db.Models
         public decimal Cost { get; set; }
         public string Description { get; set; }
         public string PhotoPath { get; set; } = "/img/imgDoctor.jpg";
-        public List<CartItem> CartItems {get; set;}
+        public List<CartItem> CartItems {get; set;} = new List<CartItem>();
+        public List<FavoriteItem> FavoriteItems { get; set; } = new List<FavoriteItem>();
        
-        public Product() 
-        { 
-            CartItems = new List<CartItem>();
-        }
     }
 }

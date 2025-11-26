@@ -155,6 +155,27 @@ namespace OnlineShop.Db.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("OnlineShop.Db.FavoriteItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FavoriteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FavoriteId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("FavoriteItems");
+                });
+
             modelBuilder.Entity("OnlineShop.Db.Models.Cart", b =>
                 {
                     b.Property<Guid>("Id")
@@ -281,9 +302,6 @@ namespace OnlineShop.Db.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("FavoriteId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
@@ -291,8 +309,6 @@ namespace OnlineShop.Db.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FavoriteId");
 
                     b.ToTable("Products");
 
@@ -451,6 +467,23 @@ namespace OnlineShop.Db.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("OnlineShop.Db.FavoriteItem", b =>
+                {
+                    b.HasOne("OnlineShop.Db.Models.Favorite", "Favorite")
+                        .WithMany("Items")
+                        .HasForeignKey("FavoriteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OnlineShop.Db.Models.Product", "Product")
+                        .WithMany("FavoriteItems")
+                        .HasForeignKey("ProductId");
+
+                    b.Navigation("Favorite");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("OnlineShop.Db.Models.CartItem", b =>
                 {
                     b.HasOne("OnlineShop.Db.Models.Cart", "Cart")
@@ -479,13 +512,6 @@ namespace OnlineShop.Db.Migrations
                     b.Navigation("DeliveryUser");
                 });
 
-            modelBuilder.Entity("OnlineShop.Db.Models.Product", b =>
-                {
-                    b.HasOne("OnlineShop.Db.Models.Favorite", null)
-                        .WithMany("Products")
-                        .HasForeignKey("FavoriteId");
-                });
-
             modelBuilder.Entity("OnlineShop.Db.Models.Cart", b =>
                 {
                     b.Navigation("Items");
@@ -493,7 +519,7 @@ namespace OnlineShop.Db.Migrations
 
             modelBuilder.Entity("OnlineShop.Db.Models.Favorite", b =>
                 {
-                    b.Navigation("Products");
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("OnlineShop.Db.Models.Order", b =>
@@ -504,6 +530,8 @@ namespace OnlineShop.Db.Migrations
             modelBuilder.Entity("OnlineShop.Db.Models.Product", b =>
                 {
                     b.Navigation("CartItems");
+
+                    b.Navigation("FavoriteItems");
                 });
 #pragma warning restore 612, 618
         }

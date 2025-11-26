@@ -10,7 +10,7 @@ namespace OnlineShop.Db.Models
         public DbSet<Cart> Carts { get; set; }
         public DbSet<CartItem> CartItems { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
-        public DbSet<Order> Orders { get; set; }
+        public DbSet<Order> Orders { get; set; }        
 
         public DatabaseContext(DbContextOptions <DatabaseContext> options)
             : base(options)

@@ -8,12 +8,14 @@ namespace OnlineShopWebApp.Models
     {
         private readonly ICartsStorage _cartsStorage;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IFavoriteStorage _favoriteStorage;
         private const string BasketIdCookieName = "BasketId";
 
-        public BasketService(ICartsStorage cartsStorage, IHttpContextAccessor httpContextAccessor)
+        public BasketService(ICartsStorage cartsStorage, IHttpContextAccessor httpContextAccessor, IFavoriteStorage favoriteStorage)
         {
             _cartsStorage = cartsStorage;
             _httpContextAccessor = httpContextAccessor;
+            _favoriteStorage = favoriteStorage;
         }
         public string GetOrCreateBasketId()
         {
@@ -69,12 +71,50 @@ namespace OnlineShopWebApp.Models
                         }
                         else
                         {
-                            item.Cart.Id = userCart.Id;
+                            item.Cart = userCart;
                             userCart.Items.Add(item);
                         }
                     }
                     _cartsStorage.Update(userCart);
                     _cartsStorage.Clear(guestBasketId);
+                }
+                var cookieOptions = new CookieOptions
+                {
+                    Path = "/",
+                    HttpOnly = true,
+                    Expires = DateTimeOffset.UtcNow.AddDays(30)
+                };
+                context.Response.Cookies.Append(BasketIdCookieName, userId, cookieOptions);
+            }
+        }
+        public void MergeGuestFavoriteToUserFavorite(string userId)
+        {
+            var context = _httpContextAccessor.HttpContext;
+
+            var guestFavoriteId = GetOrCreateBasketId();
+            var guestFavorite = _favoriteStorage.GetById(guestFavoriteId);
+            var userFavorite = _favoriteStorage.GetById(userId);
+
+            if (guestFavorite != null)
+            {
+                if (userFavorite == null)
+                {
+                    guestFavorite.UserId = userId;
+                    guestFavorite.Items = guestFavorite.Items;
+                    _favoriteStorage.Update(guestFavorite);
+                }
+                else
+                {
+                    foreach (var item in guestFavorite.Items)
+                    {
+                        var existingItem = userFavorite.Items.FirstOrDefault(p => p.Product.Id == item.Product.Id);
+                        if (existingItem == null)                        
+                        {
+                            userFavorite.Items.Add(item);                           
+                        }
+                    }
+                    _favoriteStorage.Update(userFavorite);
+                    _favoriteStorage.Clear(guestFavorite.Id.ToString());
                 }
                 var cookieOptions = new CookieOptions
                 {

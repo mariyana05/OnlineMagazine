@@ -1,12 +1,67 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using OnlineShop.Db;
 using OnlineShop.Db.Models;
-using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Models;
+
 namespace OnlineShopWebApp.Helpers
 {
     public static class Mapping
     {
+        public static FavoriteViewModel ToFavoriteViewModel(this Favorite favorite)
+        {
+            if (favorite == null)
+            {
+                return null;
+            }
+            return new FavoriteViewModel
+            {
+                Id = favorite.Id,
+                UserId = favorite.UserId,
+                Items = ToFavoriteItemsViewModel(favorite.Items)
+            };
+        }
+        private static List<FavoriteItemViewModel> ToFavoriteItemsViewModel(List<FavoriteItem> favoriteItems)
+        {
+            var favoriteItemsViewModel = new List<FavoriteItemViewModel>();
+            foreach(var favoriteItem in favoriteItems)
+            {
+                favoriteItemsViewModel.Add(new FavoriteItemViewModel
+                {
+                    FavoriteId = favoriteItem.FavoriteId,
+                    Product = favoriteItem.Product.ToProductViewModel()
+                });                
+            }
+            return favoriteItemsViewModel;
+        }
+
+        public static Favorite ToFavoriteDbModel(this FavoriteViewModel favoriteViewModel)
+        {
+            if (favoriteViewModel == null)
+            {
+                return null;
+            }
+            return new Favorite
+            {
+                Id = favoriteViewModel.Id,
+                UserId = favoriteViewModel.UserId,
+                Items = ToFavoriteProductsDb(favoriteViewModel.Items)
+            };
+        }         
+        private static List<FavoriteItem> ToFavoriteProductsDb(List<FavoriteItemViewModel> favoriteProductsViewModel)
+        {
+            var favoriteProductsDb = new List<FavoriteItem>();
+            foreach (var favoriteProductViewModel in favoriteProductsViewModel)
+            {
+                favoriteProductsDb.Add(new FavoriteItem
+                {
+                    FavoriteId = favoriteProductViewModel.FavoriteId,
+                    Product = favoriteProductViewModel.Product.ToProductDbModel()
+                });
+            }
+            return favoriteProductsDb;
+        }
+
         public static List<ProductViewModel> ToProductViewModels(this List<Product> products)
         {
             var productsViewModel = new List<ProductViewModel>();
@@ -82,6 +137,16 @@ namespace OnlineShopWebApp.Helpers
                 cartDbItems.Add(cartDbItem);
             }
             return cartDbItems;
+        }
+        public static List<Product> ToProductsDb (this List<ProductViewModel> productViewModels)
+        {
+            var productsDb = new List<Product>();
+            foreach (var productViewModel in productViewModels)
+            {
+                var productDb = productViewModel.ToProductDbModel();
+                productsDb.Add(productDb);
+            }            
+            return productsDb.ToList();
         }
         public static Product ToProductDbModel(this ProductViewModel productViewModel)
         {
