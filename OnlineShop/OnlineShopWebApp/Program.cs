@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Identity;
+п»їusing Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using Review.Domain;
 using Serilog;
 namespace OnlineShopWebApp
 {
@@ -14,14 +15,17 @@ namespace OnlineShopWebApp
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // добавляем DatabaseContext в качестве сервиса в приложении
+            // РґРѕР±Р°РІР»СЏРµРј DatabaseContext РІ РєР°С‡РµСЃС‚РІРµ СЃРµСЂРІРёСЃР° РІ РїСЂРёР»РѕР¶РµРЅРёРё
             builder.Services.AddDbContext<DatabaseContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
-
+           
+            builder.Services.AddDbContext<DataBaseContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("reviews")));
+            
             builder.Services.AddIdentity<User, IdentityRole>()
                .AddEntityFrameworkStores<DatabaseContext>();
 
-            // настройки кук
+            // РЅР°СЃС‚СЂРѕР№РєРё РєСѓРє
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.ExpireTimeSpan = TimeSpan.FromHours(8);
@@ -67,18 +71,18 @@ namespace OnlineShopWebApp
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
-            // ? ИСПРАВЛЕНИЕ: Migrate ТОЛЬКО в Development!
+            // вњ… РРЎРџР РђР’Р›Р•РќРР•: Migrate РўРћР›Р¬РљРћ РІ Development!
             //using (var scope = app.Services.CreateScope())
             //{
             //    var env = app.Services.GetRequiredService<IWebHostEnvironment>();
-            //    if (env.IsDevelopment())  // ? Только dev!
+            //    if (env.IsDevelopment())  // вњ… РўРѕР»СЊРєРѕ dev!
             //    {
             //        var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
             //        db.Database.Migrate();
             //    }
             //}
 
-            // Добавляем инициализацию Identity
+            // Р”РѕР±Р°РІР»СЏРµРј РёРЅРёС†РёР°Р»РёР·Р°С†РёСЋ Identity
             using (var scope = app.Services.CreateScope())
             {
                 var services = scope.ServiceProvider;
