@@ -28,7 +28,7 @@ namespace OnlineShopWebApp.Models
                 .ThenInclude(x => x.Product)
                 .ToList() ;
         }
-        public Order? GetById(Guid orderId)
+        public Order GetById(Guid orderId)
         {
             return _databaseContext.Orders
                 .Include(x => x.DeliveryUser)

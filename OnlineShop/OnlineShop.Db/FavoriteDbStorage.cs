@@ -2,6 +2,7 @@
 using OnlineShop.Db.Models;
 using System.Collections.Generic;
 using System.Linq;
+using Review.Domain;
 
 namespace OnlineShop.Db
 {
@@ -12,7 +13,7 @@ namespace OnlineShop.Db
         {
             _databaseContext = databaseContext;
         }
-        public Favorite? GetById(string userId)
+        public Favorite GetById(string userId)
         {
             return _databaseContext.Favorites
                 .Include(x => x.Items)

@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineShopWebApp", "OnlineS
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineShop.Db", "OnlineShop.Db\OnlineShop.Db.csproj", "{F3FA148E-ADB8-4A58-AA46-40760DC81AE7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Review.Domain", "..\..\ASP.NET Core_10_VIP_NewWebApiProject\Review.Domain\Review.Domain.csproj", "{D2F1242C-EDDF-5B9A-A0C6-7407924F39C6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{F3FA148E-ADB8-4A58-AA46-40760DC81AE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F3FA148E-ADB8-4A58-AA46-40760DC81AE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F3FA148E-ADB8-4A58-AA46-40760DC81AE7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2F1242C-EDDF-5B9A-A0C6-7407924F39C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2F1242C-EDDF-5B9A-A0C6-7407924F39C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2F1242C-EDDF-5B9A-A0C6-7407924F39C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2F1242C-EDDF-5B9A-A0C6-7407924F39C6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
