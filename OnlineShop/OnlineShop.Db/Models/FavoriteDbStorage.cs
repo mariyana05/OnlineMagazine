@@ -1,10 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OnlineShop.Db.Models;
 using System.Collections.Generic;
 using System.Linq;
-using Review.Domain;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public class FavoriteDbStorage : IFavoriteStorage
     {

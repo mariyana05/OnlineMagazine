@@ -14,12 +14,4 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Models\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\ASP.NET Core_10_VIP_NewWebApiProject\Review.Domain\Review.Domain.csproj" />
-  </ItemGroup>
-
 </Project>

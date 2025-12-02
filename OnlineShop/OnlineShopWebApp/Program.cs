@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using OnlineShop.Db;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
-using Review.Domain;
 using Serilog;
+
 namespace OnlineShopWebApp
 {
     public class Program
@@ -17,10 +16,9 @@ namespace OnlineShopWebApp
 
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
+               options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
            
-            builder.Services.AddDbContext<DataBaseContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("reviews")));
+            
             
             builder.Services.AddIdentity<User, IdentityRole>()
                .AddEntityFrameworkStores<DatabaseContext>();
@@ -71,16 +69,16 @@ namespace OnlineShopWebApp
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
-            // ✅ ИСПРАВЛЕНИЕ: Migrate ТОЛЬКО в Development!
-            //using (var scope = app.Services.CreateScope())
-            //{
-            //    var env = app.Services.GetRequiredService<IWebHostEnvironment>();
-            //    if (env.IsDevelopment())  // ✅ Только dev!
-            //    {
-            //        var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-            //        db.Database.Migrate();
-            //    }
-            //}
+             //✅ ИСПРАВЛЕНИЕ: Migrate ТОЛЬКО в Development!
+            using (var scope = app.Services.CreateScope())
+            {
+                var env = app.Services.GetRequiredService<IWebHostEnvironment>();
+                if (env.IsDevelopment())  // ✅ Только dev!
+                {
+                    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+                    db.Database.Migrate();
+                }
+            }
 
             // Добавляем инициализацию Identity
             using (var scope = app.Services.CreateScope())

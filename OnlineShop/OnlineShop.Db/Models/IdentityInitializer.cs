@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using OnlineShop.Db.Models;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public class IdentityInitializer
     {

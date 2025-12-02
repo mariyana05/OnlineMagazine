@@ -1,12 +1,11 @@
-﻿using OnlineShop.Db.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     [Table("FavoriteItems")]
     public class FavoriteItem

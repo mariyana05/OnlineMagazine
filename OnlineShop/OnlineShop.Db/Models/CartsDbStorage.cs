@@ -1,10 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OnlineShop.Db.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace OnlineShop.Db
+namespace OnlineShop.Db.Models
 {
     public class CartsDbStorage : ICartsStorage
     {

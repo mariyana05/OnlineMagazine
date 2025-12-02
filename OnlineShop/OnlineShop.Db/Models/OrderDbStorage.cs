@@ -1,11 +1,10 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
-using OnlineShop.Db.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace OnlineShopWebApp.Models
+namespace OnlineShop.Db.Models
 {
     public class OrdersDbStorage : IOrdersStorage
     {
