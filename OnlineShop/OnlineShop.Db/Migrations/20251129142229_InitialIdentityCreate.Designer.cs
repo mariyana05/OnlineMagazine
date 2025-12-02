@@ -12,8 +12,8 @@ using OnlineShop.Db.Models;
 namespace OnlineShop.Db.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20251121172824_AddFavoriteInProduct")]
-    partial class AddFavoriteInProduct
+    [Migration("20251129142229_InitialIdentityCreate")]
+    partial class InitialIdentityCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,21 +24,6 @@ namespace OnlineShop.Db.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-            modelBuilder.Entity("FavoriteProduct", b =>
-                {
-                    b.Property<Guid>("FavoritesId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("ProductsId")
-                        .HasColumnType("int");
-
-                    b.HasKey("FavoritesId", "ProductsId");
-
-                    b.HasIndex("ProductsId");
-
-                    b.ToTable("FavoriteProduct");
-                });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
@@ -171,6 +156,27 @@ namespace OnlineShop.Db.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("OnlineShop.Db.FavoriteItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FavoriteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FavoriteId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("FavoriteItems");
                 });
 
             modelBuilder.Entity("OnlineShop.Db.Models.Cart", b =>
@@ -413,21 +419,6 @@ namespace OnlineShop.Db.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("FavoriteProduct", b =>
-                {
-                    b.HasOne("OnlineShop.Db.Models.Favorite", null)
-                        .WithMany()
-                        .HasForeignKey("FavoritesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OnlineShop.Db.Models.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -479,6 +470,23 @@ namespace OnlineShop.Db.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("OnlineShop.Db.FavoriteItem", b =>
+                {
+                    b.HasOne("OnlineShop.Db.Models.Favorite", "Favorite")
+                        .WithMany("Items")
+                        .HasForeignKey("FavoriteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OnlineShop.Db.Models.Product", "Product")
+                        .WithMany("FavoriteItems")
+                        .HasForeignKey("ProductId");
+
+                    b.Navigation("Favorite");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("OnlineShop.Db.Models.CartItem", b =>
                 {
                     b.HasOne("OnlineShop.Db.Models.Cart", "Cart")
@@ -512,6 +520,11 @@ namespace OnlineShop.Db.Migrations
                     b.Navigation("Items");
                 });
 
+            modelBuilder.Entity("OnlineShop.Db.Models.Favorite", b =>
+                {
+                    b.Navigation("Items");
+                });
+
             modelBuilder.Entity("OnlineShop.Db.Models.Order", b =>
                 {
                     b.Navigation("Items");
@@ -520,6 +533,8 @@ namespace OnlineShop.Db.Migrations
             modelBuilder.Entity("OnlineShop.Db.Models.Product", b =>
                 {
                     b.Navigation("CartItems");
+
+                    b.Navigation("FavoriteItems");
                 });
 #pragma warning restore 612, 618
         }

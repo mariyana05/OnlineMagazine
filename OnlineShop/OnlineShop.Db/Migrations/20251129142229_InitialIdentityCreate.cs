@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OnlineShop.Db.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class InitialIdentityCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -35,6 +35,7 @@ namespace OnlineShop.Db.Migrations
                     SurName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     RegistrationDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -94,6 +95,22 @@ namespace OnlineShop.Db.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Favorites", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Products",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Cost = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhotoPath = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Products", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -223,24 +240,26 @@ namespace OnlineShop.Db.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Products",
+                name: "FavoriteItems",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Cost = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhotoPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    FavoriteId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    FavoriteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ProductId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Products", x => x.Id);
+                    table.PrimaryKey("PK_FavoriteItems", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Products_Favorites_FavoriteId",
+                        name: "FK_FavoriteItems_Favorites_FavoriteId",
                         column: x => x.FavoriteId,
                         principalTable: "Favorites",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_FavoriteItems_Products_ProductId",
+                        column: x => x.ProductId,
+                        principalTable: "Products",
                         principalColumn: "Id");
                 });
 
@@ -276,12 +295,12 @@ namespace OnlineShop.Db.Migrations
 
             migrationBuilder.InsertData(
                 table: "Products",
-                columns: new[] { "Id", "Cost", "Description", "FavoriteId", "Name", "PhotoPath" },
+                columns: new[] { "Id", "Cost", "Description", "Name", "PhotoPath" },
                 values: new object[,]
                 {
-                    { 1, 100m, "Description1", null, "Product1", "/img/imgDoctor.jpg" },
-                    { 2, 200m, "Description2", null, "Product2", "/img/imgDoctor.jpg" },
-                    { 3, 300m, "Description3", null, "Product3", "/img/imgDoctor.jpg" }
+                    { 1, 100m, "Description1", "Product1", "/img/imgDoctor.jpg" },
+                    { 2, 200m, "Description2", "Product2", "/img/imgDoctor.jpg" },
+                    { 3, 300m, "Description3", "Product3", "/img/imgDoctor.jpg" }
                 });
 
             migrationBuilder.CreateIndex(
@@ -339,14 +358,19 @@ namespace OnlineShop.Db.Migrations
                 column: "ProductId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_FavoriteItems_FavoriteId",
+                table: "FavoriteItems",
+                column: "FavoriteId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_FavoriteItems_ProductId",
+                table: "FavoriteItems",
+                column: "ProductId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Orders_DeliveryUserId",
                 table: "Orders",
                 column: "DeliveryUserId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Products_FavoriteId",
-                table: "Products",
-                column: "FavoriteId");
         }
 
         /// <inheritdoc />
@@ -371,6 +395,9 @@ namespace OnlineShop.Db.Migrations
                 name: "CartItems");
 
             migrationBuilder.DropTable(
+                name: "FavoriteItems");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
@@ -383,13 +410,13 @@ namespace OnlineShop.Db.Migrations
                 name: "Orders");
 
             migrationBuilder.DropTable(
+                name: "Favorites");
+
+            migrationBuilder.DropTable(
                 name: "Products");
 
             migrationBuilder.DropTable(
                 name: "DeliveryUser");
-
-            migrationBuilder.DropTable(
-                name: "Favorites");
         }
     }
 }

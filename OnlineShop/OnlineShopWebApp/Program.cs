@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db.Models;
-using OnlineShopWebApp.Areas.Admin.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using Serilog;
@@ -17,9 +16,7 @@ namespace OnlineShopWebApp
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
                options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
-           
-            
-            
+                      
             builder.Services.AddIdentity<User, IdentityRole>()
                .AddEntityFrameworkStores<DatabaseContext>();
 
@@ -68,8 +65,18 @@ namespace OnlineShopWebApp
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+             
+            using (var scope = app.Services.CreateScope())
+            {
+                var env = app.Services.GetRequiredService<IWebHostEnvironment>();
+                if (env.IsDevelopment())  
+                {
+                    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+                    db.Database.Migrate();
+                }
+            }
 
-             //✅ ИСПРАВЛЕНИЕ: Migrate ТОЛЬКО в Development!
+            // Применяем миграции
             using (var scope = app.Services.CreateScope())
             {
                 var env = app.Services.GetRequiredService<IWebHostEnvironment>();
