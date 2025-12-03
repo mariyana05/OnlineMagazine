@@ -53,7 +53,7 @@ namespace OnlineShopWebApp
             builder.Services.AddSession(); // Для хранения токена
             builder.Services.AddHttpClient<IReviewService, ReviewService>("ReviewApi", client =>
             {
-                client.BaseAddress = new Uri("https://localhost:7001/");
+                client.BaseAddress = new Uri("https://localhost:7274/");
             }).AddHttpMessageHandler<AuthDelegatingHandler>();
 
             builder.Services.AddScoped<AuthService>();
@@ -63,6 +63,8 @@ namespace OnlineShopWebApp
             app.UseSerilogRequestLogging();
             app.UseHttpsRedirection();
             app.UseRouting();
+
+            app.UseSession();
             app.UseAuthentication();
             app.UseAuthorization();
 
@@ -84,18 +86,7 @@ namespace OnlineShopWebApp
                     var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
                     db.Database.Migrate();
                 }
-            }
-
-            // Применяем миграции
-            using (var scope = app.Services.CreateScope())
-            {
-                var env = app.Services.GetRequiredService<IWebHostEnvironment>();
-                if (env.IsDevelopment())  // ✅ Только dev!
-                {
-                    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-                    db.Database.Migrate();
-                }
-            }
+            }            
 
             // Добавляем инициализацию Identity
             using (var scope = app.Services.CreateScope())
