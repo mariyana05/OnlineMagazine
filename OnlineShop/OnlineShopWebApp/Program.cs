@@ -48,6 +48,16 @@ namespace OnlineShopWebApp
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<IBasketService, BasketService>();
 
+            // Добавляем сервисы для Review API и сессий
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddSession(); // Для хранения токена
+            builder.Services.AddHttpClient<IReviewService, ReviewService>("ReviewApi", client =>
+            {
+                client.BaseAddress = new Uri("https://localhost:7001/");
+            }).AddHttpMessageHandler<AuthDelegatingHandler>();
+
+            builder.Services.AddScoped<AuthService>();
+            builder.Services.AddScoped<IReviewService, ReviewService>();
             var app = builder.Build();
 
             app.UseSerilogRequestLogging();
