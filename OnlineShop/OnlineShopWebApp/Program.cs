@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using OnlineShopWebApp.Services;
 using Serilog;
 
 namespace OnlineShopWebApp
@@ -45,10 +46,11 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
             builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
-            builder.Services.AddHttpContextAccessor();
+            //builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<IBasketService, BasketService>();
 
             // Добавляем сервисы для Review API и сессий
+            builder.Services.AddTransient<AuthDelegatingHandler>();
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddSession(); // Для хранения токена
             builder.Services.AddHttpClient<IReviewService, ReviewService>("ReviewApi", client =>
@@ -56,8 +58,11 @@ namespace OnlineShopWebApp
                 client.BaseAddress = new Uri("https://localhost:7274/");
             }).AddHttpMessageHandler<AuthDelegatingHandler>();
 
-            builder.Services.AddScoped<AuthService>();
-            builder.Services.AddScoped<IReviewService, ReviewService>();
+            builder.Services.AddHttpClient<AuthService>(client =>
+            {
+                client.BaseAddress = new Uri("https://localhost:7274/"); // Ваш API
+            });
+           
             var app = builder.Build();
 
             app.UseSerilogRequestLogging();

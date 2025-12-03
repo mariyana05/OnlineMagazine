@@ -1,6 +1,6 @@
 ﻿using OnlineShopWebApp.Interface;
 
-namespace OnlineShopWebApp.Models
+namespace OnlineShopWebApp.Services
 {
     public class AuthService : IAuthService
     {
