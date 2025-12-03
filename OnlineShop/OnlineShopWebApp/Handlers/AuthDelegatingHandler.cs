@@ -1,7 +1,7 @@
 ﻿using OnlineShopWebApp.Interface;
 using System.Net.Http.Headers;
 
-namespace OnlineShopWebApp.Handler
+namespace OnlineShopWebApp.Handlers
 {
     public class AuthDelegatingHandler : DelegatingHandler
     {

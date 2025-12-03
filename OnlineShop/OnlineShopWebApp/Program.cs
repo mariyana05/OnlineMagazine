@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db.Models;
+using OnlineShopWebApp.Handlers;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Services;
@@ -68,7 +69,7 @@ namespace OnlineShopWebApp
             app.UseSerilogRequestLogging();
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseCors("AllowAny");
             app.UseSession();
             app.UseAuthentication();
             app.UseAuthorization();
