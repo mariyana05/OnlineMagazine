@@ -14,6 +14,12 @@ namespace OnlineShopWebApp
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddControllers().AddNewtonsoftJson(options =>
+    {
+        // Настройки Newtonsoft.Json
+        options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+        options.SerializerSettings.NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore;
+    });
 
             // добавляем DatabaseContext в качестве сервиса в приложении
             builder.Services.AddDbContext<DatabaseContext>(options =>
@@ -47,18 +53,23 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
             builder.Services.AddScoped<IBasketService, BasketService>();
-
-            builder.Services.AddHttpClient<IAuthService, AuthService>(client =>
+            builder.Services.AddTransient<AuthDelegatingHandler>();
+            // 1. TokenService — БЕЗ handler
+            builder.Services.AddHttpClient<ITokenService, TokenService>(client =>
             {
                 client.BaseAddress = new Uri("https://localhost:7274/");
-                client.Timeout = TimeSpan.FromSeconds(30);
             });
 
-            builder.Services.AddHttpClient<IReviewService, ReviewService>(client =>
+            // 2. ApiService — С handler (автоматическая регистрация Transient)
+            builder.Services.AddHttpClient<IApiService, ApiService>(client =>
             {
                 client.BaseAddress = new Uri("https://localhost:7274/");
-                client.Timeout = TimeSpan.FromSeconds(30);
-            });
+                client.Timeout = TimeSpan.FromSeconds(90);
+            })
+            .AddHttpMessageHandler<AuthDelegatingHandler>(); // ← Всё!
+
+
+            builder.Services.AddTransient<IReviewService, ReviewService>();
 
             var app = builder.Build();
 
@@ -68,7 +79,6 @@ namespace OnlineShopWebApp
             app.UseCors("AllowAny");            
             app.UseAuthentication();
             app.UseAuthorization();
-
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "MyArea",

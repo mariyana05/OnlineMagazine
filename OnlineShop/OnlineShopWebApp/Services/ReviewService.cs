@@ -5,42 +5,30 @@ namespace OnlineShopWebApp.Services
 {
     public class ReviewService : IReviewService
     {
-        private readonly HttpClient _httpClient;
-        private readonly IAuthService _authService;
+        private readonly IApiService _apiService;
 
-        public ReviewService(HttpClient httpClient, IAuthService authService)
+        public ReviewService(IApiService apiService)
         {
-            _httpClient = httpClient;
-            _authService = authService;
-        }
-
-        public List<ReviewResponse> GetFeedbacksByProductId(int productId)
-        {
-            return GetFeedbacksByProductIdAsync(productId).Result;
-        }
+            _apiService = apiService;
+        }       
 
         public async Task<List<ReviewResponse>> GetFeedbacksByProductIdAsync(int productId)
         {
-            var token = await _authService.GetOrRefreshTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization = new("Bearer", token);
-            var response = await _httpClient.GetAsync($"/api/reviews/product/{productId}");
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadFromJsonAsync<List<ReviewResponse>>() ?? new();
+            return await _apiService.GetAsync<List<ReviewResponse>>($"/Review/GetFeedbacksByProductId?id={productId}") ?? new List<ReviewResponse>();
         }
-
-        public async Task<List<ReviewResponse>> GetReviewsAsync(int productId, int page = 1, int pageSize = 10)
+        public async Task<List<ReviewResponse>> GetReviewAsync(int feedbackId, int productId)
         {
-            var token = await _authService.GetOrRefreshTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization = new("Bearer", token);
-            var response = await _httpClient.GetAsync($"/Review/GetFeedbacksByProductId?id={productId}");
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadFromJsonAsync<List<ReviewResponse>>() ?? [];
+            return await _apiService.GetAsync<List<ReviewResponse>>(
+                $"/Review/GetReview?feedbackId={feedbackId}&productId={productId}") ?? new List<ReviewResponse>();
         }
         public async Task<bool> AddReviewAsync(ReviewDto review)
         {
-            var token = await _authService.GetOrRefreshTokenAsync();
-            _httpClient.DefaultRequestHeaders.Authorization = new("Bearer", token);
-            var response = await _httpClient.PostAsJsonAsync("/api/reviews", review);
+            var response = await _apiService.PostAsync("/Review/CreateFeedback", review);
+            return response.IsSuccessStatusCode;
+        }
+        public async Task<bool> DeleteReviewAsync(int reviewId)
+        {
+            var response = await _apiService.DeleteAsync($"/Review/DeleteReview?id={reviewId}");
             return response.IsSuccessStatusCode;
         }
     }

@@ -18,12 +18,12 @@ namespace OnlineShopWebApp.Controllers
             _reviewService = reviewService;
         }
 
-        public IActionResult Index(int id)
+        public async Task<IActionResult> Index(int id)
         {
             var product = _productsStorage.GetById(id);
             if (product == null) return NotFound();
 
-            var feedbacks = _reviewService.GetFeedbacksByProductId(id); // ✅ СИНХРОННЫЙ!
+            var feedbacks = await _reviewService.GetFeedbacksByProductIdAsync(id); // ← await + Async!
 
             var model = product.ToProductViewModel();
             model.Reviews = feedbacks;
@@ -32,11 +32,10 @@ namespace OnlineShopWebApp.Controllers
             return View(model);
         }
 
-        // API методы (уберите [FromServices] - уже в конструкторе)
         [HttpGet("{id}/reviews")]
-        public async Task<ActionResult<List<ReviewResponse>>> GetReviews(int id)
+        public async Task<ActionResult<List<ReviewResponse>>> GetReviews(int id, [FromQuery] int feedbackId)
         {
-            var reviews = await _reviewService.GetReviewsAsync(id);
+            var reviews = await _reviewService.GetReviewAsync(feedbackId, id);
             return Ok(reviews);
         }
 

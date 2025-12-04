@@ -5,16 +5,16 @@ namespace OnlineShopWebApp.Handlers
 {
     public class AuthDelegatingHandler : DelegatingHandler
     {
-        private readonly IAuthService _authService;
-
-        public AuthDelegatingHandler(IAuthService authService)
+        private readonly ITokenService _tokenService;
+        
+        public AuthDelegatingHandler(ITokenService tokenService)
         {
-            _authService = authService;
+            _tokenService = tokenService;
         }
-
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            var token = await _authService.GetOrRefreshTokenAsync();
+            var token = await _tokenService.GetOrRefreshTokenAsync();
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
             return await base.SendAsync(request, cancellationToken);
         }

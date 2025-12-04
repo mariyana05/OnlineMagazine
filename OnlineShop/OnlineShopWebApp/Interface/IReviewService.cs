@@ -4,9 +4,9 @@ namespace OnlineShopWebApp.Interface
 {
     public interface IReviewService
     {
-        Task<List<ReviewResponse>> GetReviewsAsync(int productId, int page = 1, int pageSize = 10);
+        Task<List<ReviewResponse>> GetFeedbacksByProductIdAsync(int productId);
+        Task<List<ReviewResponse>> GetReviewAsync(int feedbackId, int productId);
         Task<bool> AddReviewAsync(ReviewDto review);
-        List<ReviewResponse> GetFeedbacksByProductId(int productId);
-        
+
     }
 }
