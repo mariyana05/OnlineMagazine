@@ -7,7 +7,6 @@ namespace OnlineShopWebApp.Services
     public class ApiService : IApiService
     {
         private readonly HttpClient _httpClient;
-        private string? _cachedToken; // 2. КЭШ токена в памяти
         public ApiService(HttpClient httpClient)
         {
             _httpClient = httpClient;

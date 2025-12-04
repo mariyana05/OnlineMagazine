@@ -23,12 +23,12 @@ namespace OnlineShopWebApp.Controllers
             var product = _productsStorage.GetById(id);
             if (product == null) return NotFound();
 
-            var feedbacks = await _reviewService.GetFeedbacksByProductIdAsync(id); // ← await + Async!
-
+            var reviews = await _reviewService.GetFeedbacksByProductIdAsync(id); // ← await + Async!
+                       
             var model = product.ToProductViewModel();
-            model.Reviews = feedbacks;
+            model.Reviews = reviews;
 
-            ViewBag.AverageRating = feedbacks.Any() ? feedbacks.Average(r => r.Rating) : 0;
+            ViewBag.AverageRating = reviews.Any() ? reviews.Average(r => r.Rating) : 0;
             return View(model);
         }
 
