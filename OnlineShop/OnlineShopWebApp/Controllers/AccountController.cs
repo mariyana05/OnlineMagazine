@@ -22,7 +22,6 @@ namespace OnlineShopWebApp.Controllers
             _signInManager = signInManager;
             _basketService = basketService;
            
-
         }
         public IActionResult Index(string? returnUrl)
         {

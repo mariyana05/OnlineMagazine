@@ -19,8 +19,7 @@ namespace OnlineShopWebApp
             builder.Services.AddDbContext<DatabaseContext>(options =>
                options.UseSqlServer(builder.Configuration.GetConnectionString("Online_shop")));
                       
-            builder.Services.AddIdentity<User, IdentityRole>()
-               .AddEntityFrameworkStores<DatabaseContext>();
+            builder.Services.AddIdentity<User, IdentityRole>().AddEntityFrameworkStores<DatabaseContext>();
 
             // настройки кук
             builder.Services.ConfigureApplicationCookie(options =>
@@ -47,30 +46,26 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<ICartsStorage, CartsDbStorage>();
             builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
-            //builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<IBasketService, BasketService>();
 
-            // Добавляем сервисы для Review API и сессий
-            builder.Services.AddTransient<AuthDelegatingHandler>();
-            builder.Services.AddHttpContextAccessor();
-            builder.Services.AddSession(); // Для хранения токена
-            builder.Services.AddHttpClient<IReviewService, ReviewService>("ReviewApi", client =>
+            builder.Services.AddHttpClient<IAuthService, AuthService>(client =>
             {
                 client.BaseAddress = new Uri("https://localhost:7274/");
-            }).AddHttpMessageHandler<AuthDelegatingHandler>();
-
-            builder.Services.AddHttpClient<AuthService>(client =>
-            {
-                client.BaseAddress = new Uri("https://localhost:7274/"); // Ваш API
+                client.Timeout = TimeSpan.FromSeconds(30);
             });
-           
+
+            builder.Services.AddHttpClient<IReviewService, ReviewService>(client =>
+            {
+                client.BaseAddress = new Uri("https://localhost:7274/");
+                client.Timeout = TimeSpan.FromSeconds(30);
+            });
+
             var app = builder.Build();
 
             app.UseSerilogRequestLogging();
             app.UseHttpsRedirection();
             app.UseRouting();
-            app.UseCors("AllowAny");
-            app.UseSession();
+            app.UseCors("AllowAny");            
             app.UseAuthentication();
             app.UseAuthorization();
 

@@ -16,7 +16,13 @@ namespace OnlineShopWebApp.Models
         [MaxLength(4096, ErrorMessage = "Максимальная длина описания товара {1} символов")]
         public string? Description { get; set; }
         public string? PhotoPath { get; init; } = "/img/imgDoctor.jpg";
-       
+        [Display(Name = "Отзывы")]
+        public List<ReviewResponse> Reviews { get; set; } = new();
+
+        // Модель для формы отзыва
+        [Display(Name = "Новый отзыв")]
+        public ReviewDto ReviewModel { get; set; } = new();
+
     }
 
 }

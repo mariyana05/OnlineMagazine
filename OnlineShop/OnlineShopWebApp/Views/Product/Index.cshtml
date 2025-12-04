@@ -1,46 +1,143 @@
 ﻿@model ProductViewModel
 
-<div class="row justify-content-center">
+<div class="container">
     @if (Model != null)
     {
-        <div class="col-3 mb-3">
-            <div class="card h-100">
-                <img class="card-img-top" src=@Model.PhotoPath style="max-height:150px; width:auto;">
-                <div class="card-body text-center">
-                    <h4>@Model.Name</h4>
-                    <h2 class="text-danger">@Model.Cost.ToString("c")</h2>
-                    <a class="btn btn-success"
-                       asp-controller="Cart"
-                       asp-action="Add"
-                       asp-route-productId="@Model.Id">
-                       Добавить в корзину
-                    </a>
-                    <a class="btn btn-outline-secondary mt-3"
-                       asp-controller="Favorite"
-                       asp-action="Add"
-                       asp-route-productId="@Model.Id">
-                        Добавить в избранное
-                    </a>
+        <div class="row justify-content-center">
+            <!-- Карточка товара (левая колонка) -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    <img class="card-img-top" src="@Model.PhotoPath" alt="@Model.Name" style="max-height:150px; width:auto; object-fit:cover;">
+                    <div class="card-body text-center">
+                        <h4 class="card-title">@Model.Name</h4>
+                        <h2 class="text-danger">@Model.Cost.ToString("c")</h2>
+                        <a class="btn btn-success w-100 mb-2"
+                           asp-controller="Cart"
+                           asp-action="Add"
+                           asp-route-productId="@Model.Id">
+                            Добавить в корзину
+                        </a>
+                        <a class="btn btn-outline-secondary w-100"
+                           asp-controller="Favorite"
+                           asp-action="Add"
+                           asp-route-productId="@Model.Id">
+                            Добавить в избранное
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-6 mb-3">
-            <div class="card h-100 bg-light">
-                <div class="card-body">
-                    <h6>@Model.Description</h6>
-                </div>
-            </div>
-        </div>
-        
 
+            <!-- Описание товара (центральная колонка) -->
+            <div class="col-lg-5 col-md-6 mb-4">
+                <div class="card h-100 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title">Описание</h5>
+                        <p class="card-text">@Model.Description</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ОТЗЫВЫ (ниже товара, полная ширина) -->
+        <div class="reviews-section mt-5">
+            <h3>
+                Отзывы
+                @if (ViewBag.AverageRating != null)
+                {
+                    <span class="text-warning">@ViewBag.AverageRating.ToString("F1") / 5</span>
+                }
+            </h3>
+
+            <!-- Список отзывов -->
+            @if (Model.Reviews != null && Model.Reviews.Any())
+            {
+                @foreach (var review in Model.Reviews)
+                {
+                    <div class="review-card p-4 mb-4 border rounded shadow-sm">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="text-warning fs-5 me-3">★ @review.Rating</span>
+                            <strong class="fs-5">@review.Author</strong>
+                            <small class="text-muted ms-auto">@review.DateCreated.ToString("dd.MM.yyyy HH:mm")</small>
+                        </div>
+                        <p class="mb-0">@review.Text</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-5 bg-light rounded">
+                    <i class="fas fa-star fa-3x text-muted mb-3"></i>
+                    <p class="text-muted fs-5">Отзывов пока нет. Будьте первым!</p>
+                </div>
+            }
+
+            <!-- Форма отзыва -->
+            <div class="add-review mt-5 p-5 border rounded shadow">
+                <h5 class="mb-4">Оставить отзыв</h5>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger mb-4">
+                        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                    </div>
+                }
+
+                @if (TempData["ReviewSuccess"] != null)
+                {
+                    <div class="alert alert-success mb-4">@TempData["ReviewSuccess"]</div>
+                }
+
+                <form asp-action="Details" method="post">
+                    <input type="hidden" asp-for="ReviewModel.ProductId" value="@Model.Id" />
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ReviewModel.Rating" class="form-label">Оценка:</label>
+                            <select asp-for="ReviewModel.Rating" class="form-select" required>
+                                <option value="">★ Выберите</option>
+                                <option value="1">★ ☆☆☆☆</option>
+                                <option value="2">★★ ☆☆☆</option>
+                                <option value="3">★★★ ☆☆</option>
+                                <option value="4">★★★★ ☆</option>
+                                <option value="5">★★★★★</option>
+                            </select>
+                            <span asp-validation-for="ReviewModel.Rating" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8 mb-3">
+                            <label asp-for="ReviewModel.Author" class="form-label">Ваше имя:</label>
+                            <input asp-for="ReviewModel.Author" class="form-control" required maxlength="50" placeholder="Как вас зовут?" />
+                            <span asp-validation-for="ReviewModel.Author" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ReviewModel.Text" class="form-label">Отзыв:</label>
+                        <textarea asp-for="ReviewModel.Text" class="form-control" rows="4" required maxlength="1000"
+                                  placeholder="Поделитесь своим мнением о товаре..."></textarea>
+                        <span asp-validation-for="ReviewModel.Text" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-star me-2"></i>Отправить отзыв
+                    </button>
+                </form>
+            </div>
+        </div>
     }
     else
     {
-        <div class="col-auto m-5">
-            <h2>Такого товара не существует!</h2>
+        <div class="row justify-content-center">
+            <div class="col-auto text-center mt-5">
+                <h2 class="text-danger">❌ Такого товара не существует!</h2>
+                <a asp-action="Index" class="btn btn-primary mt-3">← Вернуться к каталогу</a>
+            </div>
         </div>
     }
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 
 
 
