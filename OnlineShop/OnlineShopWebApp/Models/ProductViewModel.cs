@@ -18,10 +18,11 @@ namespace OnlineShopWebApp.Models
         public string? PhotoPath { get; init; } = "/img/imgDoctor.jpg";
         [Display(Name = "Отзывы")]
         public List<Feedback> Reviews { get; set; } = new();
-
+        [Display(Name = "Средний рейтинг")]
+        public decimal AverageRating { get; set; }
         // Модель для формы отзыва
         [Display(Name = "Новый отзыв")]
-        public ReviewDto ReviewModel { get; set; } = new();
+        public AddReviewViewModel AddReview { get; set; } = new();
 
     }
 
