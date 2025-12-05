@@ -9,7 +9,7 @@ namespace OnlineShopWebApp.Controllers
     public class HomeController : Controller
     {
         private readonly IProductsStorage _productsStorage;
-        public HomeController(IProductsStorage productsStorage) 
+        public HomeController(IProductsStorage productsStorage)  
         { 
             _productsStorage = productsStorage;
         }               
