@@ -30,8 +30,7 @@ namespace OnlineShopWebApp.Controllers
 
             var viewModel = product.ToProductViewModel();
             viewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
-
-            // ✅ В модель вместо ViewBag
+                        
             viewModel.AverageRating = viewModel.Reviews.Any()
                 ? (decimal)viewModel.Reviews.Average(r => r.Grade)
                 : 0m;
@@ -44,11 +43,8 @@ namespace OnlineShopWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                // Игнорируем ошибки продукта, проверяем только отзыв
-                ModelState.Remove(nameof(viewModel.Name));
-                ModelState.Remove(nameof(viewModel.Cost));
-
-                if (viewModel.AddReview.Rating > 0 &&
+                
+                if (viewModel.AddReview.Grade > 0 &&
                     !string.IsNullOrWhiteSpace(viewModel.AddReview.Text))
                 {
                     // Отправляем отзыв

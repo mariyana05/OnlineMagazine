@@ -84,8 +84,8 @@
 
                     <div class="row">
                         <div class="col-md-4 mb-3">
-                            <label asp-for="AddReview.Rating" class="form-label">Оценка:</label>
-                            <select asp-for="AddReview.Rating" class="form-select" required>
+                            <label asp-for="AddReview.Grade" class="form-label">Оценка:</label>
+                            <select asp-for="AddReview.Grade" class="form-select" required>
                                 <option value="">★ Выберите</option>
                                 <option value="1">★ ☆☆☆☆</option>
                                 <option value="2">★★ ☆☆☆</option>
@@ -93,7 +93,7 @@
                                 <option value="4">★★★★ ☆</option>
                                 <option value="5">★★★★★</option>
                             </select>
-                            <span asp-validation-for="AddReview.Rating" class="text-danger small"></span>
+                            <span asp-validation-for="AddReview.Grade" class="text-danger small"></span>
                         </div>
                     </div>
 
