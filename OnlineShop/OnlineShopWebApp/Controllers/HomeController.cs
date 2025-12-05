@@ -13,7 +13,7 @@ namespace OnlineShopWebApp.Controllers
         { 
             _productsStorage = productsStorage;
         }               
-        public IActionResult Index()
+        public IActionResult Index() 
         {
             var products = _productsStorage.GetAll();
             
