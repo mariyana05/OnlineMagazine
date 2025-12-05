@@ -55,9 +55,9 @@
                 {
                     <div class="review-card p-4 mb-4 border rounded shadow-sm">
                         <div class="d-flex align-items-center mb-3">
-                            <span class="text-warning fs-5 me-3">★ @review.Rating</span>
-                            <strong class="fs-5">@review.Author</strong>
-                            <small class="text-muted ms-auto">@review.DateCreated.ToString("dd.MM.yyyy HH:mm")</small>
+                            <span class="text-warning fs-5 me-3">★ @review.Grade</span>
+                            <strong class="fs-5">Пользователь #@review.UserId</strong>
+                            <small class="text-muted ms-auto">@review.CreateDate.ToString("dd.MM.yyyy HH:mm")</small>
                         </div>
                         <p class="mb-0">@review.Text</p>
                     </div>
@@ -71,7 +71,7 @@
                 </div>
             }
 
-            <!-- Форма отзыва -->
+            <!-- ФОРМА ОТЗЫВА - ЕДИНАЯ! -->
             <div class="add-review mt-5 p-5 border rounded shadow">
                 <h5 class="mb-4">Оставить отзыв</h5>
 
@@ -87,7 +87,8 @@
                     <div class="alert alert-success mb-4">@TempData["ReviewSuccess"]</div>
                 }
 
-                <form asp-action="Details" method="post">
+                <!-- ✅ ОДНА ФОРМА! -->
+                <form asp-action="Index" method="post">
                     <input type="hidden" asp-for="ReviewModel.ProductId" value="@Model.Id" />
 
                     <div class="row">
@@ -102,11 +103,6 @@
                                 <option value="5">★★★★★</option>
                             </select>
                             <span asp-validation-for="ReviewModel.Rating" class="text-danger small"></span>
-                        </div>
-                        <div class="col-md-8 mb-3">
-                            <label asp-for="ReviewModel.Author" class="form-label">Ваше имя:</label>
-                            <input asp-for="ReviewModel.Author" class="form-control" required maxlength="50" placeholder="Как вас зовут?" />
-                            <span asp-validation-for="ReviewModel.Author" class="text-danger small"></span>
                         </div>
                     </div>
 
@@ -129,7 +125,7 @@
         <div class="row justify-content-center">
             <div class="col-auto text-center mt-5">
                 <h2 class="text-danger">❌ Такого товара не существует!</h2>
-                <a asp-action="Index" class="btn btn-primary mt-3">← Вернуться к каталогу</a>
+                <a asp-action="Index" asp-controller="Product" class="btn btn-primary mt-3">← Вернуться к каталогу</a>
             </div>
         </div>
     }
@@ -138,6 +134,3 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
-
-
-

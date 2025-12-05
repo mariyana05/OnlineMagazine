@@ -17,7 +17,7 @@ namespace OnlineShopWebApp.Models
         public string? Description { get; set; }
         public string? PhotoPath { get; init; } = "/img/imgDoctor.jpg";
         [Display(Name = "Отзывы")]
-        public List<ReviewResponse> Reviews { get; set; } = new();
+        public List<Feedback> Reviews { get; set; } = new();
 
         // Модель для формы отзыва
         [Display(Name = "Новый отзыв")]
