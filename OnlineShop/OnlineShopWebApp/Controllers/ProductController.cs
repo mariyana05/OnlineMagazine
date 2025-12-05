@@ -13,41 +13,40 @@ namespace OnlineShopWebApp.Controllers
         private readonly IReviewService _reviewService;
         private readonly IApiService _apiService;
 
-        public ProductController(IProductsStorage productsStorage, IReviewService reviewService, IApiService apiService)
+        public ProductController(IProductsStorage productsStorage,
+                               IReviewService reviewService,
+                               IApiService apiService)
         {
             _productsStorage = productsStorage;
             _reviewService = reviewService;
             _apiService = apiService;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Index(int id)
         {
             var product = _productsStorage.GetById(id);
             if (product == null) return NotFound();
 
-            var reviews = await _reviewService.GetFeedbacksByProductIdAsync(id); // ← await + Async!
-                       
-            var model = product.ToProductViewModel();
-            model.Reviews = reviews;
+            var viewModel = product.ToProductViewModel();
+            viewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
 
-            ViewBag.AverageRating = reviews.Any() ? (decimal)reviews.Average(r => r.Grade) : 0m;
-            return View(model);
-        }
+            // ✅ В модель вместо ViewBag
+            viewModel.AverageRating = viewModel.Reviews.Any()
+                ? (decimal)viewModel.Reviews.Average(r => r.Grade)
+                : 0m;
 
-        [HttpGet("{id}/reviews")]
-        public async Task<ActionResult<List<Feedback>>> GetReviews(int id, [FromQuery] int feedbackId)
-        {
-            var reviews = await _reviewService.GetReviewAsync(feedbackId, id);
-            return Ok(reviews);
+            return View(viewModel);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Index(int id, ProductViewModel model)
+        public async Task<IActionResult> Index(int id, AddReviewViewModel reviewModel)
         {
-            if (ModelState.IsValid && model.ReviewModel.Rating > 0)
+            if (ModelState.IsValid && reviewModel.Rating > 0)
             {
-                // Отправляем на API через сервис
-                var apiResponse = await _apiService.PostAsync("/Review/CreateFeedback", model.ReviewModel);
+                reviewModel.ProductId = id;
+
+                var apiResponse = await _apiService.PostAsync("/Review/CreateFeedback", reviewModel);
 
                 if (apiResponse.IsSuccessStatusCode)
                 {
@@ -58,16 +57,20 @@ namespace OnlineShopWebApp.Controllers
                 ModelState.AddModelError("", "❌ Ошибка отправки отзыва на сервер");
             }
 
-            // При ошибке или GET — перезагружаем страницу
+            // При ошибке загружаем полную страницу
             var product = _productsStorage.GetById(id);
             if (product == null) return NotFound();
 
-            var reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
-            model = product.ToProductViewModel();
-            model.Reviews = reviews;
-            ViewBag.AverageRating = reviews.Any() ? (decimal)reviews.Average(r => r.Grade) : 0m;
+            var viewModel = product.ToProductViewModel();
+            viewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
+            viewModel.AverageRating = viewModel.Reviews.Any()
+                ? (decimal)viewModel.Reviews.Average(r => r.Grade)
+                : 0m;
 
-            return View(model);
+            // ✅ Переносим модель отзыва с ошибками валидации
+            viewModel.AddReview = reviewModel;
+
+            return View(viewModel);
         }
     }
 }
