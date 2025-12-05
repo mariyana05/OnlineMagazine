@@ -4,6 +4,6 @@
     {
         Task<string> LoginAsync();
         Task<string> GetOrRefreshTokenAsync();
-        Task<bool> IsTokenValidAsync(string? token);       
+        Task<bool> IsTokenValidAsync(string? token);
     }
 }

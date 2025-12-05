@@ -40,40 +40,45 @@ namespace OnlineShopWebApp.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Index(int id, AddReviewViewModel reviewModel)
+        public async Task<IActionResult> Index(int id, ProductViewModel viewModel)
         {
-            if (ModelState.IsValid && reviewModel.Rating > 0)
+            if (!ModelState.IsValid)
             {
-                reviewModel.ProductId = id;
+                // Игнорируем ошибки продукта, проверяем только отзыв
+                ModelState.Remove(nameof(viewModel.Name));
+                ModelState.Remove(nameof(viewModel.Cost));
 
-                var apiResponse = await _apiService.PostAsync("/Review/CreateFeedback", reviewModel);
-
-                if (apiResponse.IsSuccessStatusCode)
+                if (viewModel.AddReview.Rating > 0 &&
+                    !string.IsNullOrWhiteSpace(viewModel.AddReview.Text))
                 {
-                    TempData["ReviewSuccess"] = "✅ Отзыв успешно отправлен!";
-                    return RedirectToAction("Index", new { id });
-                }
+                    // Отправляем отзыв
+                    viewModel.AddReview.ProductId = id;
+                    var apiResponse = await _apiService.PostAsync("/Review/CreateFeedback", viewModel.AddReview);
 
-                ModelState.AddModelError("", "❌ Ошибка отправки отзыва на сервер");
+                    if (apiResponse.IsSuccessStatusCode)
+                    {
+                        TempData["ReviewSuccess"] = "Отзыв успешно отправлен!";
+                        return RedirectToAction("Index", new { id });
+                    }
+                }
             }
 
-            // При ошибке загружаем полную страницу
+            // При ошибке загружаем полную модель
             var product = _productsStorage.GetById(id);
             if (product == null) return NotFound();
 
-            var viewModel = product.ToProductViewModel();
-            viewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
-            viewModel.AverageRating = viewModel.Reviews.Any()
-                ? (decimal)viewModel.Reviews.Average(r => r.Grade)
-                : 0m;
+            var fullViewModel = product.ToProductViewModel();
+            fullViewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
+            fullViewModel.AverageRating = fullViewModel.Reviews.Any()
+                ? (decimal)fullViewModel.Reviews.Average(r => r.Grade) : 0m;
 
-            // ✅ Переносим модель отзыва с ошибками валидации
-            viewModel.AddReview = reviewModel;
+            fullViewModel.AddReview = viewModel.AddReview; // Сохраняем введенное
 
-            return View(viewModel);
+            return View(fullViewModel);
         }
     }
 }
+
 
 
 
