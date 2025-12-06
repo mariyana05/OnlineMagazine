@@ -16,7 +16,9 @@ namespace OnlineShopWebApp.Services
 
         public async Task<List<Feedback>> GetFeedbacksByProductIdAsync(int productId)
         {
-            var feedbacks = await _apiService.GetAsync<List<Feedback>>($"/Review/GetFeedbacksByProductId?id={productId}") ?? new List<Feedback>();
+            var unauthClient = _httpClientFactory.CreateClient("UnauthenticatedClient");
+            var feedbacks = await unauthClient.GetFromJsonAsync<List<Feedback>>($"/Review/GetFeedbacksByProductId?id={productId}")
+                           ?? new List<Feedback>();
             return feedbacks;
         }
         public async Task<List<Feedback>> GetReviewAsync(int feedbackId, int productId)
