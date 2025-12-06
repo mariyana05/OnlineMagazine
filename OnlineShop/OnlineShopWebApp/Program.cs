@@ -58,7 +58,7 @@ namespace OnlineShopWebApp
             builder.Services.AddHttpClient("UnauthenticatedClient", client =>
             {
                 client.BaseAddress = new Uri("https://localhost:7274/");
-                client.Timeout = TimeSpan.FromSeconds(30);
+                client.Timeout = TimeSpan.FromSeconds(160);
             })
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler()); // Только базовый handler
             // 1. TokenService — БЕЗ handler

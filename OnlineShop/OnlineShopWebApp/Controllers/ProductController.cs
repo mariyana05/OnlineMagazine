@@ -39,6 +39,7 @@ namespace OnlineShopWebApp.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(int id, ProductViewModel viewModel)
         {
             if (!ModelState.IsValid)
