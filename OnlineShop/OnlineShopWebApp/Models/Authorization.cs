@@ -22,5 +22,7 @@ namespace OnlineShopWebApp.Models
         [Required]
         [Display(Name = "Запомнить меня")]
         public bool IsRememberMe { get; set; }
+        public string? PendingReviewProductId { get; set; }
+        public string? PendingReviewJson { get; set; }
     }
 }

@@ -25,7 +25,18 @@ namespace OnlineShopWebApp.Controllers
         }
         public IActionResult Index(string? returnUrl)
         {
-            return View(new Authorization() { ReturnUrl = returnUrl ?? "/" });
+            //return View(new Authorization() { ReturnUrl = returnUrl ?? "/" });
+            var pendingReview = TempData.Peek("PendingReview")?.ToString();
+            var productId = TempData.Peek("ProductId")?.ToString();
+
+            var model = new Authorization
+            {
+                ReturnUrl = returnUrl ?? "/",
+                PendingReviewProductId = productId,
+                PendingReviewJson = pendingReview
+            };
+
+            return View(model);
         }
         public IActionResult Logout()
         {

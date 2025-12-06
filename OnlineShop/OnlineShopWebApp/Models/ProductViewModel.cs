@@ -23,6 +23,7 @@ namespace OnlineShopWebApp.Models
         // Модель для формы отзыва
         [Display(Name = "Новый отзыв")]
         public AddReviewViewModel AddReview { get; set; } = new();
+        public bool IsPendingReview { get; set; }
 
     }
 

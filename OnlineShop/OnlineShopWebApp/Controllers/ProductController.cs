@@ -4,6 +4,7 @@ using OnlineShopWebApp.Helpers;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Services;
+using System.Text.Json;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -42,6 +43,14 @@ namespace OnlineShopWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(int id, ProductViewModel viewModel)
         {
+            if (!User.Identity.IsAuthenticated)
+            {
+               TempData["PendingReview"] = JsonSerializer.Serialize(viewModel.AddReview);
+               TempData["ProductId"] = id;
+                var returnUrl = $"/Product/Index?id={id}";
+                return RedirectToAction("Index", "Account", new { returnUrl });               
+            }
+
             if (!ModelState.IsValid)
             {
                 
