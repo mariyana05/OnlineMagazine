@@ -15,7 +15,11 @@ namespace OnlineShopWebApp.Services
 
                 public async Task<string> LoginAsync()
                 {
-                    var loginData = new { UserName = "admin", Password = "admin" };
+                    var loginData = new 
+                    { 
+                        UserName = "admin", 
+                        Password = "admin" 
+                    };
                     var response = await _httpClientUnauthenticated.PostAsJsonAsync("api/authentication/login", loginData);
                     response.EnsureSuccessStatusCode();
                     var tokenResponse = await response.Content.ReadFromJsonAsync<JWTTokenResponse>();
