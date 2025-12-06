@@ -15,7 +15,7 @@ namespace OnlineShopWebApp.Handlers
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var token = await _tokenService.GetOrRefreshTokenAsync();
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
             return await base.SendAsync(request, cancellationToken);
         }
     }
