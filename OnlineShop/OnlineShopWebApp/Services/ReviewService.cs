@@ -6,10 +6,12 @@ namespace OnlineShopWebApp.Services
     public class ReviewService : IReviewService
     {
         private readonly IApiService _apiService;
+        private readonly IHttpClientFactory _httpClientFactory;
 
-        public ReviewService(IApiService apiService)
+        public ReviewService(IApiService apiService, IHttpClientFactory httpClientFactory)
         {
             _apiService = apiService;
+            _httpClientFactory = httpClientFactory;
         }
 
         public async Task<List<Feedback>> GetFeedbacksByProductIdAsync(int productId)
