@@ -31,10 +31,31 @@ namespace OnlineShopWebApp.Controllers
 
             var viewModel = product.ToProductViewModel();
             viewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
-                        
             viewModel.AverageRating = viewModel.Reviews.Any()
-                ? (decimal)viewModel.Reviews.Average(r => r.Grade)
-                : 0m;
+                ? (decimal)viewModel.Reviews.Average(r => r.Grade) : 0m;
+
+            // ✅ Восстанавливаем форму из TempData ТОЛЬКО если пользователь АВТОРИЗОВАН
+            if (User.Identity.IsAuthenticated)
+            {
+                var pendingReviewJson = TempData["PendingReview"]?.ToString();
+                if (!string.IsNullOrEmpty(pendingReviewJson))
+                {
+                    try
+                    {
+                        var pendingReview = JsonSerializer.Deserialize<AddReviewViewModel>(pendingReviewJson);
+                        if (pendingReview != null)
+                        {
+                            viewModel.AddReview = pendingReview;
+                            viewModel.IsPendingReview = true; // показываем уведомление
+                        }
+                    }
+                    catch
+                    {
+                        // игнорируем некорректный JSON
+                    }
+                    TempData.Remove("PendingReview"); // очищаем после восстановления
+                }
+            }
 
             return View(viewModel);
         }
@@ -50,37 +71,24 @@ namespace OnlineShopWebApp.Controllers
                 var returnUrl = $"/Product/Index?id={id}";
                 return RedirectToAction("Index", "Account", new { returnUrl });               
             }
-
-            if (!ModelState.IsValid)
+            var addRewiew = viewModel.AddReview ?? new AddReviewViewModel();
+            addRewiew.ProductId = id;
+            if (!TryValidateModel(addRewiew))
             {
-                
-                if (viewModel.AddReview.Grade > 0 &&
-                    !string.IsNullOrWhiteSpace(viewModel.AddReview.Text))
-                {
-                    // Отправляем отзыв
-                    viewModel.AddReview.ProductId = id;
-                    var apiResponse = await _apiService.PostAsync("/Review/CreateFeedback", viewModel.AddReview);
-
-                    if (apiResponse.IsSuccessStatusCode)
-                    {
-                        TempData["ReviewSuccess"] = "Отзыв успешно отправлен!";
-                        return RedirectToAction("Index", new { id });
-                    }
-                }
+                return LoadFullViewModel(id, addRewiew);
             }
+           
+        }
 
-            // При ошибке загружаем полную модель
-            var product = _productsStorage.GetById(id);
-            if (product == null) return NotFound();
+        private IActionResult LoadFullViewModel(int id, AddReviewViewModel addReview)
+        {
+           var product = _productsStorage.GetById(id);
+           if (product == null) return NotFound();
+           var fullViewModel = product.ToProductViewModel();
 
-            var fullViewModel = product.ToProductViewModel();
-            fullViewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
-            fullViewModel.AverageRating = fullViewModel.Reviews.Any()
-                ? (decimal)fullViewModel.Reviews.Average(r => r.Grade) : 0m;
 
-            fullViewModel.AddReview = viewModel.AddReview; // Сохраняем введенное
-
-            return View(fullViewModel);
+             
+            
         }
     }
 }

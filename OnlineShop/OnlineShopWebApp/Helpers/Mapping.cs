@@ -79,6 +79,10 @@ namespace OnlineShopWebApp.Helpers
                 Cost = product.Cost,
                 Description = product.Description,
                 PhotoPath = product.PhotoPath,
+                Reviews = new List<Feedback>(),           
+                AverageRating = 0m,                       
+                AddReview = new AddReviewViewModel(),    
+                IsPendingReview = false                   
             };
         }
         public static CartViewModel ToCartViewModel(this Cart cart)
