@@ -67,10 +67,7 @@ namespace OnlineShopWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(int id, ProductViewModel viewModel)
         {
-            if (id <= 0)
-            {
-                id = (int?)(TempData["ProductId"] ?? TempData.Peek("ProductId") ?? 0) ?? id;
-            }
+            
             if (!User.Identity.IsAuthenticated)
             {
                TempData["PendingReview"] = JsonSerializer.Serialize(viewModel.AddReview);
