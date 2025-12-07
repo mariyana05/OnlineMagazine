@@ -35,7 +35,7 @@ namespace OnlineShopWebApp.Controllers
             viewModel.AverageRating = viewModel.Reviews.Any()
                 ? (decimal)viewModel.Reviews.Average(r => r.Grade) : 0m;
 
-            // ✅ Восстанавливаем форму из TempData ТОЛЬКО если пользователь АВТОРИЗОВАН
+            // Восстанавливаем форму из TempData ТОЛЬКО если пользователь АВТОРИЗОВАН
             if (User.Identity.IsAuthenticated)
             {
                 var pendingReviewJson = TempData["PendingReview"]?.ToString();
@@ -76,9 +76,16 @@ namespace OnlineShopWebApp.Controllers
             addRewiew.ProductId = id;
             if (!TryValidateModel(addRewiew))
             {
-                return LoadFullViewModel(id, addRewiew);
+                return await LoadFullViewModel(id, addRewiew);
             }
-           
+            var success = await _reviewService.AddReviewAsync(addRewiew);
+            if (success)
+            {
+                TempData["ReviewSuccess"] = "Отзыв успешно отправлен!";
+                return RedirectToAction("Index", new { id });
+            }
+            TempData["ReviewError"] = "Ошибка отправки отзыва. Попробуйте снова.";
+            return await LoadFullViewModel(id, addRewiew);
         }
         private async Task<IActionResult> LoadFullViewModel(int id, AddReviewViewModel addReview)
         {

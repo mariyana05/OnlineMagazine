@@ -26,9 +26,9 @@ namespace OnlineShopWebApp.Services
             return await _apiService.GetAsync<List<Feedback>>(
                 $"/Review/GetReview?feedbackId={feedbackId}&productId={productId}") ?? new List<Feedback>();
         }
-        public async Task<bool> AddReviewAsync(ReviewDto review)
+        public async Task<bool> AddReviewAsync(AddReviewViewModel addReview)
         {
-            var response = await _apiService.PostAsync("/Review/CreateFeedback", review);
+            var response = await _apiService.PostAsync("/Review/CreateFeedback", addReview);
             return response.IsSuccessStatusCode;
         }
         public async Task<bool> DeleteReviewAsync(int reviewId)

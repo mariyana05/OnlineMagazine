@@ -6,7 +6,7 @@ namespace OnlineShopWebApp.Interface
     {
         Task<List<Feedback>> GetFeedbacksByProductIdAsync(int productId);
         Task<List<Feedback>> GetReviewAsync(int feedbackId, int productId);
-        Task<bool> AddReviewAsync(ReviewDto review);
+        Task<bool> AddReviewAsync(AddReviewViewModel addReview);
 
     }
 }
