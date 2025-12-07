@@ -5,6 +5,7 @@ using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Services;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 namespace OnlineShopWebApp.Controllers
 {
@@ -79,16 +80,17 @@ namespace OnlineShopWebApp.Controllers
             }
            
         }
-
-        private IActionResult LoadFullViewModel(int id, AddReviewViewModel addReview)
+        private async Task<IActionResult> LoadFullViewModel(int id, AddReviewViewModel addReview)
         {
            var product = _productsStorage.GetById(id);
            if (product == null) return NotFound();
            var fullViewModel = product.ToProductViewModel();
+            fullViewModel.Reviews = await _reviewService.GetFeedbacksByProductIdAsync(id);
+            fullViewModel.AverageRating = fullViewModel.Reviews.Any()
+                ? (decimal)fullViewModel.Reviews.Average(r => r.Grade) : 0m;
+            fullViewModel.AddReview = addReview;
+            return View(fullViewModel);
 
-
-             
-            
         }
     }
 }
