@@ -46,6 +46,7 @@ namespace OnlineShopWebApp.Controllers
                         var pendingReview = JsonSerializer.Deserialize<AddReviewViewModel>(pendingReviewJson);
                         if (pendingReview != null)
                         {
+                            pendingReview.ProductId = id;
                             viewModel.AddReview = pendingReview;
                             viewModel.IsPendingReview = true; // показываем уведомление
                         }
@@ -55,6 +56,7 @@ namespace OnlineShopWebApp.Controllers
                         // игнорируем некорректный JSON
                     }
                     TempData.Remove("PendingReview"); // очищаем после восстановления
+                    TempData.Remove("ProductId");
                 }
             }
 
@@ -65,27 +67,35 @@ namespace OnlineShopWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(int id, ProductViewModel viewModel)
         {
+            if (id <= 0)
+            {
+                id = (int?)(TempData["ProductId"] ?? TempData.Peek("ProductId") ?? 0) ?? id;
+            }
             if (!User.Identity.IsAuthenticated)
             {
                TempData["PendingReview"] = JsonSerializer.Serialize(viewModel.AddReview);
                TempData["ProductId"] = id;
                 var returnUrl = $"/Product/Index?id={id}";
                 return RedirectToAction("Index", "Account", new { returnUrl });               
-            }
-            var addRewiew = viewModel.AddReview ?? new AddReviewViewModel();
-            addRewiew.ProductId = id;
-            if (!TryValidateModel(addRewiew))
+            }            
+            var addReview = viewModel.AddReview ?? new AddReviewViewModel();
+            addReview.ProductId = id;
+
+            if (string.IsNullOrWhiteSpace(addReview.Text) ||
+                    addReview.Text.Length < 10 ||
+                    addReview.Grade < 1 || addReview.Grade > 5)
             {
-                return await LoadFullViewModel(id, addRewiew);
+                ModelState.AddModelError("AddReview.Text", "Неверный отзыв");
+                return await LoadFullViewModel(id, addReview);
             }
-            var success = await _reviewService.AddReviewAsync(addRewiew);
+            var success = await _reviewService.AddReviewAsync(addReview);
             if (success)
             {
                 TempData["ReviewSuccess"] = "Отзыв успешно отправлен!";
                 return RedirectToAction("Index", new { id });
             }
             TempData["ReviewError"] = "Ошибка отправки отзыва. Попробуйте снова.";
-            return await LoadFullViewModel(id, addRewiew);
+            return await LoadFullViewModel(id, viewModel.AddReview);
         }
         private async Task<IActionResult> LoadFullViewModel(int id, AddReviewViewModel addReview)
         {

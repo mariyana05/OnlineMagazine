@@ -80,6 +80,7 @@
                 }
 
                 <form asp-action="Index" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
                     <input type="hidden" asp-for="AddReview.ProductId" value="@Model.Id" />
 
                     <div class="row">
