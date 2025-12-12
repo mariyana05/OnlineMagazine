@@ -6,7 +6,8 @@ namespace OnlineShopWebApp.Handlers
     public class AuthDelegatingHandler : DelegatingHandler
     {
         private readonly ITokenService _tokenService;
-        
+        private readonly IHttpContextAccessor _httpContextAccessor;
+
         public AuthDelegatingHandler(ITokenService tokenService)
         {
             _tokenService = tokenService;
