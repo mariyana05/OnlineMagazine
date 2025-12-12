@@ -53,6 +53,7 @@ namespace OnlineShopWebApp
             builder.Services.AddTransient<IOrdersStorage, OrdersDbStorage>();
             builder.Services.AddTransient<IFavoriteStorage, FavoriteDbStorage>();
             builder.Services.AddScoped<IBasketService, BasketService>();
+            builder.Services.AddHttpContextAccessor();
             builder.Services.AddTransient<AuthDelegatingHandler>();
             // 0. НЕАВТОРИЗОВАННЫЙ клиент — для публичных API (отзывы, товары)
             builder.Services.AddHttpClient("UnauthenticatedClient", client =>

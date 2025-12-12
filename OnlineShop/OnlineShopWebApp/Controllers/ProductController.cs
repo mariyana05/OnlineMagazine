@@ -13,15 +13,13 @@ namespace OnlineShopWebApp.Controllers
     {
         private readonly IProductsStorage _productsStorage;
         private readonly IReviewService _reviewService;
-        private readonly IApiService _apiService;
+        
 
         public ProductController(IProductsStorage productsStorage,
-                               IReviewService reviewService,
-                               IApiService apiService)
+                               IReviewService reviewService)
         {
             _productsStorage = productsStorage;
-            _reviewService = reviewService;
-            _apiService = apiService;
+            _reviewService = reviewService;            
         }
 
         [HttpGet]
