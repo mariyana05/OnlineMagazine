@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore;
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Handlers;
 using OnlineShopWebApp.Interface;
-using OnlineShopWebApp.Models;
 using OnlineShopWebApp.Services;
 using Serilog;
 
@@ -75,7 +74,9 @@ namespace OnlineShopWebApp
                 client.Timeout = TimeSpan.FromSeconds(90);
             })
             .AddHttpMessageHandler<AuthDelegatingHandler>(); // ← Всё!
-
+                                                             
+            //// 3. Регистрация самого handler'а (transient по умолчанию норм)
+            //builder.Services.AddTransient<AuthDelegatingHandler>();
 
             builder.Services.AddTransient<IReviewService, ReviewService>();
 

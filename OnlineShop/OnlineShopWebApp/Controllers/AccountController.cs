@@ -6,6 +6,7 @@ using OnlineShopWebApp.Models;
 
 
 
+
 namespace OnlineShopWebApp.Controllers
 {
     public class AccountController : Controller
@@ -13,14 +14,17 @@ namespace OnlineShopWebApp.Controllers
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
         private readonly IBasketService _basketService;
-        
+        private readonly ITokenService _tokenService;
+
 
         public AccountController(UserManager<User> userManager,
-            SignInManager<User> signInManager, IBasketService basketService)
+            SignInManager<User> signInManager, IBasketService basketService,
+            ITokenService tokenService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _basketService = basketService;
+            _tokenService = tokenService;
            
         }
         public IActionResult Index(string? returnUrl)
@@ -75,13 +79,15 @@ namespace OnlineShopWebApp.Controllers
                 return View("Index", authorization);
             }
 
-            var result = _signInManager.PasswordSignInAsync(authorization.Login,
-                authorization.Password, authorization.IsRememberMe, false).Result;
+            var result = _signInManager.PasswordSignInAsync(
+                authorization.Login,
+                authorization.Password, 
+                authorization.IsRememberMe, false).Result;
             if (result.Succeeded)
             {   
                 var userId = user.Id;
                 _basketService.MergeGuestBasketToUserBasket(userId);
-                _basketService.MergeGuestFavoriteToUserFavorite(userId);
+                _basketService.MergeGuestFavoriteToUserFavorite(userId);               
                 return Redirect(authorization.ReturnUrl);
             }
             else

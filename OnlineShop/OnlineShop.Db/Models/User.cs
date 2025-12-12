@@ -13,5 +13,6 @@ namespace OnlineShop.Db.Models
         public string Name { get; set; }
         public DateTime RegistrationDateTime { get; set; } = DateTime.Now;
         public bool IsDeleted { get; set; } = false;
+       
     }
 }

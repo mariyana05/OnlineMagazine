@@ -2,63 +2,49 @@
 using OnlineShop.Db.Models;
 using OnlineShopWebApp.Interface;
 using OnlineShopWebApp.Models;
+using System.Collections.Concurrent;
+using System.Security.Claims;
 
 namespace OnlineShopWebApp.Services
 {
     public class TokenService : ITokenService
     {
-        private readonly HttpClient _httpClientUnauthenticated; 
-        private string? _cachedToken;
-        
+        private readonly HttpClient _httpClient;
+        private readonly UserManager<User> _userManager;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ConcurrentDictionary<string, string> _tokens = new();
 
+        public TokenService(HttpClient httpClient, UserManager<User> userManager, IHttpContextAccessor httpContextAccessor)
+        {
+            _httpClient = httpClient;
+            _userManager = userManager;
+            _httpContextAccessor = httpContextAccessor;
+        }
 
-        public TokenService(HttpClient httpClient)
-         {
-            _httpClientUnauthenticated = httpClient;            
+        public async Task<string> GetOrRefreshTokenAsync()
+        {
+            var userName = _httpContextAccessor.HttpContext?.User?.Identity?.Name;
+            if (string.IsNullOrEmpty(userName))
+                throw new UnauthorizedAccessException();
 
-         }
-         public async Task<string> LoginAsync()
-         {
-            
-            var loginData = new 
-            {
-              UserName = "admin", 
-              Password = "admin" 
-            };
-          var response = await _httpClientUnauthenticated.PostAsJsonAsync("api/authentication/login", loginData);
-          response.EnsureSuccessStatusCode();
-          var tokenResponse = await response.Content.ReadFromJsonAsync<JWTTokenResponse>();
-          return tokenResponse!.Token;
-         }
-         public async Task<string> GetOrRefreshTokenAsync()
-         {
-            if (string.IsNullOrEmpty(_cachedToken) || !await IsTokenValidAsync(_cachedToken))
-            {
-                _cachedToken = await LoginAsync();
-                Console.WriteLine("New token obtained");
-            }
-                return _cachedToken!;
-         }
+            if (_tokens.TryGetValue(userName, out var cachedToken))
+                return cachedToken;
 
-         public async Task<bool> IsTokenValidAsync(string? token)
-         {
-             if (string.IsNullOrEmpty(token)) return false;
+            var user = await _userManager.FindByNameAsync(userName);
+            if (user == null)
+                throw new UnauthorizedAccessException();
 
-             try
-             {
-                var response = await _httpClientUnauthenticated.PostAsJsonAsync("api/authentication/validate", token);
-                if (response.IsSuccessStatusCode)
-                {
-                  var result = await response.Content.ReadFromJsonAsync<ValidationResponse>();
-                  return result?.Valid == true;
-                }
-                return false;
-             }
-             catch
-             {
-                 return false;
-             }
-         }
-    } 
-    
+            // Берём PasswordHash как "пароль" для второго приложения
+            var passwordHash = user.PasswordHash!;
+
+            var loginData = new { UserName = userName, Password = passwordHash };
+            var response = await _httpClient.PostAsJsonAsync("api/authentication/login", loginData);
+            response.EnsureSuccessStatusCode();
+
+            var tokenResponse = await response.Content.ReadFromJsonAsync<JWTTokenResponse>();
+            _tokens[userName] = tokenResponse!.Token;
+            return _tokens[userName]!;
+        }
+    }
+
 }

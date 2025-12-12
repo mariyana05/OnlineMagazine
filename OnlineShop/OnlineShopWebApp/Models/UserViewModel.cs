@@ -51,6 +51,7 @@ namespace OnlineShopWebApp.Models
 
         [ValidateNever]
         public DateTime RegistrationDateTime { get; set; }
+       
 
     }
 }
