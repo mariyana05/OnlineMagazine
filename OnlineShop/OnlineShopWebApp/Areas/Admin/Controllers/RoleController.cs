@@ -19,9 +19,15 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         }
         public IActionResult Index()
         {
-            var roles = _roleManager.Roles.ToList();
-            var rolesDropdown = roles.GetRolesDropdownItems();
-            return View(rolesDropdown);
+            var identityeRoles = _roleManager.Roles.ToList();
+            var rolesDropdown = identityeRoles.GetRolesDropdownItems();
+            var roles = identityeRoles.Select(r => new Role 
+            { 
+                Id = Guid.Parse(r.Id),
+                Name = r.Name
+            }).ToList();
+
+            return View(roles);
         }
         public IActionResult Add()
         {
@@ -57,7 +63,7 @@ namespace OnlineShopWebApp.Areas.Admin.Controllers
         public IActionResult Delete(string id)
         {
             var role = _roleManager.FindByIdAsync(id).Result;
-            if (role != null)
+            if (role == null)
             {
                 ModelState.AddModelError("", "Роль не найдена");
                 return RedirectToAction(nameof(Index));
