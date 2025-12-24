@@ -18,7 +18,7 @@ namespace OnlineShopWebApp.Models
 
             schedules.Add(new DaySchedule
             {
-                Day = new DateTime(2025, 12, 20),
+                Day = new DateTime(2025, 12, 23),
                 Doctors = new List<Doctor>()
                 {
                     new Doctor
@@ -48,7 +48,7 @@ namespace OnlineShopWebApp.Models
 
             schedules.Add(new DaySchedule
             {
-                Day = new DateTime(2025, 12, 21),
+                Day = new DateTime(2025, 12, 24),
                 Doctors = new List<Doctor>
                 {
                     new Doctor
@@ -78,7 +78,7 @@ namespace OnlineShopWebApp.Models
             });
             schedules.Add(new DaySchedule
             {
-                Day = new DateTime(2025, 12, 22),
+                Day = new DateTime(2025, 12, 25),
                 Doctors = new List<Doctor>
                 {
                     new Doctor
